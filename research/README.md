@@ -13,3 +13,15 @@
 - 本人の主張（公約・自己紹介）と、客観的な記録（議事録・議決・選挙結果）は区別して書く。
 - 自宅住所・私的な電話番号など、公開されていても選挙情報として不要な個人情報は載せない。
 - `*/raw/` は再取得できる一次資料（HTML/PDF）のローカル保存。容量が大きいため git には入れない（`.gitignore` 済み）。
+
+## サイトへの取り込み（2027年市議選）
+```
+research/2027-city-council/*.csv, members/profiles/*.md
+        │  python3 scripts/build-council-data.py
+        ▼
+src/data/council/{members,vote-items,meta}.json   ← 生成物。手で編集しない
+        ▼
+/council, /council/members, /council/members/[id]
+```
+- 出馬状況は `members/status-2027.csv`（根拠・出典付き）を手で更新してから再生成する。
+- 顔写真は利用許諾を得たものだけを `public/council/photos/<id>.jpg` に置いて再生成すると表示される（写真がない議員は写真枠ごと出さない）。許可申請の下書き: `2027-city-council/photo-permission-request.md`

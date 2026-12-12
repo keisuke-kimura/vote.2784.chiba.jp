@@ -1,0 +1,40 @@
+{
+ "updatedAt": "2026-12-12",
+ "seats": 50,
+ "current": 49,
+ "kaiha": [
+  {
+   "name": "市民民主連合",
+   "count": 10
+  },
+  {
+   "name": "公明党",
+   "count": 9
+  },
+  {
+   "name": "結",
+   "count": 8
+  },
+  {
+   "name": "清風会",
+   "count": 5
+  },
+  {
+   "name": "日本共産党",
+   "count": 5
+  },
+  {
+   "name": "飛翔",
+   "count": 5
+  },
+  {
+   "name": "無所属",
+   "count": 4
+  },
+  {
+   "name": "市政会",
+   "count": 3
+  }
+ ],
+ "sessionsInTerm": 12
+}
