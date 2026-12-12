@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "research" / "2027-city-council"
 OUT = ROOT / "src" / "data" / "council"
+ROSTER_URL = "https://www.city.funabashi.lg.jp/assembly/004/001/p138768.html"
 PHOTO_DIR = ROOT / "public" / "council" / "photos"  # 利用許諾を得た写真のみ <id>.jpg で置く
 
 
@@ -52,7 +53,11 @@ LINK_KEYS = ["公式サイト", "X", "Instagram", "Facebook", "YouTube", "ブロ
 
 
 def parse_profile(name):
-    text = (RES / "members" / "profiles" / f"{name}.md").read_text(encoding="utf-8")
+    """公開用（public-profiles/）があればそれを、なければ調査メモ（profiles/）を読む"""
+    public = RES / "members" / "public-profiles" / f"{name}.md"
+    memo = RES / "members" / "profiles" / f"{name}.md"
+    text = (public if public.exists() else memo).read_text(encoding="utf-8")
+    links_text = memo.read_text(encoding="utf-8")  # リンクは調査メモ側にしかない
     head = text.splitlines()[0]
     m = re.match(r"#\s*(.+?)（(.+?)）", head)
     kana = m.group(2) if m else ""
@@ -79,10 +84,20 @@ def parse_profile(name):
         url = re.search(r"https?://[^\s）),、]+", rest)
         label = re.sub(r"https?://[^\s）)]+", "", rest).strip(" ,、")
         label = re.sub(r"（[^）]*取得日[^）]*）", "", label).strip(" 　")
-        sources.append({"n": int(n), "label": label, "url": url.group(0) if url else None})
+        url = url.group(0) if url else None
+        if "members.csv" in label:  # 調査用の中間ファイル名は表示しない
+            label, url = "船橋市議会 会派別名簿（令和8年10月29日更新）", url or ROSTER_URL
+        label = re.sub(r"\s*※.*$", "", label)  # 調査用の注記
+        label = re.sub(r"（[^）]*(?:未確認|未検証|検索結果|抜粋|経由)[^）]*）", "", label)
+        label = re.sub(r"\s{2,}", " ", label).strip()
+        sources.append({"n": int(n), "label": label, "url": url})
 
+    memo_sections = {}
+    for block in re.split(r"\n## ", links_text)[1:]:
+        title, _, body = block.partition("\n")
+        memo_sections[title.strip()] = [{"text": re.sub(r"^\s*-\s*", "", l).strip()} for l in body.splitlines() if l.strip()]
     links = []
-    for it in sections.get("リンク", []):
+    for it in memo_sections.get("リンク", []):
         lm = re.match(r"([^:：]+)[:：]\s*(.*)", it["text"])
         if not lm:
             continue
@@ -102,7 +117,8 @@ def parse_profile(name):
         "summary": sections_head(text),
         "career": sec("経歴"),
         "policies": sec("掲げている政策・注力分野"),
-        "activities": sec("主な活動・実績（本人発信・報道）", "主な活動・実績（本人発信）"),
+        "activities": sec("主な活動・実績", "主な活動・実績（本人発信・報道）", "主な活動・実績（本人発信）"),
+        "isPublic": public.exists(),
         "news": sec("報道・話題"),
         "election2027": sec("2027年選挙への動き"),
         "links": links,

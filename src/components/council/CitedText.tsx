@@ -38,8 +38,16 @@ export function CitedText({ text, sources }: { text: string; sources: ProfileSou
   );
 }
 
-export function CitedList({ items, sources }: { items: ProfileLine[]; sources: ProfileSource[] }) {
-  if (items.length === 0) return <p className="text-sm text-gray-500">情報なし</p>;
+export function CitedList({
+  items,
+  sources,
+  empty = '掲載できる情報がありません。',
+}: {
+  items: ProfileLine[];
+  sources: ProfileSource[];
+  empty?: string;
+}) {
+  if (items.length === 0) return <p className="text-sm text-gray-500">{empty}</p>;
   return (
     <ul className="space-y-2">
       {items.map((it, i) => (

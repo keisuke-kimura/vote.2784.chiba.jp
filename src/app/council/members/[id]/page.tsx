@@ -162,7 +162,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
             ['questions', '一般質問'],
             ['votes', '議決での投票'],
             ['expenses', '政務活動費'],
-            ['activities', '活動・報道'],
+            ...(p.activities.length > 0 || p.news.length > 0 ? [['activities', '活動・報道']] : []),
             ['sources', '出典'],
           ].map(([href, label]) => (
             <a key={href} href={`#${href}`} className="px-3 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 hover:bg-gray-50">
@@ -195,14 +195,14 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           title="本人が掲げる政策・注力分野"
           note="議員本人のサイト・選挙公報などでの主張を要約したものです。実績や効果を当サイトが検証したものではありません。"
         >
-          <CitedList items={p.policies} sources={p.sources} />
+          <CitedList items={p.policies} sources={p.sources} empty="本人のサイト・選挙公報などから整理できる政策の情報はまだありません。" />
         </Section>
 
         <Section
           id="questions"
           icon={<MessageSquare className="w-5 h-5 text-emerald-600" />}
           title={`一般質問（${asked.length}回）`}
-          note={<>一般質問主意通告書に記載された大項目です（実際の質疑の内容は会議録でご確認ください）。{gq.themes && <>主なテーマ：{gq.themes}（キーワードによる機械的な分類）</>}</>}
+          note={<>一般質問主意通告書に記載された大項目です（実際の質疑の内容は会議録でご確認ください）。{gq.themes && gq.themes !== '—' && <>主なテーマ：{gq.themes}（キーワードによる機械的な分類）</>}</>}
         >
           {gq.list.length === 0 ? (
             <p className="text-sm text-gray-500">今任期の一般質問はありません。</p>
@@ -293,15 +293,17 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           )}
         </Section>
 
+        {(p.activities.length > 0 || p.news.length > 0) && (
         <Section id="activities" icon={<Newspaper className="w-5 h-5 text-sky-600" />} title="主な活動・報道" note="議員本人の発信と報道をもとにしています。">
-          <CitedList items={p.activities} sources={p.sources} />
-          {p.news.length > 0 && (
-            <div className="mt-5 pt-5 border-t border-gray-100">
-              <h4 className="text-sm font-semibold text-gray-900 mb-2">報道・話題</h4>
-              <CitedList items={p.news} sources={p.sources} />
-            </div>
-          )}
-        </Section>
+            {p.activities.length > 0 && <CitedList items={p.activities} sources={p.sources} />}
+            {p.news.length > 0 && (
+              <div className="mt-5 pt-5 border-t border-gray-100">
+                <h4 className="text-sm font-semibold text-gray-900 mb-2">報道・話題</h4>
+                <CitedList items={p.news} sources={p.sources} />
+              </div>
+            )}
+          </Section>
+        )}
 
         <Section id="sources" icon={<Info className="w-5 h-5 text-gray-500" />} title="出典" note={`取得日：${councilMeta.updatedAt}`}>
           <ol className="space-y-1.5 text-xs text-gray-600">
