@@ -148,7 +148,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <Stat label="一般質問をした会期" value={<>{gq.count ?? '—'}<span className="text-sm font-normal text-gray-500"> / {gq.sessions ?? councilMeta.sessionsInTerm}</span></>} sub="今任期の定例会（R5-2〜R8-4）" />
             <Stat label="市長提出議案等への反対" value={<>{m.votes.againstMayor ?? '—'}<span className="text-sm font-normal text-gray-500">件</span></>} sub="議案・認定・諮問" />
-            <Stat label="会派と異なる投票" value={<>{m.votes.differs ?? '—'}<span className="text-sm font-normal text-gray-500">件</span></>} sub="賛否が分かれた議決のうち" />
+            <Stat label="会派と異なる投票" value={<>{m.votes.differs ?? '—'}<span className="text-sm font-normal text-gray-500">件</span></>} sub="全会一致でない議決のうち" />
             <Stat label="政務活動費の支出" value={totalGranted ? `${Math.round((totalSpent / totalGranted) * 100)}%` : '—'} sub={totalGranted ? `交付 ${yen(totalGranted)} のうち（R5〜R7年度）` : '掲載なし'} />
           </dl>
           {gq.note && <p className="text-xs text-gray-500 mt-2">※ {gq.note}</p>}
@@ -239,7 +239,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           id="votes"
           icon={<VoteIcon className="w-5 h-5 text-rose-600" />}
           title="議決での投票"
-          note="今任期（2023年5月〜2026年10月）に賛否が分かれた議決が対象です。開会中の令和8年第4回定例会は未反映です。請願・陳情への「反対」は採択に反対したことを意味します。"
+          note="今任期（2023年5月〜2026年11月24日）の、全会一致で可決・採択されなかった議決が対象です。開会中の令和8年第4回定例会は、11月24日の議決分のみ反映しています。請願・陳情への「反対」は採択に反対したことを意味します。"
         >
           <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
             <Stat label="対象の議決" value={m.votes.target ?? '—'} />
@@ -353,9 +353,9 @@ function VoteList({ title, list, empty, open }: { title: string; list: { item: n
                     {v.vote}
                   </span>
                   <div className="min-w-0 text-sm">
-                    <a href={it.source} target="_blank" rel="noopener noreferrer" className="text-gray-900 hover:text-blue-700 hover:underline break-words">
+                    <Link href={`/council/votes/${it.slug}`} className="text-gray-900 hover:text-blue-700 hover:underline break-words">
                       {it.title}
-                    </a>
+                    </Link>
                     <p className="text-xs text-gray-500 mt-0.5">
                       {it.session}・{it.kind}{it.no}・{it.date}・結果：{it.result}
                     </p>

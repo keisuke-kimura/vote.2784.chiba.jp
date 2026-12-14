@@ -193,6 +193,45 @@ def main():
             v["item"] = remap[v["item"]]
     vote_items = [item_list[i] for i in used]
 
+    # 議案ごとの賛否ページ用（賛否が分かれた案件のみ。全会一致は議員別データがない）
+    KIND_CODE = {"議案": "gian", "発議案": "hatsugian", "陳情": "chinjo", "請願": "seigan", "認定": "nintei", "諮問": "shimon"}
+    item_rows = {i: r for i, r in enumerate(items)}
+    bill_votes = defaultdict(list)
+    for r in rows("council/votes/member-votes.csv"):
+        idx = item_index.get((r["会期"], r["種別"], r["番号"], r["件名"]))
+        if idx is None:
+            continue
+        bill_votes[idx].append({
+            "id": r["議員id"] if r["議員id"] in by_id else None,
+            "name": r["氏名"],
+            "kaiha": r["会派(当時)"],
+            "vote": r["賛否"],
+            "differs": bool(r.get("会派の態度と異なる")),
+        })
+    bills = []
+    for idx in sorted(bill_votes, key=lambda i: (item_list[i]["date"], i)):
+        r = item_rows[idx]
+        it = item_list[idx]
+        sm = SESSION_RE.search(r["会期"])
+        num = re.search(r"\d+", r["番号"]).group(0)
+        slug = f"r{sm.group(1)}-{sm.group(2)}{'r' if sm.group(3) == '臨時会' else ''}-{KIND_CODE[r['種別']]}-{num}{'-keizoku' if '継続審査' in r['件名'] else ''}"
+        it["slug"] = slug  # vote-items.json（議員ページ）からもリンクできるように
+        vs = bill_votes[idx]
+        urls = [u.strip() for u in r["出典URL"].split(" ; ") if u.strip()]
+        bills.append({
+            **it,
+            "slug": slug,
+            "pdf": next((u for u in urls if u.endswith(".pdf")), None),
+            "submitter": r["提出者"],
+            "yesKaiha": [k for k in r["賛成会派"].split("/") if k and k != "なし"],
+            "noKaiha": [k for k in r["反対会派"].split("/") if k],
+            "yesCount": sum(v["vote"] == "賛成" for v in vs),
+            "noCount": sum(v["vote"] == "反対" for v in vs),
+            "votes": vs,
+        })
+    slugs = [b["slug"] for b in bills]
+    assert len(slugs) == len(set(slugs)), "議案の slug が重複"
+
     # 政務活動費
     ex = defaultdict(list)
     for r in rows("council/activity-expenses/activity-expenses.csv"):
@@ -276,8 +315,9 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "members.json").write_text(json.dumps(out_members, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "vote-items.json").write_text(json.dumps(vote_items, ensure_ascii=False, indent=1), encoding="utf-8")
+    (OUT / "bills.json").write_text(json.dumps(bills, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"members={len(out_members)} vote_items={len(vote_items)} photos={sum(1 for m in out_members if m['photo'])}")
+    print(f"members={len(out_members)} vote_items={len(vote_items)} bills={len(bills)} photos={sum(1 for m in out_members if m['photo'])}")
 
 
 if __name__ == "__main__":

@@ -35,12 +35,18 @@ export default function CouncilTopPage() {
             投票の前に、いまの議員が4年間で何をしてきたかを確認しましょう。
             一般質問、議決での賛否、政務活動費など、議会の公開資料から現職{councilMeta.current}名の活動を整理しました。
           </p>
-          <div className="mt-6">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/council/members"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity"
             >
               現職議員の一覧を見る <ArrowRight className="w-5 h-5" />
+            </Link>
+            <Link
+              href="/council/votes"
+              className="inline-flex items-center gap-2 bg-white border border-gray-300 text-gray-800 px-6 py-3 rounded-xl font-semibold hover:border-gray-500 transition-colors"
+            >
+              議案ごとの賛否を見る <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
         </div>
@@ -118,7 +124,7 @@ export default function CouncilTopPage() {
           <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             {[
               ['一般質問', '今任期12回の定例会で、いつ・どんなテーマを質問したか'],
-              ['議決での投票', '賛否が分かれた議案・陳情で、どちらに投票したか。会派と異なる投票も'],
+              ['議決での投票', '全会一致にならなかった議案・陳情で、どちらに投票したか。会派と異なる投票も'],
               ['政務活動費', '交付された活動費をいくら使い、いくら返したか'],
               ['経歴・主張', '本人の経歴と掲げる政策（本人の主張として区別して掲載）'],
             ].map(([t, d]) => (

@@ -48,7 +48,33 @@ export interface VoteItem {
   result: string;
   unanimous: boolean;
   source: string;
+  slug: string; // /council/votes/[slug]
 }
+
+/** 議案ごとの賛否ページ用（全会一致で可決・採択された案件を除く） */
+export interface BillVote {
+  id: string | null; // 現職でない議員は null
+  name: string;
+  kaiha: string; // 議決当時の会派
+  vote: string; // 賛成 / 反対 / 欠席 / 退席 / 除斥 / 議長（表決権なし）
+  differs: boolean;
+}
+
+export interface Bill extends VoteItem {
+  pdf: string | null;
+  submitter: string;
+  yesKaiha: string[];
+  noKaiha: string[];
+  yesCount: number;
+  noCount: number;
+  votes: BillVote[];
+}
+
+/** 一覧（クライアント）に渡す軽量版 */
+export type BillSummary = Pick<
+  Bill,
+  'slug' | 'session' | 'date' | 'kind' | 'no' | 'title' | 'result' | 'yesCount' | 'noCount' | 'noKaiha'
+>;
 
 export interface ActivityExpense {
   year: string;
