@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# research raw snapshots (再取得可能な一次資料のローカル保存。容量が大きいためコミットしない)
+/research/**/raw/

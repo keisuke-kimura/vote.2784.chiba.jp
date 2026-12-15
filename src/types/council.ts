@@ -1,0 +1,154 @@
+// 2027年 船橋市議会議員選挙：現職議員データの型
+// 生成元: scripts/build-council-data.py（research/2027-city-council の CSV・md）
+
+export interface ProfileLine {
+  text: string;
+  depth: number;
+}
+
+export interface ProfileSource {
+  n: number;
+  label: string;
+  url: string | null;
+}
+
+export interface CouncilMemberProfile {
+  kana: string;
+  summary: ProfileLine[];
+  career: ProfileLine[];
+  policies: ProfileLine[];
+  activities: ProfileLine[];
+  news: ProfileLine[];
+  election2027: ProfileLine[];
+  links: { label: string; url: string }[];
+  sources: ProfileSource[];
+}
+
+export interface GeneralQuestion {
+  session: string; // 例: R8-3
+  date: string;
+  minutes: string;
+  topics: string[];
+  cancelled: boolean;
+  source: string;
+}
+
+export interface MemberVote {
+  item: number; // vote-items.json の index
+  vote: string; // 賛成 / 反対 / 退席 など
+  differs: boolean; // 会派の態度と異なる
+}
+
+export interface VoteItem {
+  session: string;
+  date: string;
+  kind: string;
+  no: string;
+  title: string;
+  result: string;
+  unanimous: boolean;
+  source: string;
+  slug: string; // /council/votes/[slug]
+}
+
+/** 議案ごとの賛否ページ用（全会一致で可決・採択された案件を除く） */
+export interface BillVote {
+  id: string | null; // 現職でない議員は null
+  name: string;
+  kaiha: string; // 議決当時の会派
+  vote: string; // 賛成 / 反対 / 欠席 / 退席 / 除斥 / 議長（表決権なし）
+  differs: boolean;
+}
+
+export interface Bill extends VoteItem {
+  pdf: string | null;
+  submitter: string;
+  yesKaiha: string[];
+  noKaiha: string[];
+  yesCount: number;
+  noCount: number;
+  votes: BillVote[];
+}
+
+/** 一覧（クライアント）に渡す軽量版 */
+export type BillSummary = Pick<
+  Bill,
+  'slug' | 'session' | 'date' | 'kind' | 'no' | 'title' | 'result' | 'yesCount' | 'noCount' | 'noKaiha'
+>;
+
+export interface ActivityExpense {
+  year: string;
+  unit: string;
+  granted: number | null;
+  spent: number | null;
+  remaining: number | null;
+  breakdown: string;
+  note: string;
+  source: string;
+}
+
+export interface CouncilMember {
+  id: string;
+  name: string;
+  kaiha: string;
+  kaihaRep: boolean;
+  term: number | null;
+  birthYear: number | null;
+  committees: string;
+  role: string;
+  website: string | null;
+  photo: string | null; // 利用許諾を得た写真がある場合のみ
+  election: {
+    label: string;
+    votes: string;
+    rank: number | null;
+    party: string;
+    status: string;
+  } | null;
+  generalQuestions: {
+    count: number | null;
+    sessions: number | null;
+    topicCount: number | null;
+    themes: string;
+    note: string;
+    list: GeneralQuestion[];
+  };
+  votes: {
+    target: number | null;
+    against: number | null;
+    againstMayor: number | null;
+    againstMotion: number | null;
+    againstPetition: number | null;
+    differs: number | null;
+    absent: number | null;
+    list: MemberVote[];
+  };
+  expenses: ActivityExpense[];
+  profile: CouncilMemberProfile;
+  status2027: Status2027;
+}
+
+export interface Status2027 {
+  status: '市議選に立候補予定' | '県議選に立候補予定' | '不明';
+  basis: string;
+  source: string | null;
+}
+
+/** 一覧ページ（クライアント）に渡す軽量版 */
+export type CouncilMemberSummary = Pick<
+  CouncilMember,
+  'id' | 'name' | 'kaiha' | 'kaihaRep' | 'term' | 'birthYear' | 'role' | 'photo'
+> & {
+  kana: string;
+  questionCount: number | null;
+  differs: number | null;
+  status2027: Status2027['status'];
+};
+
+export interface CouncilMeta {
+  updatedAt: string;
+  seats: number;
+  current: number;
+  kaiha: { name: string; count: number }[];
+  sessionsInTerm: number;
+}
