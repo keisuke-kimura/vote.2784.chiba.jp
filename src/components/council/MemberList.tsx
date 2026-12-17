@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { CouncilMemberSummary } from '@/types/council';
+import { KaihaDot } from './ui';
 
 type SortKey = 'kaiha' | 'kana' | 'termDesc' | 'questionsDesc';
 
@@ -57,7 +58,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
 
   return (
     <div>
-      <div className="grid gap-4 border border-line rounded-lg bg-surface p-4 sm:grid-cols-3 sm:p-5">
+      <div className="grid gap-4 rounded-2xl bg-leaf-tint p-4 sm:grid-cols-3 sm:p-6">
         <label className="block">
           <span className="mb-1 block text-sm font-bold">名前・よみがな</span>
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="例：たきぐち" className={FIELD} />
@@ -96,7 +97,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
           {/* PC：表 */}
           <table className="hidden w-full border-collapse text-[15px] md:table">
             <thead>
-              <tr className="border-y border-ink text-left text-sm">
+              <tr className="border-b-2 border-ink bg-sea-tint text-left text-sm">
                 <th scope="col" className="py-2.5 pr-3 font-bold">氏名</th>
                 <th scope="col" className="py-2.5 pr-3 font-bold">会派</th>
                 <th scope="col" className="py-2.5 pr-3 font-bold text-right">期数</th>
@@ -113,7 +114,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
             </thead>
             <tbody>
               {shown.map((m) => (
-                <tr key={m.id} className="border-b border-line align-middle hover:bg-surface">
+                <tr key={m.id} className="border-b border-line align-middle hover:bg-sun-tint">
                   <th scope="row" className="py-3 pr-3 text-left font-normal">
                     <div className="flex items-center gap-3">
                       {m.photo && (
@@ -128,7 +129,12 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
                       </div>
                     </div>
                   </th>
-                  <td className="py-3 pr-3">{m.kaiha}</td>
+                  <td className="py-3 pr-3">
+                    <span className="inline-flex items-center gap-2">
+                      <KaihaDot kaiha={m.kaiha} />
+                      {m.kaiha}
+                    </span>
+                  </td>
                   <td className="py-3 pr-3 text-right tabular-nums">{m.term}期</td>
                   <td className="py-3 pr-3 text-right tabular-nums">{m.birthYear ?? '—'}</td>
                   <td className="py-3 pr-3 text-right tabular-nums">{m.questionCount ?? '—'}回</td>
@@ -151,6 +157,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
                       {m.name}
                     </Link>
                     <p className="text-sm text-ink-sub">
+                      <KaihaDot kaiha={m.kaiha} className="mr-1.5" />
                       {m.kaiha}、{m.term}期{m.role && `、${m.role}`}
                     </p>
                     <p className="text-sm">

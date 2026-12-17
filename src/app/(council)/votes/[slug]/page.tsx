@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
-import { Section, VoteRatio, ext } from '@/components/council/ui';
+import { KaihaDot, Section, VoteRatio, ext } from '@/components/council/ui';
 import { councilMeta } from '@/data/council';
 import { bills, getBill, kaihaLabel } from '@/data/council/bills';
 import type { BillVote } from '@/types/council';
@@ -79,21 +79,21 @@ export default async function BillPage({ params }: Params) {
         {b.submitter && <p className="mt-3 max-w-[46em] text-ink-sub break-words">{b.submitter.replace(/:/g, '：')}</p>}
 
         <div className="mt-8 max-w-[720px]">
-          <dl className="grid grid-cols-3 border-y border-line">
-            <div className="py-3 pr-4">
+          <dl className="grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="rounded-2xl bg-sun-tint px-4 py-3">
               <dt className="text-sm text-ink-sub">結果</dt>
               <dd className="text-[28px] font-bold leading-tight">{b.result}</dd>
             </div>
-            <div className="border-l border-line py-3 px-4">
+            <div className="rounded-2xl bg-key-tint px-4 py-3">
               <dt className="text-sm text-ink-sub">{isPetition ? '採択に賛成' : '賛成'}</dt>
               <dd className="text-[28px] font-bold leading-tight tabular-nums text-yes">{b.yesCount}</dd>
             </div>
-            <div className="border-l border-line py-3 px-4">
+            <div className="rounded-2xl bg-coral-tint px-4 py-3">
               <dt className="text-sm text-ink-sub">{isPetition ? '採択に反対' : '反対'}</dt>
-              <dd className="text-[28px] font-bold leading-tight tabular-nums">{b.noCount}</dd>
+              <dd className="text-[28px] font-bold leading-tight tabular-nums text-no">{b.noCount}</dd>
             </div>
           </dl>
-          <VoteRatio yes={b.yesCount} no={b.noCount} className="mt-3" />
+          <VoteRatio yes={b.yesCount} no={b.noCount} className="mt-4 h-3 rounded-full" />
           {others.length > 0 && (
             <p className="mt-3 text-sm text-ink-sub">
               採決に加わらなかった議員：{others.map((v) => `${v.name}（${voteShort(v.vote)}）`).join('、')}
@@ -103,7 +103,7 @@ export default async function BillPage({ params }: Params) {
       </div>
 
       <div className={CONTAINER}>
-        <Section
+        <Section accent="sea"
           title="会派ごとの賛否"
           note={
             <>
@@ -114,10 +114,16 @@ export default async function BillPage({ params }: Params) {
         >
           <table className="hidden w-full border-collapse text-[15px] md:table">
               <thead>
-                <tr className="border-y border-ink text-left text-sm">
+                <tr className="border-b-2 border-ink text-left text-sm">
                   <th scope="col" className="w-[10em] py-2.5 pr-4 font-bold">会派</th>
-                  <th scope="col" className="py-2.5 pr-4 font-bold">賛成</th>
-                  <th scope="col" className="py-2.5 pr-4 font-bold">反対</th>
+                  <th scope="col" className="py-2.5 pr-4 font-bold">
+                    <span className="mr-1.5 inline-block size-2.5 rounded-full bg-yes" aria-hidden="true" />
+                    賛成
+                  </th>
+                  <th scope="col" className="py-2.5 pr-4 font-bold">
+                    <span className="mr-1.5 inline-block size-2.5 rounded-full bg-no" aria-hidden="true" />
+                    反対
+                  </th>
                   <th scope="col" className="w-[8em] py-2.5 font-bold">その他</th>
                 </tr>
               </thead>
@@ -125,6 +131,7 @@ export default async function BillPage({ params }: Params) {
                 {groupList.map(([kaiha, vs]) => (
                   <tr key={kaiha} className="border-b border-line align-top">
                     <th scope="row" className="py-3 pr-4 text-left font-bold">
+                      <KaihaDot kaiha={kaiha} className="mr-2" />
                       {kaiha}
                       <span className="block text-sm font-normal text-ink-sub">{vs.length}人</span>
                     </th>
@@ -149,6 +156,7 @@ export default async function BillPage({ params }: Params) {
               return (
                 <section key={kaiha} className="border-b border-line py-3">
                   <h3 className="font-bold">
+                    <KaihaDot kaiha={kaiha} className="mr-2" />
                     {kaiha}
                     <span className="ml-2 text-sm font-normal text-ink-sub">{vs.length}人</span>
                   </h3>
@@ -189,7 +197,7 @@ export default async function BillPage({ params }: Params) {
           </dl>
         </Section>
 
-        <Section title="出典">
+        <Section accent="sun" title="出典">
           <ul className="space-y-1.5">
             <li>
               <a href={b.source} {...ext} className="link">

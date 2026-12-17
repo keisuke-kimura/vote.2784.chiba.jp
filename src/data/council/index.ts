@@ -45,17 +45,4 @@ export function ageAt2027(birthYear: number | null): number | null {
   return birthYear ? 2027 - birthYear : null;
 }
 
-/**
- * 会派ごとの色（トップの議席図でのみ使う）。デジタル庁デザインシステムの基本色から、
- * 政党のイメージカラーを連想させにくい組み合わせを選んでいる。
- */
-export const KAIHA_SEAT_COLORS: Record<string, string> = {
-  市民民主連合: '#0066be', // light-blue-800
-  公明党: '#5c10be', // purple-800
-  結: '#197a4b', // green-800
-  清風会: '#c74700', // orange-800
-  日本共産党: '#006f83', // cyan-900
-  飛翔: '#507500', // lime-900
-  市政会: '#8b008b', // magenta-900
-  無所属: '#7f7f7f', // solid-gray-500
-};
+export { KAIHA_SEAT_COLORS, kaihaColor } from './colors';

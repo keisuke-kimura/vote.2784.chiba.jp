@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { councilMeta } from '@/data/council';
+import { councilMeta, KAIHA_SEAT_COLORS } from '@/data/council';
 
 export type Crumb = { label: string; href?: string };
 type NavKey = 'top' | 'members' | 'votes' | 'about';
@@ -24,20 +24,29 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white px-3 py-2 z-50">
         本文へ移動
       </a>
+      {/* いまの議会の50議席を会派の色で並べた帯。サイト全体の目印 */}
+      <div className="flex h-2" aria-hidden="true">
+        {councilMeta.kaiha.flatMap((k) => Array<string>(k.count).fill(k.name)).map((k, i) => (
+          <span key={i} className="flex-1" style={{ backgroundColor: KAIHA_SEAT_COLORS[k] ?? '#7f7f7f' }} />
+        ))}
+        {Array.from({ length: councilMeta.seats - councilMeta.current }, (_, i) => (
+          <span key={`v${i}`} className="flex-1 bg-white" />
+        ))}
+      </div>
       <header className="border-b border-line">
         <div className={`${CONTAINER} flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between md:py-4`}>
           <Link href="/" className="text-lg font-bold text-ink hover:underline underline-offset-4 md:text-xl">
             船橋市議会議員選挙 2027
           </Link>
           <nav aria-label="サイト内">
-            <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
+            <ul className="-mx-3 flex flex-wrap gap-x-1 gap-y-1 text-[15px] md:mx-0">
               {NAV.map((n) => (
                 <li key={n.key}>
                   <Link
                     href={n.href}
                     aria-current={current === n.key ? 'page' : undefined}
-                    className={`inline-block py-1 underline-offset-[6px] hover:underline ${
-                      current === n.key ? 'font-bold underline decoration-2 decoration-key' : 'text-ink'
+                    className={`inline-block rounded-full px-3 py-1 font-bold hover:bg-sun-tint ${
+                      current === n.key ? 'bg-sun text-ink hover:bg-sun' : 'text-ink'
                     }`}
                   >
                     {n.label}
@@ -72,9 +81,9 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
 
       <main id="main">{children}</main>
 
-      <footer className="mt-20 border-t border-line bg-surface">
-        <div className={`${CONTAINER} py-10 text-sm text-ink-sub space-y-3`}>
-          <p className="font-bold text-ink">船橋市議会議員選挙 2027</p>
+      <footer className="mt-20 bg-night text-white">
+        <div className={`${CONTAINER} py-12 text-sm text-white/85 space-y-3`}>
+          <p className="text-lg font-bold text-white">船橋市議会議員選挙 2027</p>
           <p className="max-w-[40em]">
             船橋市議会と船橋市選挙管理委員会の公開資料、議員本人・政党の発信をもとに、AIを使って整理しています（{councilMeta.updatedAt}時点）。
             内容は各ページの出典で確認してください。誤りに気づいたら知らせてください。
@@ -82,12 +91,12 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
           <p>特定の候補者・政党・会派を支持するものではありません。</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1 pt-2">
             <li>
-              <Link href="/about" className="link">
+              <Link href="/about" className="font-bold text-white underline underline-offset-4 hover:text-sun">
                 このサイトについて
               </Link>
             </li>
             <li>
-              <Link href="/archive/mayor-2025" className="link">
+              <Link href="/archive/mayor-2025" className="font-bold text-white underline underline-offset-4 hover:text-sun">
                 2025年 船橋市長選挙の結果
               </Link>
             </li>

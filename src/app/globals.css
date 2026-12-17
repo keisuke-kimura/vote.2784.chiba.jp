@@ -71,8 +71,18 @@ body {
   --color-key-strong: #00118f;   /* blue-1000 */
   --color-key-tint: #e8f1fe;     /* blue-50 */
   --color-yes: #0031d8;          /* blue-800 */
-  --color-no: #4d4d4d;           /* solid-gray-700 */
+  --color-no: #c74700;           /* orange-900（青と見分けやすい組み合わせ。必ず文字でも示す） */
   --color-notice: #fbf5e0;       /* yellow-50 */
+  /* 楽しさを出すための差し色（背景・面にだけ使い、文字色には使わない） */
+  --color-sun: #ffd23f;          /* ひまわりの黄 */
+  --color-sun-tint: #fff6d6;
+  --color-sea: #00a3bf;          /* 三番瀬の海 */
+  --color-sea-tint: #ddf6f8;
+  --color-coral: #ff8a65;
+  --color-coral-tint: #ffece5;
+  --color-leaf: #2ea86b;
+  --color-leaf-tint: #e2f5ea;
+  --color-night: #10265c;        /* フッター */
 }
 
 .council {

@@ -54,7 +54,7 @@ export default function AboutPage() {
         }
       />
       <div className={CONTAINER}>
-        <Section title="データの出どころ" note={`${councilMeta.updatedAt}時点の情報です。`}>
+        <Section accent="sea" title="データの出どころ" note={`${councilMeta.updatedAt}時点の情報です。`}>
           <dl className="max-w-[52em] border-t border-line">
             {SOURCES.map((s) => (
               <div key={s.title} className="grid gap-1 border-b border-line py-4 md:grid-cols-[14em_1fr] md:gap-6">
@@ -72,7 +72,7 @@ export default function AboutPage() {
           </dl>
         </Section>
 
-        <Section title="AIの使い方">
+        <Section accent="sun" title="AIの使い方">
           <ul className="max-w-[46em] list-disc space-y-2 pl-5">
             <li>資料の収集、表への書き起こし、プロフィールの文章の整理にAIを使っています。</li>
             <li>文章の一行ごとに出典を付け、元の調査メモにない数字が混ざっていないかをプログラムで確かめています。</li>
@@ -80,7 +80,7 @@ export default function AboutPage() {
           </ul>
         </Section>
 
-        <Section title="載せていないもの・注意点">
+        <Section accent="coral" title="載せていないもの・注意点">
           <ul className="max-w-[46em] list-disc space-y-2 pl-5">
             <li>点数付けやランキングはしていません。回数の多い・少ないだけでは、議員の良し悪しは判断できません。</li>
             <li>議長・副議長は在任中に一般質問をしないため、一般質問の回数が少なくなります。</li>
