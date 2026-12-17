@@ -5,6 +5,8 @@ import { ButtonLink, Section, ext } from '@/components/council/ui';
 import Countdown from '@/components/council/Countdown';
 import { CandidatesArt, HeroScene, MembersArt, StepArt, ThemeIcon, VotesArt } from '@/components/council/Illustrations';
 import { themes } from '@/data/council/themes';
+import { AREA_TINT, areas } from '@/data/council/areas';
+import AreaMap from '@/components/council/AreaMap';
 import { councilMeta, ELECTION_2027, KAIHA_SEAT_COLORS } from '@/data/council';
 import { bills } from '@/data/council/bills';
 import { candidates2027 } from '@/data/council/candidates';
@@ -181,6 +183,25 @@ export default function CouncilTopPage() {
               </li>
             ))}
           </ul>
+        </Section>
+
+        <Section title="地域から探す" accent="sea" note="南部・西部・中部・東部・北部の5つの地域ごとに、地名が出てくる一般質問と前回の投票率を見られます。">
+          <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,260px)_1fr]">
+            <AreaMap className="mx-auto w-full max-w-[260px]" />
+            <ul className="flex flex-wrap gap-2">
+              {areas.map((a) => (
+                <li key={a.slug}>
+                  <Link
+                    href={`/areas/${a.slug}`}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-night bg-white px-4 font-bold hover:bg-sun-tint"
+                  >
+                    <span className="size-3.5 rounded-full border-2 border-night" style={{ background: AREA_TINT[a.slug].fill }} aria-hidden="true" />
+                    {a.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
 
         <Section title="このサイトの考え方" accent="sun">
