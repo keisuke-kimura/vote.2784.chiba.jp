@@ -93,19 +93,15 @@ body {
   letter-spacing: 0.02em;
 }
 .council {
-  /* 日本語を文節の切れ目で改行する（対応ブラウザのみ。非対応でも従来どおり） */
-  word-break: auto-phrase;
   line-break: strict;
 }
+/* 見出しだけは文節の切れ目で改行し、行の長さをそろえる。
+   本文にも効かせると行末で早めに折り返し、右側に隙間が目立つため使わない */
 .council h1,
 .council h2,
 .council h3 {
+  word-break: auto-phrase;
   text-wrap-style: balance; /* text-wrap だと white-space(nowrap) まで上書きしてしまうため */
-}
-.council p,
-.council li,
-.council dd {
-  text-wrap-style: pretty;
 }
 .council :focus-visible {
   outline: 4px solid #1a1a1a;
