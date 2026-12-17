@@ -5,7 +5,7 @@ import JsonLd from '../JsonLd';
 import { SITE_URL } from '@/lib/seo';
 
 export type Crumb = { label: string; href?: string };
-type NavKey = 'top' | 'candidates' | 'members' | 'themes' | 'areas' | 'votes' | 'about';
+type NavKey = 'top' | 'candidates' | 'members' | 'themes' | 'areas' | 'votes' | 'guide' | 'about';
 
 type Props = {
   current?: NavKey;
@@ -110,6 +110,11 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
           </p>
           <p>特定の候補者・政党・会派を支持するものではありません。</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1 pt-2">
+            <li>
+              <Link href="/guide" className="font-bold text-white underline underline-offset-4 hover:text-sun">
+                船橋と市議会のしくみ
+              </Link>
+            </li>
             <li>
               <Link href="/areas" className="font-bold text-white underline underline-offset-4 hover:text-sun">
                 地域から探す

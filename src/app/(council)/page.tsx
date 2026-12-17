@@ -230,6 +230,17 @@ export default function CouncilTopPage() {
           </div>
         </Section>
 
+        <Link
+          href="/guide"
+          className="my-6 flex flex-col gap-1 rounded-2xl border-2 border-night bg-sun-tint px-5 py-4 hover:bg-sun sm:flex-row sm:items-center sm:justify-between"
+        >
+          <span>
+            <span className="block text-lg font-bold">はじめての人へ：船橋と市議会のしくみ</span>
+            <span className="block text-sm text-ink-sub">船橋の人口や予算、市長と議会の役割、議会の1年、市議選のしくみをまとめました。</span>
+          </span>
+          <span className="shrink-0 font-bold text-key underline underline-offset-4">読む</span>
+        </Link>
+
         <Section title="このサイトの考え方" accent="sun">
           <ul className="max-w-[44em] list-disc space-y-2 pl-5">
             <li>点数付けやランキングはしていません。回数の多い・少ないだけで、議員の良し悪しは判断できません。</li>
