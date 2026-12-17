@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!b) return {};
   return {
     title: `${b.title}（${b.kind}${b.no}）の賛否 - 船橋市議会議員選挙 2027`,
-    description: `${b.session}の${b.kind}${b.no}「${b.title}」は${b.result}（賛成${b.yesCount}、反対${b.noCount}）。会派・議員ごとの賛否を載せています。`,
+    description: `${b.session}の${b.kind}${b.no}「${b.title}」は${b.result}（賛成${b.yesCount}、反対${b.noCount}）。${b.summary ?? '会派・議員ごとの賛否を載せています。'}`,
   };
 }
 
@@ -92,11 +92,27 @@ export default async function BillPage({ params }: Params) {
         <h1 className="mt-1 max-w-[30em] text-[26px] font-bold leading-[1.5] break-words sm:text-[32px]">{b.title}</h1>
         {b.submitter && <p className="mt-3 max-w-[46em] text-ink-sub break-words">{b.submitter.replace(/:/g, '：')}</p>}
 
+        {b.summary && b.summarySource && (
+          <section aria-labelledby="summary-h" className="mt-6 max-w-[720px] rounded-2xl border-2 border-sea bg-white px-5 py-4">
+            <h2 id="summary-h" className="text-base font-bold">
+              {isPetition ? 'どんな陳情・請願？' : 'どんな議案？'}
+            </h2>
+            <p className="mt-1.5 text-[17px] leading-[1.8]">{b.summary}</p>
+            <p className="mt-2 text-sm text-ink-sub">
+              市の公開資料（{b.summarySource.kind.replace(/（.*$/, '')}）をもとに、AIで短くまとめたものです。正確な内容は{' '}
+              <a href={b.summarySource.url} {...ext} className="link">
+                原文
+              </a>
+              {' '}で確認してください。
+            </p>
+          </section>
+        )}
+
         <div className="mt-8 max-w-[720px]">
           <dl className="grid grid-cols-3 gap-2 sm:gap-3">
             <div className="flex flex-col rounded-2xl bg-sun-tint px-4 py-3">
               <dt className="text-sm text-ink-sub">結果</dt>
-              <dd className="mt-auto text-[28px] font-bold leading-tight">{b.result}</dd>
+              <dd className="mt-auto whitespace-nowrap text-[22px] font-bold leading-tight min-[400px]:text-[26px] sm:text-[28px]">{b.result}</dd>
             </div>
             <div className="flex flex-col rounded-2xl bg-key-tint px-4 py-3">
               <dt className="text-sm text-ink-sub">{isPetition ? '採択に賛成' : '賛成'}</dt>

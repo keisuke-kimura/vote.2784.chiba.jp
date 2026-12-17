@@ -21,6 +21,7 @@ export function toBillSummary(b: Bill): BillSummary {
     yesCount: b.yesCount,
     noCount: b.noCount,
     noKaiha: b.noKaiha,
+    summary: b.summary,
   };
 }
 
