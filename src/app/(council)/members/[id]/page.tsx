@@ -155,10 +155,10 @@ export default async function CouncilMemberPage({ params }: PageProps) {
 
         <nav aria-label="このページの目次" className="mt-8">
           <p className="text-sm font-bold">このページの内容</p>
-          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+          <ul className="mt-2 flex flex-wrap gap-2">
             {toc.map(([href, label]) => (
               <li key={href}>
-                <a href={`#${href}`} className="link">
+                <a href={`#${href}`} className="inline-block rounded-full border-2 border-key px-3.5 font-bold leading-8 text-key hover:bg-key-tint">
                   {label}
                 </a>
               </li>

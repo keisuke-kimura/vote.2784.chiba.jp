@@ -55,8 +55,8 @@ export default function BillList({ bills, sessions, kinds }: Props) {
 
   return (
     <div>
-      <div className="grid gap-4 rounded-2xl bg-coral-tint p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-4">
-        <label className="block sm:col-span-2 lg:col-span-1">
+      <div className="grid grid-cols-2 gap-3 rounded-2xl bg-coral-tint p-4 sm:gap-4 sm:p-6 lg:grid-cols-4">
+        <label className="col-span-2 block lg:col-span-1">
           <span className="mb-1 block text-sm font-bold">件名</span>
           <input value={q} onChange={(e) => update(setQ)(e.target.value)} placeholder="例：補正予算" className={FIELD} />
         </label>
@@ -71,7 +71,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
             ))}
           </select>
         </label>
-        <label className="block">
+        <label className="col-span-2 block sm:col-span-1">
           <span className="mb-1 block text-sm font-bold">会期</span>
           <select value={session} onChange={(e) => update(setSession)(e.target.value)} className={FIELD}>
             <option value="">すべての会期</option>
@@ -92,7 +92,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
         </label>
       </div>
 
-      <p className="mt-6 mb-2 text-sm text-ink-sub" aria-live="polite">
+      <p className="mt-6 mb-2 font-bold" aria-live="polite">
         {filtered.length}件
       </p>
 
@@ -120,9 +120,15 @@ export default function BillList({ bills, sessions, kinds }: Props) {
                 )}
               </div>
               <div className="text-sm">
-                <p>
-                  <span className="font-bold">{b.result}</span>
-                  <span className="ml-3 tabular-nums">
+                <p className="flex flex-wrap items-center gap-x-3">
+                  <span
+                    className={`rounded-full px-3 text-sm font-bold leading-7 ${
+                      PASSED.includes(b.result) ? 'bg-key-tint text-key' : 'bg-coral-tint text-no'
+                    }`}
+                  >
+                    {b.result}
+                  </span>
+                  <span className="tabular-nums">
                     賛成 {b.yesCount}、反対 {b.noCount}
                   </span>
                 </p>

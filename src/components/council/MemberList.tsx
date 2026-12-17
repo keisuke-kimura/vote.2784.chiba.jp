@@ -58,8 +58,8 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
 
   return (
     <div>
-      <div className="grid gap-4 rounded-2xl bg-leaf-tint p-4 sm:grid-cols-3 sm:p-6">
-        <label className="block">
+      <div className="grid grid-cols-2 gap-3 rounded-2xl bg-leaf-tint p-4 sm:grid-cols-3 sm:gap-4 sm:p-6">
+        <label className="col-span-2 block sm:col-span-1">
           <span className="mb-1 block text-sm font-bold">名前・よみがな</span>
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="例：たきぐち" className={FIELD} />
         </label>
@@ -86,7 +86,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
         </label>
       </div>
 
-      <p className="mt-6 mb-2 text-sm text-ink-sub" aria-live="polite">
+      <p className="mt-6 mb-2 font-bold" aria-live="polite">
         {shown.length}人
       </p>
 
@@ -146,26 +146,30 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
           </table>
 
           {/* スマホ：リスト */}
-          <ul className="border-t border-ink md:hidden">
+          <ul className="space-y-2 md:hidden">
             {shown.map((m) => (
-              <li key={m.id} className="border-b border-line py-3">
-                <div className="flex gap-3">
-                  {m.photo && <Image src={m.photo} alt="" width={48} height={60} className="h-[60px] w-12 shrink-0 object-cover" />}
-                  <div className="min-w-0">
-                    <span className="block text-xs text-ink-sub">{m.kana}</span>
-                    <Link href={`/members/${m.id}`} className="link text-lg font-bold">
-                      {m.name}
-                    </Link>
-                    <p className="text-sm text-ink-sub">
-                      <KaihaDot kaiha={m.kaiha} className="mr-1.5" />
-                      {m.kaiha}、{m.term}期{m.role && `、${m.role}`}
-                    </p>
-                    <p className="text-sm">
-                      一般質問 {m.questionCount ?? '—'}回／会派と異なる投票 {m.differs ?? '—'}件
-                      {m.status2027 !== '不明' && <>／2027年：{status(m.status2027)}</>}
-                    </p>
-                  </div>
-                </div>
+              <li key={m.id}>
+                <Link href={`/members/${m.id}`} className="block rounded-2xl border border-line px-4 py-3 hover:bg-sun-tint">
+                  <span className="flex gap-3">
+                    {m.photo && <Image src={m.photo} alt="" width={48} height={60} className="h-[60px] w-12 shrink-0 object-cover" />}
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs text-ink-sub">{m.kana}</span>
+                      <span className="text-lg font-bold text-key underline underline-offset-4">{m.name}</span>
+                      {m.role && <span className="ml-2 text-xs text-ink-sub">{m.role}</span>}
+                      <span className="mt-0.5 flex items-center gap-1.5 text-sm text-ink">
+                        <KaihaDot kaiha={m.kaiha} />
+                        {m.kaiha}・{m.term}期
+                      </span>
+                      <span className="mt-2 flex flex-wrap gap-1.5 text-xs">
+                        <span className="rounded-full bg-sea-tint px-2.5 leading-6">一般質問 {m.questionCount ?? '—'}回</span>
+                        <span className="rounded-full bg-coral-tint px-2.5 leading-6">会派と異なる投票 {m.differs ?? '—'}件</span>
+                        {m.status2027 !== '不明' && (
+                          <span className="rounded-full bg-sun-tint px-2.5 leading-6">2027年：{status(m.status2027)}</span>
+                        )}
+                      </span>
+                    </span>
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

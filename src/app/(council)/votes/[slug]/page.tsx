@@ -29,20 +29,30 @@ function voteShort(v: string) {
 function Names({ list }: { list: BillVote[] }) {
   if (list.length === 0) return <span className="text-ink-muted">—</span>;
   return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1">
-      {list.map((v) => (
-        <li key={v.name}>
-          {v.id ? (
-            <Link href={`/members/${v.id}`} className="link">
-              {v.name}
-            </Link>
-          ) : (
-            <span>{v.name}</span>
-          )}
-          {v.differs && <span className="ml-0.5 font-bold" title="会派と異なる投票">※</span>}
-          {v.vote !== '賛成' && v.vote !== '反対' && <span className="text-ink-sub">（{voteShort(v.vote)}）</span>}
-        </li>
-      ))}
+    <ul className="flex flex-wrap gap-1.5">
+      {list.map((v) => {
+        const cls = `inline-flex items-center rounded-full px-2.5 text-[15px] leading-7 ${
+          v.differs ? 'border-2 border-ink bg-sun-tint font-bold' : 'bg-surface'
+        }`;
+        const label = (
+          <>
+            {v.name}
+            {v.differs && <span className="ml-0.5">※</span>}
+            {v.vote !== '賛成' && v.vote !== '反対' && <span className="text-ink-sub">（{voteShort(v.vote)}）</span>}
+          </>
+        );
+        return (
+          <li key={v.name}>
+            {v.id ? (
+              <Link href={`/members/${v.id}`} className={`${cls} text-key hover:underline underline-offset-4`}>
+                {label}
+              </Link>
+            ) : (
+              <span className={cls}>{label}</span>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -108,7 +118,7 @@ export default async function BillPage({ params }: Params) {
           note={
             <>
               会派は議決した当時のものです。{isPetition && `${b.kind}の「賛成」は採択に賛成、「反対」は採択に反対したという意味です。`}
-              {anyDiffers && '※は、会派の態度と異なる投票をした議員です。'}
+              {anyDiffers && '※と黄色の枠は、会派の態度と異なる投票をした議員です。'}
             </>
           }
         >

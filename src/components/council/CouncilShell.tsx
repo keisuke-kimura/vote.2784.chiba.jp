@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { councilMeta, KAIHA_SEAT_COLORS } from '@/data/council';
+import Logo from './Logo';
 
 export type Crumb = { label: string; href?: string };
 type NavKey = 'top' | 'members' | 'votes' | 'about';
@@ -35,17 +36,17 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
       </div>
       <header className="border-b border-line">
         <div className={`${CONTAINER} flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between md:py-4`}>
-          <Link href="/" className="text-lg font-bold text-ink hover:underline underline-offset-4 md:text-xl">
-            船橋市議会議員選挙 2027
+          <Link href="/" aria-label="船橋市議会議員選挙 2027 トップ" className="inline-block rounded-lg py-1 hover:opacity-80">
+            <Logo />
           </Link>
           <nav aria-label="サイト内">
-            <ul className="-mx-3 flex flex-wrap gap-x-1 gap-y-1 text-[15px] md:mx-0">
+            <ul className="-mx-2 flex flex-wrap gap-x-0.5 gap-y-1 text-[14px] sm:gap-x-1 sm:text-[15px] md:mx-0">
               {NAV.map((n) => (
                 <li key={n.key}>
                   <Link
                     href={n.href}
                     aria-current={current === n.key ? 'page' : undefined}
-                    className={`inline-block rounded-full px-3 py-1 font-bold hover:bg-sun-tint ${
+                    className={`inline-block rounded-full px-2 py-1 font-bold sm:px-3 hover:bg-sun-tint ${
                       current === n.key ? 'bg-sun text-ink hover:bg-sun' : 'text-ink'
                     }`}
                   >
