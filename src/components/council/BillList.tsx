@@ -97,7 +97,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
                   {b.session}、{b.kind}
                   {b.no}、{b.date.replaceAll('-', '/')}
                 </p>
-                <Link href={`/council/votes/${b.slug}`} className="link text-[17px] font-bold break-words">
+                <Link href={`/votes/${b.slug}`} className="link text-[17px] font-bold break-words">
                   {b.title}
                 </Link>
                 {b.noKaiha.length > 0 && (

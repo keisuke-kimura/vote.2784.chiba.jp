@@ -35,7 +35,7 @@ function SeatChart() {
           {councilMeta.kaiha.map((k) => (
             <li key={k.name} className="flex items-center gap-2.5 border-b border-line-weak pb-1.5">
               <span className="size-3.5 shrink-0 rounded-[2px]" style={{ backgroundColor: KAIHA_SEAT_COLORS[k.name] }} aria-hidden="true" />
-              <Link href={`/council/members?kaiha=${encodeURIComponent(k.name)}`} className="link">
+              <Link href={`/members?kaiha=${encodeURIComponent(k.name)}`} className="link">
                 {k.name}
               </Link>
               <span className="ml-auto tabular-nums font-bold">{k.count}人</span>
@@ -105,7 +105,7 @@ export default function CouncilTopPage() {
                 {councilMeta.current}人の会派・期数・一般質問の回数を一覧にしています。議員ごとのページでは、経歴、本人が掲げる政策、一般質問のテーマ、議決での賛否、政務活動費をまとめています。
               </p>
               <div className="mt-4">
-                <ButtonLink href="/council/members">議員一覧を見る</ButtonLink>
+                <ButtonLink href="/members">議員一覧を見る</ButtonLink>
               </div>
             </div>
             <div>
@@ -114,7 +114,7 @@ export default function CouncilTopPage() {
                 全会一致にならなかった{bills.length}件の議案・陳情・意見書について、どの会派・議員が賛成し、反対したかを確認できます。
               </p>
               <div className="mt-4">
-                <ButtonLink href="/council/votes" variant="secondary">
+                <ButtonLink href="/votes" variant="secondary">
                   議案ごとの賛否を見る
                 </ButtonLink>
               </div>
@@ -129,7 +129,7 @@ export default function CouncilTopPage() {
             <li>すべての項目に出典を付けています。立候補者の一覧は、告示のあとに載せる予定です。</li>
           </ul>
           <p className="mt-4">
-            <Link href="/council/about" className="link">
+            <Link href="/about" className="link">
               データの集め方と注意点
             </Link>
           </p>

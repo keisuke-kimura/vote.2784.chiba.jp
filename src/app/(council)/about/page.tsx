@@ -44,7 +44,7 @@ const SOURCES: { title: string; body: React.ReactNode; href: string; hrefLabel: 
 
 export default function AboutPage() {
   return (
-    <CouncilShell current="about" breadcrumbs={[{ label: 'トップ', href: '/council' }, { label: 'このサイトについて' }]}>
+    <CouncilShell current="about" breadcrumbs={[{ label: 'トップ', href: '/' }, { label: 'このサイトについて' }]}>
       <PageHeader
         title="このサイトについて"
         lead={

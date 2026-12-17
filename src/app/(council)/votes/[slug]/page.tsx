@@ -33,7 +33,7 @@ function Names({ list }: { list: BillVote[] }) {
       {list.map((v) => (
         <li key={v.name}>
           {v.id ? (
-            <Link href={`/council/members/${v.id}`} className="link">
+            <Link href={`/members/${v.id}`} className="link">
               {v.name}
             </Link>
           ) : (
@@ -68,7 +68,7 @@ export default async function BillPage({ params }: Params) {
   return (
     <CouncilShell
       current="votes"
-      breadcrumbs={[{ label: 'トップ', href: '/council' }, { label: '議案ごとの賛否', href: '/council/votes' }, { label: `${b.kind}${b.no}` }]}
+      breadcrumbs={[{ label: 'トップ', href: '/' }, { label: '議案ごとの賛否', href: '/votes' }, { label: `${b.kind}${b.no}` }]}
     >
       <div className={`${CONTAINER} pt-6 pb-8`}>
         <p className="text-ink-sub">
@@ -213,7 +213,7 @@ export default async function BillPage({ params }: Params) {
           {prev ? (
             <div className="min-w-0">
               <p className="text-sm text-ink-sub">前の案件</p>
-              <Link href={`/council/votes/${prev.slug}`} className="link break-words">
+              <Link href={`/votes/${prev.slug}`} className="link break-words">
                 {prev.title}
               </Link>
             </div>
@@ -223,7 +223,7 @@ export default async function BillPage({ params }: Params) {
           {next && (
             <div className="min-w-0 sm:text-right">
               <p className="text-sm text-ink-sub">次の案件</p>
-              <Link href={`/council/votes/${next.slug}`} className="link break-words">
+              <Link href={`/votes/${next.slug}`} className="link break-words">
                 {next.title}
               </Link>
             </div>

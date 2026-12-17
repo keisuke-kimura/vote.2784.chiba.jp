@@ -13,7 +13,7 @@ export default function HistoryPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link 
-                href="/mayor-2025"
+                href="/archive/mayor-2025"
                 className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
@@ -93,41 +93,13 @@ export default function HistoryPage() {
               <p className="text-sm text-blue-800 leading-relaxed">
                 2013年、2017年、2021年の船橋市長選挙の公式結果を掲載しています。
                 投票率、候補者別得票数、年代別・地域別の投票傾向などを視覚的に確認できます。
-                次回の選挙（2025年6月22日）の参考にしてください。
+                2025年の結果は<Link href="/archive/mayor-2025" className="underline font-semibold">2025年 船橋市長選挙の結果</Link>のページにあります。
               </p>
             </div>
           </div>
         </div>
 
         <ElectionHistory />
-      </section>
-
-      {/* CTA Section */}
-      <section className="bg-gradient-to-br from-blue-600 to-purple-600 py-16 mt-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h3 className="text-3xl font-bold text-white mb-4">
-            2025年6月22日は投票へ
-          </h3>
-          <p className="text-lg text-white/90 mb-8 leading-relaxed">
-            過去のデータを参考に、あなたの一票で船橋の未来を決めましょう。
-            投票率向上にご協力ください。
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/mayor-2025"
-              className="bg-white text-blue-600 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 transition-colors inline-flex items-center justify-center gap-2"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              トップページに戻る
-            </Link>
-            <Link
-              href="/mayor-2025#candidates"
-              className="bg-transparent text-white border-2 border-white/50 px-8 py-3 rounded-xl font-semibold hover:bg-white/10 transition-colors inline-flex items-center justify-center"
-            >
-              候補者を見る
-            </Link>
-          </div>
-        </div>
       </section>
 
       {/* Footer */}

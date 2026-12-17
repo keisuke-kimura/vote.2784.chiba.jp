@@ -11,9 +11,9 @@ type Props = {
 };
 
 const NAV: { key: NavKey; label: string; href: string }[] = [
-  { key: 'members', label: '議員一覧', href: '/council/members' },
-  { key: 'votes', label: '議案ごとの賛否', href: '/council/votes' },
-  { key: 'about', label: 'このサイトについて', href: '/council/about' },
+  { key: 'members', label: '議員一覧', href: '/members' },
+  { key: 'votes', label: '議案ごとの賛否', href: '/votes' },
+  { key: 'about', label: 'このサイトについて', href: '/about' },
 ];
 
 export const CONTAINER = 'max-w-[1080px] mx-auto px-4 sm:px-6';
@@ -26,7 +26,7 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
       </a>
       <header className="border-b border-line">
         <div className={`${CONTAINER} flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between md:py-4`}>
-          <Link href="/council" className="text-lg font-bold text-ink hover:underline underline-offset-4 md:text-xl">
+          <Link href="/" className="text-lg font-bold text-ink hover:underline underline-offset-4 md:text-xl">
             船橋市議会議員選挙 2027
           </Link>
           <nav aria-label="サイト内">
@@ -82,13 +82,13 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
           <p>特定の候補者・政党・会派を支持するものではありません。</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1 pt-2">
             <li>
-              <Link href="/council/about" className="link">
+              <Link href="/about" className="link">
                 このサイトについて
               </Link>
             </li>
             <li>
-              <Link href="/mayor-2025" className="link">
-                2025年 船橋市長選挙（終了）
+              <Link href="/archive/mayor-2025" className="link">
+                2025年 船橋市長選挙の結果
               </Link>
             </li>
           </ul>

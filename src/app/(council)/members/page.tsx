@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function CouncilMembersPage() {
   return (
-    <CouncilShell current="members" breadcrumbs={[{ label: 'トップ', href: '/council' }, { label: '議員一覧' }]}>
+    <CouncilShell current="members" breadcrumbs={[{ label: 'トップ', href: '/' }, { label: '議員一覧' }]}>
       <PageHeader
         title="議員一覧"
         lead={

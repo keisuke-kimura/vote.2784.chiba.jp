@@ -14,7 +14,7 @@ export default function EarlyVotingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <button
-              onClick={() => router.push('/mayor-2025')}
+              onClick={() => router.push('/archive/mayor-2025/campaign')}
               className="group flex items-center gap-3 text-gray-600 hover:text-gray-900 transition-colors cursor-pointer"
             >
               <div className="w-10 h-10 bg-gray-100 group-hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">

@@ -2,12 +2,12 @@
 import type { Metadata } from 'next';
 
 export const mayorMetadata: Metadata = {
-  title: "船橋市長選挙 2025 - 候補者政策比較サイト",
+  title: "船橋市長選挙 2025（選挙期間中のページ） - アーカイブ",
   description: "2025年船橋市長選挙の候補者政策をAIで簡単に比較・検索できるサイトです",
   openGraph: {
     title: '船橋市長選挙 2025 - 候補者政策比較プラットフォーム',
     description: '候補者の政策をAIチャットで簡単に比較。投開票日6月22日。',
-    url: 'https://vote.2784.chiba.jp/mayor-2025',
+    url: 'https://vote.2784.chiba.jp/archive/mayor-2025/campaign',
     siteName: '船橋市長選挙 2025',
     images: [
       {

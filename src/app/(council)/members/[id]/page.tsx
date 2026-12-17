@@ -63,7 +63,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
   return (
     <CouncilShell
       current="members"
-      breadcrumbs={[{ label: 'トップ', href: '/council' }, { label: '議員一覧', href: '/council/members' }, { label: m.name }]}
+      breadcrumbs={[{ label: 'トップ', href: '/' }, { label: '議員一覧', href: '/members' }, { label: m.name }]}
     >
       <div className={`${CONTAINER} pt-6 pb-8`}>
         <div className="flex flex-col gap-6 sm:flex-row">
@@ -338,7 +338,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
         </Section>
 
         <p className="border-t border-line pt-6">
-          <Link href="/council/members" className="link">
+          <Link href="/members" className="link">
             議員一覧に戻る
           </Link>
         </p>
@@ -361,7 +361,7 @@ function VoteList({ title, list, empty, open }: { title: string; list: MemberVot
               <li key={v.item} className="flex items-start gap-3 border-b border-line-weak py-3">
                 <VoteTag vote={v.vote} />
                 <div className="min-w-0">
-                  <Link href={`/council/votes/${it.slug}`} className="link break-words">
+                  <Link href={`/votes/${it.slug}`} className="link break-words">
                     {it.title}
                   </Link>
                   <p className="text-sm text-ink-sub">
