@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { seo } from '@/lib/seo';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import MemberList from '@/components/council/MemberList';
 import { themes } from '@/data/council/themes';
 import { PageHeader } from '@/components/council/ui';
 import { councilMembers, councilMeta, toSummary } from '@/data/council';
 
-export const metadata: Metadata = {
-  title: '議員一覧 - 船橋市議会議員選挙 2027',
-  description: '船橋市議会の現職議員49人の会派・期数・一般質問の回数・議決での投票などを一覧で確認できます。',
-};
+export const metadata: Metadata = seo(
+  '議員一覧 - 船橋市議会議員選挙 2027',
+  '船橋市議会の現職議員49人の会派・期数・一般質問の回数・議決での投票などを一覧で確認できます。',
+);
 
 export default function CouncilMembersPage() {
   return (

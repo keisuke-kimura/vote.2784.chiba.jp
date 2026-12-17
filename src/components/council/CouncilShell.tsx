@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { councilMeta, KAIHA_SEAT_COLORS } from '@/data/council';
 import Logo from './Logo';
+import JsonLd from '../JsonLd';
+import { SITE_URL } from '@/lib/seo';
 
 export type Crumb = { label: string; href?: string };
 type NavKey = 'top' | 'candidates' | 'members' | 'themes' | 'areas' | 'votes' | 'about';
@@ -25,6 +27,20 @@ export const CONTAINER = 'max-w-[1080px] mx-auto px-4 sm:px-6';
 export default function CouncilShell({ current, breadcrumbs, children }: Props) {
   return (
     <>
+      {breadcrumbs && breadcrumbs.length > 1 && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: breadcrumbs.map((c, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: c.label,
+              ...(c.href ? { item: `${SITE_URL}${c.href === '/' ? '' : c.href}` } : {}),
+            })),
+          }}
+        />
+      )}
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white px-3 py-2 z-50">
         本文へ移動
       </a>

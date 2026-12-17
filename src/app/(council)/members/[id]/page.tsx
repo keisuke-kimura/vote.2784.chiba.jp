@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { SITE_URL, seo } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -20,10 +22,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params;
   const m = getMember(id);
   if (!m) return {};
-  return {
-    title: `${m.name}（${m.kaiha}）- 船橋市議会議員 | 船橋市議会議員選挙 2027`,
-    description: `船橋市議会議員 ${m.name}（${m.kaiha}、${m.term}期）の経歴、一般質問、議決での投票、政務活動費をまとめています。`,
-  };
+  return seo(
+    `${m.name}（${m.kaiha}）- 船橋市議会議員 | 船橋市議会議員選挙 2027`,
+    `船橋市議会議員 ${m.name}（${m.kaiha}、${m.term}期）の経歴、一般質問、議決での投票、政務活動費をまとめています。`,
+  );
 }
 
 function sessionLabel(s: string) {
@@ -67,6 +69,22 @@ export default async function CouncilMemberPage({ params }: PageProps) {
       current="members"
       breadcrumbs={[{ label: 'トップ', href: '/' }, { label: '議員一覧', href: '/members' }, { label: m.name }]}
     >
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: m.name,
+          alternateName: m.profile.kana,
+          jobTitle: '船橋市議会議員',
+          ...(m.birthYear ? { birthDate: String(m.birthYear) } : {}),
+          memberOf: [
+            { '@type': 'GovernmentOrganization', name: '船橋市議会' },
+            { '@type': 'Organization', name: `${m.kaiha}（船橋市議会の会派）` },
+          ],
+          url: `${SITE_URL}/members/${m.id}`,
+          ...(officialSite ? { sameAs: [officialSite] } : {}),
+        }}
+      />
       <div className={`${CONTAINER} pt-6 pb-8`}>
         <div className="flex flex-col gap-6 sm:flex-row">
           {m.photo && (

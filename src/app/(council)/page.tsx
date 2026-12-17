@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { SITE_NAME, SITE_URL, seo } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { ButtonLink, Section, ext } from '@/components/council/ui';
@@ -11,10 +13,10 @@ import { councilMeta, ELECTION_2027, KAIHA_SEAT_COLORS } from '@/data/council';
 import { bills } from '@/data/council/bills';
 import { candidates2027 } from '@/data/council/candidates';
 
-export const metadata: Metadata = {
-  title: '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
-  description: '2027年春の船橋市議会議員選挙に向けて、現職議員の経歴・一般質問・議決での投票・政務活動費を一次資料から整理しています。',
-};
+export const metadata: Metadata = seo(
+  '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
+  '2027年春の船橋市議会議員選挙に向けて、現職議員の経歴・一般質問・議決での投票・政務活動費を一次資料から整理しています。',
+);
 
 function SeatChart() {
   const seats: (string | null)[] = councilMeta.kaiha.flatMap((k) => Array<string>(k.count).fill(k.name));
@@ -66,6 +68,30 @@ function SeatChart() {
 export default function CouncilTopPage() {
   return (
     <CouncilShell current="top">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebSite',
+              name: SITE_NAME,
+              url: SITE_URL,
+              inLanguage: 'ja',
+              description: '2027年の船橋市議会議員選挙に向けて、現職議員の一般質問・議決での賛否・政務活動費と立候補予定者を、公開資料から整理した中立の有権者向け情報サイト。',
+            },
+            {
+              '@type': 'Event',
+              name: '船橋市議会議員一般選挙（2027年）',
+              description: `投票日は${ELECTION_2027.votingDay}の見込み（統一地方選挙の特例法による。市選挙管理委員会の正式な告示前）。定数${councilMeta.seats}、市全体で1つの選挙区。`,
+              startDate: '2027-04-25',
+              eventStatus: 'https://schema.org/EventScheduled',
+              eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+              location: { '@type': 'Place', name: '千葉県船橋市', address: { '@type': 'PostalAddress', addressRegion: '千葉県', addressLocality: '船橋市', addressCountry: 'JP' } },
+              organizer: { '@type': 'GovernmentOrganization', name: '船橋市選挙管理委員会', url: 'https://www.city.funabashi.lg.jp/shisei/senkyo/' },
+            },
+          ],
+        }}
+      />
       <div className="bg-sun">
         <div className={`${CONTAINER} relative pt-10 pb-12 sm:pt-14 sm:pb-16`}>
           <HeroScene className="pointer-events-none absolute right-6 top-10 hidden w-[340px] lg:block xl:w-[400px]" />

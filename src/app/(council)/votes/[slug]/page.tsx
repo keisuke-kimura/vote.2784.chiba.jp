@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { seo } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
@@ -16,10 +17,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const b = getBill((await params).slug);
   if (!b) return {};
-  return {
-    title: `${b.title}（${b.kind}${b.no}）の賛否 - 船橋市議会議員選挙 2027`,
-    description: `${b.session}の${b.kind}${b.no}「${b.title}」は${b.result}（賛成${b.yesCount}、反対${b.noCount}）。${b.summary ?? '会派・議員ごとの賛否を載せています。'}`,
-  };
+  return seo(
+    `${b.title}（${b.kind}${b.no}）の賛否 - 船橋市議会議員選挙 2027`,
+    `${b.session}の${b.kind}${b.no}「${b.title}」は${b.result}（賛成${b.yesCount}、反対${b.noCount}）。${b.summary ?? '会派・議員ごとの賛否を載せています。'}`,
+  );
 }
 
 function voteShort(v: string) {
