@@ -155,6 +155,26 @@ def classify(text):
     return [slug for slug, _, kws in THEMES if any(k in text for k in kws)]
 
 
+# 地域（市の5つの行政ブロック）。一般質問の項目に出てくる町名・駅名で機械的に振り分ける。
+# 人名と紛らわしい地名（藤原・小室以外の姓など）や、一般的な語（市場・豊富 など）は外すか、長い形だけにしている。
+# 高根木戸・津田沼など地域の境にある駅は入れていない
+AREA_KEYWORDS = {
+    "nanbu": ("南部", ["湊町", "浜町", "若松", "西浦", "栄町", "潮見町", "高瀬町", "宮本", "東船橋", "駿河台", "本町", "南本町", "海神", "南海神", "東海神", "船橋駅", "南船橋", "大神宮下", "船橋競馬場", "京成船橋"]),
+    "seibu": ("西部", ["山野町", "印内", "葛飾", "本郷町", "古作", "西船", "東中山", "二子町", "本中山", "旭町", "前貝塚", "行田", "北本町", "上山町", "馬込", "西船橋", "下総中山", "京成西船", "京成中山", "原木中山", "船橋法典", "法典", "新船橋", "塚田", "馬込沢", "中山競馬場"]),
+    "chubu": ("中部", ["夏見", "米ケ崎", "米ヶ崎", "高根町", "金杉", "緑台", "高根台", "芝山", "新高根", "高根公団"]),
+    "tobu": ("東部", ["前原", "中野木", "三山", "田喜野井", "習志野台", "二宮", "飯山満", "滝台", "薬円台", "薬園台", "七林", "西習志野", "北習志野"]),
+    "hokubu": ("北部", ["二和", "三咲", "八木が谷", "八木ケ谷", "咲が丘", "みやぎ台", "高野台", "松が丘", "大穴", "小室", "小野田", "大神保", "神保町", "車方", "鈴身", "豊富町", "豊富小", "豊富中", "豊富地", "金堀", "楠が山", "古和釜", "坪井", "滝不動", "船橋日大前"]),
+}
+_all = sorted(((k, slug) for slug, (_, ks) in AREA_KEYWORDS.items() for k in ks), key=lambda x: -len(x[0]))
+_rx = re.compile("|".join(re.escape(k) for k, _ in _all))
+_map = dict(_all)
+def classify_area(text):
+    hits = {}
+    for m in _rx.finditer(text):
+        hits.setdefault(_map[m.group(0)], []).append(m.group(0))
+    return hits
+
+
 def main():
     members = rows("members/members.csv")
     by_id = {m["id"]: m for m in members}
@@ -251,6 +271,12 @@ def main():
             "noCount": sum(v["vote"] == "反対" for v in vs),
             "votes": vs,
         })
+    # 議案の要旨（公式の原文をもとに要約したもの）
+    summ = {r["slug"]: r for r in rows("council/bill-summaries/summaries.csv")}
+    for b in bills:
+        s = summ.get(b["slug"])
+        b["summary"] = s["要旨"] if s and s["状態"] == "取得済" and s["要旨"] else None
+        b["summarySource"] = {"url": s["原文URL"], "kind": s["原文の種類"]} if b["summary"] else None
     slugs = [b["slug"] for b in bills]
     assert len(slugs) == len(set(slugs)), "議案の slug が重複"
 
@@ -393,6 +419,52 @@ def main():
             "bills": theme_bills[slug],
             "candidates": theme_cands[slug],
         })
+    # 地域ごとの集計
+    area_rows = rows("areas/areas.csv")
+    turnout = rows("areas/polling-turnout-2023.csv")
+    area_items = {slug: [] for slug in AREA_KEYWORDS}
+    for mid, qs in gq.items():
+        for q in qs:
+            if q["cancelled"]:
+                continue
+            for topic in q["topics"]:
+                hits = classify_area(topic)
+                if len(hits) >= 3:  # 病院や施設を市内全域で並べた項目は、どこか1つの地域の話ではないので外す
+                    continue
+                for slug, words in hits.items():
+                    area_items[slug].append({"m": mid, "d": q["date"], "s": q["session"], "t": topic, "u": q["source"], "w": sorted(set(words))})
+    areas_out = []
+    for slug, (name, kws) in AREA_KEYWORDS.items():
+        ar = [r for r in area_rows if r["地域"] == name]
+        tr = [r for r in turnout if r["地域"] == name]
+        electors = sum(int(r["当日有権者数"]) for r in tr)
+        voters = sum(int(r["投票者総数（期日前・不在者含む）"]) for r in tr)
+        stations = []
+        for r in ar:
+            for s in re.split(r"[／/、]", re.sub(r"（[^）]*）", "", r["主な駅"])):
+                s = s.strip()
+                if s in ("高根木戸", "津田沼"):
+                    s += "（境界付近）"
+                if s and s not in stations and "なし" not in s and "遠く" not in s:
+                    stations.append(s)
+        communities = []
+        for r in ar:
+            for c in re.split(r"[／・]", r["地区コミュニティ"]):
+                if c and c not in communities:
+                    communities.append(c)
+        its = sorted(area_items[slug], key=lambda x: x["d"], reverse=True)
+        areas_out.append({
+            "slug": slug, "name": name,
+            "communities": communities,
+            "towns": [r["町名"] for r in ar],
+            "stations": stations,
+            "turnout2023": {
+                "districts": len(tr), "mixed": sum(1 for r in tr if r["地域判定メモ"] != "単一"),
+                "electors": electors, "voters": voters, "rate": round(voters / electors * 100, 2) if electors else None,
+            },
+            "items": its,
+            "members": [{"id": mid, "count": n} for mid, n in Counter(i["m"] for i in its).most_common()],
+        })
     all_topics = [t for qs in gq.values() for q in qs if not q["cancelled"] for t in q["topics"]]
     unclassified = sum(1 for tp in all_topics if not classify(tp))
     for om in out_members:
@@ -401,13 +473,14 @@ def main():
     meta["themeUnclassified"] = unclassified
 
     OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "areas.json").write_text(json.dumps(areas_out, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "themes.json").write_text(json.dumps(themes_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "candidates.json").write_text(json.dumps(candidates, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "members.json").write_text(json.dumps(out_members, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "vote-items.json").write_text(json.dumps(vote_items, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "bills.json").write_text(json.dumps(bills, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"themes={len(themes_out)} unclassified={unclassified}/{len(all_topics)} candidates={len(candidates)} members={len(out_members)} vote_items={len(vote_items)} bills={len(bills)} photos={sum(1 for m in out_members if m['photo'])}")
+    print(f"areas={[(a['name'], len(a['items']), a['turnout2023']['rate']) for a in areas_out]} themes={len(themes_out)} unclassified={unclassified}/{len(all_topics)} candidates={len(candidates)} members={len(out_members)} vote_items={len(vote_items)} bills={len(bills)} photos={sum(1 for m in out_members if m['photo'])}")
 
 
 if __name__ == "__main__":

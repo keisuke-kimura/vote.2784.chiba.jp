@@ -3,7 +3,7 @@ import { councilMeta, KAIHA_SEAT_COLORS } from '@/data/council';
 import Logo from './Logo';
 
 export type Crumb = { label: string; href?: string };
-type NavKey = 'top' | 'candidates' | 'members' | 'themes' | 'votes' | 'about';
+type NavKey = 'top' | 'candidates' | 'members' | 'themes' | 'areas' | 'votes' | 'about';
 
 type Props = {
   current?: NavKey;
@@ -15,6 +15,7 @@ const NAV: { key: NavKey; label: string; href: string }[] = [
   { key: 'candidates', label: '立候補予定者', href: '/candidates' },
   { key: 'members', label: '議員一覧', href: '/members' },
   { key: 'themes', label: 'テーマ', href: '/themes' },
+  { key: 'areas', label: '地域', href: '/areas' },
   { key: 'votes', label: '議案の賛否', href: '/votes' },
   { key: 'about', label: 'このサイトについて', href: '/about' },
 ];
@@ -44,8 +45,8 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
           <nav aria-label="サイト内" className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0">
             <ul className="-mx-2 flex w-max gap-x-0.5 text-[15px] sm:gap-x-1 md:mx-0 md:w-auto">
               {NAV.map((n) => (
-                // スマホでは「このサイトについて」はフッターから。メニューを1行に収める
-                <li key={n.key} className={n.key === 'about' ? 'hidden sm:block' : undefined}>
+                // スマホでは「地域」「このサイトについて」はトップ・フッターから。メニューを1行に収める
+                <li key={n.key} className={n.key === 'about' || n.key === 'areas' ? 'hidden sm:block' : undefined}>
                   <Link
                     href={n.href}
                     aria-current={current === n.key ? 'page' : undefined}
@@ -94,6 +95,11 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
           </p>
           <p>特定の候補者・政党・会派を支持するものではありません。</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1 pt-2">
+            <li>
+              <Link href="/areas" className="font-bold text-white underline underline-offset-4 hover:text-sun">
+                地域から探す
+              </Link>
+            </li>
             <li>
               <Link href="/about" className="font-bold text-white underline underline-offset-4 hover:text-sun">
                 このサイトについて

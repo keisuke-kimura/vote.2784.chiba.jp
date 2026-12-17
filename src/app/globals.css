@@ -100,12 +100,12 @@ body {
 .council h1,
 .council h2,
 .council h3 {
-  text-wrap: balance;
+  text-wrap-style: balance; /* text-wrap だと white-space(nowrap) まで上書きしてしまうため */
 }
 .council p,
 .council li,
 .council dd {
-  text-wrap: pretty;
+  text-wrap-style: pretty;
 }
 .council :focus-visible {
   outline: 4px solid #1a1a1a;

@@ -68,12 +68,14 @@ export interface Bill extends VoteItem {
   yesCount: number;
   noCount: number;
   votes: BillVote[];
+  summary: string | null; // 公式の原文（議案の概要・発議案本文・陳情文書表など）をもとにした要旨
+  summarySource: { url: string; kind: string } | null;
 }
 
 /** 一覧（クライアント）に渡す軽量版 */
 export type BillSummary = Pick<
   Bill,
-  'slug' | 'session' | 'date' | 'kind' | 'no' | 'title' | 'result' | 'yesCount' | 'noCount' | 'noKaiha'
+  'slug' | 'session' | 'date' | 'kind' | 'no' | 'title' | 'result' | 'yesCount' | 'noCount' | 'noKaiha' | 'summary'
 >;
 
 export interface ActivityExpense {

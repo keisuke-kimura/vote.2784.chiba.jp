@@ -45,7 +45,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
         (!kind || b.kind === kind) &&
         (!session || b.session === session) &&
         (!result || (result === 'passed') === PASSED.includes(b.result)) &&
-        (!kw || b.title.includes(kw)),
+        (!kw || b.title.includes(kw) || (b.summary ?? '').includes(kw)),
     );
   }, [bills, q, kind, session, result]);
 
@@ -69,7 +69,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
         }}
       >
         <label className="block">
-          <span className="mb-1 block text-sm font-bold">件名</span>
+          <span className="mb-1 block text-sm font-bold">件名・内容のことば</span>
           <input value={q} onChange={(e) => update(setQ)(e.target.value)} placeholder="例：補正予算" className={FIELD} />
         </label>
         <label className="block">
@@ -127,6 +127,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
                 <Link href={`/votes/${b.slug}`} className="link text-[17px] font-bold break-words">
                   {b.title}
                 </Link>
+                {b.summary && <p className="mt-1 line-clamp-2 max-w-[44em] text-sm text-ink-sub">{b.summary}</p>}
                 {b.noKaiha.length > 0 && (
                   <p className="mt-1 text-sm text-ink-sub break-words">反対：{b.noKaiha.map(shortKaiha).join('、')}</p>
                 )}
