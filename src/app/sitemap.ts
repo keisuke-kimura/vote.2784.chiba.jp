@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/votes', 0.8),
     page('/themes', 0.8),
     page('/areas', 0.7),
+    page('/guide', 0.8),
     page('/about', 0.5),
     ...councilMembers.map((m) => page(`/members/${m.id}`, 0.8)),
     ...themes.map((t) => page(`/themes/${t.slug}`, 0.6)),
