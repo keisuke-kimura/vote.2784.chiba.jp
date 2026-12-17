@@ -60,7 +60,7 @@ export default function CouncilShell({ title, subtitle, backHref, backLabel = '�
           </p>
           <p className="text-gray-500 text-xs mt-2">特定の候補者・政党・会派を支持するものではありません。</p>
           <p className="mt-4">
-            <Link href="/" className="text-gray-400 hover:text-gray-200 text-xs underline">
+            <Link href="/mayor-2025" className="text-gray-400 hover:text-gray-200 text-xs underline">
               2025年 船橋市長選挙のページ
             </Link>
           </p>

@@ -30,7 +30,7 @@ export default function CandidateDetailPage({ params }: PageProps) {
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900 mb-4">候補者が見つかりません</h1>
           <button
-            onClick={() => router.push('/')}
+            onClick={() => router.push('/mayor-2025')}
             className="text-blue-600 hover:text-blue-800 cursor-pointer"
           >
             トップページへ戻る
@@ -63,7 +63,7 @@ export default function CandidateDetailPage({ params }: PageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <button
-              onClick={() => router.push('/')}
+              onClick={() => router.push('/mayor-2025')}
               className="group flex items-center gap-3 text-gray-600 hover:text-gray-900 transition-colors cursor-pointer"
             >
               <div className="w-10 h-10 bg-gray-100 group-hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
@@ -342,7 +342,7 @@ export default function CandidateDetailPage({ params }: PageProps) {
           <p className="text-gray-700 mb-8 font-medium">各候補者の政策を比較して、あなたに最適な選択を</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
-              onClick={() => router.push('/')}
+              onClick={() => router.push('/mayor-2025')}
               className="group bg-white hover:bg-gray-50 text-gray-700 px-8 py-4 rounded-xl font-medium flex items-center justify-center gap-3 transition-all shadow-md hover:shadow-lg border border-gray-200 cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
