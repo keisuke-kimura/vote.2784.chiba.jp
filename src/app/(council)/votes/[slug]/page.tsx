@@ -100,11 +100,11 @@ export default async function BillPage({ params }: Params) {
             </h2>
             <p className="mt-1.5 text-[17px] leading-[1.8]">{b.summary}</p>
             <p className="mt-2 text-sm text-ink-sub">
-              市の公開資料（{b.summarySource.kind.replace(/（.*$/, '')}）をもとに、AIで短くまとめたものです。正確な内容は{' '}
+              市の公開資料（{b.summarySource.kind.replace(/（.*$/, '')}）をもとに、AIで短くまとめたものです。正確な内容は
               <a href={b.summarySource.url} {...ext} className="link">
                 原文
               </a>
-              {' '}で確認してください。
+              で確認してください。
             </p>
           </section>
         )}
