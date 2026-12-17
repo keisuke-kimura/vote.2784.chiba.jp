@@ -13,6 +13,16 @@ type Props = {
 
 const PAGE = 40;
 const PASSED = ['可決', '採択', '採択送付', '認定', '同意', '異議なし', '撤回承認'];
+// 案件の種類の目印（色は補助。種類名を必ず文字で出す）
+const KIND_TINT: Record<string, string> = {
+  議案: 'bg-sea-tint',
+  発議案: 'bg-sun-tint',
+  陳情: 'bg-leaf-tint',
+  請願: 'bg-leaf-tint',
+  認定: 'bg-coral-tint',
+  諮問: 'bg-coral-tint',
+};
+
 const FIELD = 'h-12 w-full rounded-lg border border-ink-muted bg-white px-3 text-base';
 
 function shortKaiha(k: string) {
@@ -45,8 +55,8 @@ export default function BillList({ bills, sessions, kinds }: Props) {
 
   return (
     <div>
-      <div className="grid gap-4 rounded-lg border border-line bg-surface p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
-        <label className="block sm:col-span-2 lg:col-span-1">
+      <div className="grid grid-cols-2 gap-3 rounded-2xl bg-coral-tint p-4 sm:gap-4 sm:p-6 lg:grid-cols-4">
+        <label className="col-span-2 block lg:col-span-1">
           <span className="mb-1 block text-sm font-bold">件名</span>
           <input value={q} onChange={(e) => update(setQ)(e.target.value)} placeholder="例：補正予算" className={FIELD} />
         </label>
@@ -61,7 +71,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
             ))}
           </select>
         </label>
-        <label className="block">
+        <label className="col-span-2 block sm:col-span-1">
           <span className="mb-1 block text-sm font-bold">会期</span>
           <select value={session} onChange={(e) => update(setSession)(e.target.value)} className={FIELD}>
             <option value="">すべての会期</option>
@@ -82,7 +92,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
         </label>
       </div>
 
-      <p className="mt-6 mb-2 text-sm text-ink-sub" aria-live="polite">
+      <p className="mt-6 mb-2 font-bold" aria-live="polite">
         {filtered.length}件
       </p>
 
@@ -93,9 +103,14 @@ export default function BillList({ bills, sessions, kinds }: Props) {
           {filtered.slice(0, limit).map((b) => (
             <li key={b.slug} className="grid gap-x-8 gap-y-2 border-b border-line py-4 md:grid-cols-[1fr_15em]">
               <div className="min-w-0">
-                <p className="text-sm text-ink-sub">
-                  {b.session}、{b.kind}
-                  {b.no}、{b.date.replaceAll('-', '/')}
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-sub">
+                  <span className={`rounded-full px-2.5 text-xs font-bold leading-6 text-ink ${KIND_TINT[b.kind] ?? 'bg-line-weak'}`}>
+                    {b.kind}
+                  </span>
+                  <span>
+                    {b.session}、{b.kind}
+                    {b.no}、{b.date.replaceAll('-', '/')}
+                  </span>
                 </p>
                 <Link href={`/votes/${b.slug}`} className="link text-[17px] font-bold break-words">
                   {b.title}
@@ -105,9 +120,15 @@ export default function BillList({ bills, sessions, kinds }: Props) {
                 )}
               </div>
               <div className="text-sm">
-                <p>
-                  <span className="font-bold">{b.result}</span>
-                  <span className="ml-3 tabular-nums">
+                <p className="flex flex-wrap items-center gap-x-3">
+                  <span
+                    className={`rounded-full px-3 text-sm font-bold leading-7 ${
+                      PASSED.includes(b.result) ? 'bg-key-tint text-key' : 'bg-coral-tint text-no'
+                    }`}
+                  >
+                    {b.result}
+                  </span>
+                  <span className="tabular-nums">
                     賛成 {b.yesCount}、反対 {b.noCount}
                   </span>
                 </p>
@@ -121,7 +142,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
         <div className="mt-6">
           <button
             onClick={() => setLimit((l) => l + PAGE)}
-            className="inline-flex min-h-12 items-center rounded-lg border border-key bg-white px-6 font-bold text-key hover:bg-key-tint"
+            className="inline-flex min-h-12 items-center rounded-full border-2 border-key bg-white px-7 font-bold text-key hover:bg-key-tint"
           >
             続きを表示する（残り{filtered.length - limit}件）
           </button>

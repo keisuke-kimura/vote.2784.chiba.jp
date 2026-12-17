@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { ButtonLink, Section, ext } from '@/components/council/ui';
+import Countdown from '@/components/council/Countdown';
 import { councilMeta, ELECTION_2027, KAIHA_SEAT_COLORS } from '@/data/council';
 import { bills } from '@/data/council/bills';
 
@@ -25,7 +26,7 @@ function SeatChart() {
         {seats.map((k, i) => (
           <span
             key={i}
-            className={`aspect-square rounded-[3px] ${k ? '' : 'border-2 border-dashed border-ink-muted bg-white'}`}
+            className={`aspect-square rounded-full ${k ? '' : 'border-2 border-dashed border-ink-muted bg-white'}`}
             style={k ? { backgroundColor: KAIHA_SEAT_COLORS[k] ?? '#7f7f7f' } : undefined}
           />
         ))}
@@ -34,7 +35,7 @@ function SeatChart() {
         <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-2 max-w-[640px] text-[15px]">
           {councilMeta.kaiha.map((k) => (
             <li key={k.name} className="flex items-center gap-2.5 border-b border-line-weak pb-1.5">
-              <span className="size-3.5 shrink-0 rounded-[2px]" style={{ backgroundColor: KAIHA_SEAT_COLORS[k.name] }} aria-hidden="true" />
+              <span className="size-3.5 shrink-0 rounded-full" style={{ backgroundColor: KAIHA_SEAT_COLORS[k.name] }} aria-hidden="true" />
               <Link href={`/members?kaiha=${encodeURIComponent(k.name)}`} className="link">
                 {k.name}
               </Link>
@@ -43,7 +44,7 @@ function SeatChart() {
           ))}
           {vacancies > 0 && (
             <li className="flex items-center gap-2.5 border-b border-line-weak pb-1.5">
-              <span className="size-3.5 shrink-0 rounded-[2px] border-2 border-dashed border-ink-muted" aria-hidden="true" />
+              <span className="size-3.5 shrink-0 rounded-full border-2 border-dashed border-ink-muted" aria-hidden="true" />
               欠員
               <span className="ml-auto tabular-nums font-bold">{vacancies}</span>
             </li>
@@ -60,69 +61,71 @@ function SeatChart() {
 export default function CouncilTopPage() {
   return (
     <CouncilShell current="top">
-      <div className={`${CONTAINER} pt-10 pb-12 sm:pt-14`}>
-        <h1 className="text-[32px] sm:text-[45px] font-bold leading-[1.3] text-ink">
-          船橋市議会議員選挙 2027
-        </h1>
-        <p className="mt-5 max-w-[36em] text-lg leading-[1.8] text-ink-sub">
-          いまの議員{councilMeta.current}人が、この4年間の議会で何をしてきたか。一般質問、議決での賛否、政務活動費を、議会の公開資料から整理しました。
-        </p>
-        <dl className="mt-8 grid max-w-[720px] grid-cols-1 border-t border-line sm:grid-cols-[10em_1fr]">
-          <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line sm:py-3">投票日</dt>
-          <dd className="pb-3 border-b border-line sm:py-3">
-            <span className="text-2xl font-bold">{ELECTION_2027.votingDay}</span>
-            <span className="block text-sm text-ink-sub">{ELECTION_2027.votingDayNote}</span>
-          </dd>
-          <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line sm:py-3">告示日</dt>
-          <dd className="pb-3 border-b border-line sm:py-3">
-            {ELECTION_2027.noticeDay}
-            <span className="block text-sm text-ink-sub">{ELECTION_2027.noticeDayNote}</span>
-          </dd>
-          <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line sm:py-3">いまの議員の任期</dt>
-          <dd className="pb-3 border-b border-line sm:py-3">{ELECTION_2027.termEnd}まで</dd>
-          <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line sm:py-3">立候補予定者説明会</dt>
-          <dd className="pb-3 border-b border-line sm:py-3">
-            {ELECTION_2027.briefing}（船橋市選挙管理委員会）
-          </dd>
-        </dl>
-        <p className="mt-3 text-sm">
-          <a href="https://www.city.funabashi.lg.jp/shisei/senkyo/index.html" {...ext} className="link">
-            船橋市選挙管理委員会のページ（外部サイト）
-          </a>
-        </p>
+      <div className="bg-sun">
+        <div className={`${CONTAINER} pt-10 pb-12 sm:pt-14 sm:pb-16`}>
+          <h1 className="text-[34px] sm:text-[52px] font-bold leading-[1.25] text-ink">
+            船橋市議会議員選挙 <span className="whitespace-nowrap">2027</span>
+          </h1>
+          <p className="mt-5 max-w-[34em] text-lg leading-[1.8] text-ink">
+            いまの議員{councilMeta.current}人が、この4年間の議会で何をしてきたか。一般質問、議決での賛否、政務活動費を、議会の公開資料から整理しました。
+          </p>
+          <div className="mt-7">
+            <Countdown />
+          </div>
+          <dl className="mt-8 grid max-w-[720px] grid-cols-1 rounded-2xl bg-white px-5 py-2 sm:grid-cols-[10em_1fr] sm:px-6">
+            <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line-weak sm:py-3">投票日</dt>
+            <dd className="pb-3 border-b border-line-weak sm:py-3">
+              <span className="text-2xl font-bold">{ELECTION_2027.votingDay}</span>
+              <span className="block text-sm text-ink-sub">{ELECTION_2027.votingDayNote}</span>
+            </dd>
+            <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line-weak sm:py-3">告示日</dt>
+            <dd className="pb-3 border-b border-line-weak sm:py-3">
+              {ELECTION_2027.noticeDay}
+              <span className="block text-sm text-ink-sub">{ELECTION_2027.noticeDayNote}</span>
+            </dd>
+            <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line-weak sm:py-3">いまの議員の任期</dt>
+            <dd className="pb-3 border-b border-line-weak sm:py-3">{ELECTION_2027.termEnd}まで</dd>
+            <dt className="pt-3 text-sm text-ink-sub sm:py-3">立候補予定者説明会</dt>
+            <dd className="pb-3 sm:py-3">
+              {ELECTION_2027.briefing}（船橋市選挙管理委員会）
+              <a href="https://www.city.funabashi.lg.jp/shisei/senkyo/index.html" {...ext} className="link block text-sm">
+                船橋市選挙管理委員会のページ（外部サイト）
+              </a>
+            </dd>
+          </dl>
+        </div>
       </div>
+      <div className="h-3 bg-sea" aria-hidden="true" />
 
       <div className={CONTAINER}>
-        <Section title={`いまの市議会（定数${councilMeta.seats}）`}>
+        <Section title={`いまの市議会（定数${councilMeta.seats}）`} accent="sea" className="pt-12">
           <SeatChart />
         </Section>
 
-        <Section title="議員と議案を調べる">
-          <div className="grid gap-8 md:grid-cols-2">
-            <div>
+        <Section title="議員と議案を調べる" accent="coral">
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="rounded-2xl bg-leaf-tint p-6 sm:p-7">
               <h3 className="text-xl font-bold">議員一覧</h3>
-              <p className="mt-2 text-ink-sub">
+              <p className="mt-2 text-ink">
                 {councilMeta.current}人の会派・期数・一般質問の回数を一覧にしています。議員ごとのページでは、経歴、本人が掲げる政策、一般質問のテーマ、議決での賛否、政務活動費をまとめています。
               </p>
-              <div className="mt-4">
+              <div className="mt-5">
                 <ButtonLink href="/members">議員一覧を見る</ButtonLink>
               </div>
             </div>
-            <div>
+            <div className="rounded-2xl bg-coral-tint p-6 sm:p-7">
               <h3 className="text-xl font-bold">議案ごとの賛否</h3>
-              <p className="mt-2 text-ink-sub">
+              <p className="mt-2 text-ink">
                 全会一致にならなかった{bills.length}件の議案・陳情・意見書について、どの会派・議員が賛成し、反対したかを確認できます。
               </p>
-              <div className="mt-4">
-                <ButtonLink href="/votes" variant="secondary">
-                  議案ごとの賛否を見る
-                </ButtonLink>
+              <div className="mt-5">
+                <ButtonLink href="/votes">議案ごとの賛否を見る</ButtonLink>
               </div>
             </div>
           </div>
         </Section>
 
-        <Section title="このサイトの考え方">
+        <Section title="このサイトの考え方" accent="leaf">
           <ul className="max-w-[44em] list-disc space-y-2 pl-5">
             <li>点数付けやランキングはしていません。回数の多い・少ないだけで、議員の良し悪しは判断できません。</li>
             <li>本人の主張と、議会の記録を分けて載せています。主張の内容は検証していません。</li>

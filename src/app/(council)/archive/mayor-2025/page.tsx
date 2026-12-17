@@ -109,7 +109,7 @@ export default function Mayor2025ArchivePage() {
       </PageHeader>
 
       <div className={CONTAINER}>
-        <Section
+        <Section accent="sea"
           title="市長選挙"
           note="得票の割合は、5人の得票の合計に対する割合です。候補者名を押すと、選挙期間中に公開していた候補者ページを開きます。"
         >
@@ -127,7 +127,7 @@ export default function Mayor2025ArchivePage() {
           />
         </Section>
 
-        <Section
+        <Section accent="coral"
           title="市議会議員補欠選挙（欠員1）"
           note="当選した大沢たかのりさんは、いまの市議会議員の一人です。"
         >
@@ -147,7 +147,7 @@ export default function Mayor2025ArchivePage() {
           />
         </Section>
 
-        <Section title="選挙期間中のページ" note="当時の内容のまま残しています。候補者の政策は選挙時点のものです。">
+        <Section accent="leaf" title="選挙期間中のページ" note="当時の内容のまま残しています。候補者の政策は選挙時点のものです。">
           <ul className="list-disc space-y-2 pl-6">
             <li>
               <Link href="/archive/mayor-2025/campaign" className="link">
@@ -167,7 +167,7 @@ export default function Mayor2025ArchivePage() {
           </ul>
         </Section>
 
-        <Section title="出典">
+        <Section accent="sun" title="出典">
           <ul className="list-disc space-y-2 pl-6">
             <li>
               <a href={RESULT_URL} {...ext} className="link">

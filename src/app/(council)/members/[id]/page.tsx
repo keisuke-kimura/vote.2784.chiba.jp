@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { CitedList } from '@/components/council/CitedText';
-import { Section, VoteTag, ext } from '@/components/council/ui';
+import { KaihaDot, Section, VoteTag, ext } from '@/components/council/ui';
 import { ageAt2027, councilMembers, councilMeta, getMember, voteItems } from '@/data/council';
 import type { MemberVote } from '@/types/council';
 
@@ -76,6 +76,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
             <dl className="mt-4 grid max-w-[640px] grid-cols-[7em_1fr] border-t border-line text-[15px]">
               <dt className="border-b border-line py-2 text-ink-sub">会派</dt>
               <dd className="border-b border-line py-2">
+                <KaihaDot kaiha={m.kaiha} className="mr-2" />
                 {m.kaiha}
                 {m.kaihaRep && '（会派代表）'}
               </dd>
@@ -119,7 +120,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           </div>
         </div>
 
-        <div className="mt-6 max-w-[720px] border-l-4 border-key bg-key-tint px-4 py-3">
+        <div className="mt-6 max-w-[720px] rounded-2xl bg-sun-tint px-5 py-4">
           <p className="font-bold">2027年の選挙：{m.status2027.status === '不明' ? '立候補の公表は確認できていません' : m.status2027.status}</p>
           <p className="mt-1 text-sm text-ink-sub">
             {m.status2027.basis}
@@ -134,14 +135,14 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           </p>
         </div>
 
-        <dl className="mt-8 grid grid-cols-2 border-t border-line lg:grid-cols-4">
+        <dl className="mt-8 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {[
             ['一般質問をした会期', `${gq.count ?? '—'}`, `/ ${gq.sessions ?? councilMeta.sessionsInTerm}会期`],
             ['市長提出議案などへの反対', `${m.votes.againstMayor ?? '—'}`, '件'],
             ['会派と異なる投票', `${m.votes.differs ?? '—'}`, '件'],
             ['政務活動費の支出率', totalGranted ? `${Math.round((totalSpent / totalGranted) * 100)}` : '—', totalGranted ? '%（令和5〜7年度）' : ''],
-          ].map(([label, value, unit]) => (
-            <div key={label} className="border-b border-line py-3 pr-4">
+          ].map(([label, value, unit], i) => (
+            <div key={label} className={`rounded-2xl px-4 py-3 ${['bg-sea-tint', 'bg-coral-tint', 'bg-leaf-tint', 'bg-sun-tint'][i]}`}>
               <dt className="text-sm text-ink-sub">{label}</dt>
               <dd className="mt-1">
                 <span className="text-[28px] font-bold tabular-nums leading-none">{value}</span>
@@ -154,10 +155,10 @@ export default async function CouncilMemberPage({ params }: PageProps) {
 
         <nav aria-label="このページの目次" className="mt-8">
           <p className="text-sm font-bold">このページの内容</p>
-          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+          <ul className="mt-2 flex flex-wrap gap-2">
             {toc.map(([href, label]) => (
               <li key={href}>
-                <a href={`#${href}`} className="link">
+                <a href={`#${href}`} className="inline-block rounded-full border-2 border-key px-3.5 font-bold leading-8 text-key hover:bg-key-tint">
                   {label}
                 </a>
               </li>
@@ -167,7 +168,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
       </div>
 
       <div className={CONTAINER}>
-        <Section id="career" title="経歴・選挙">
+        <Section accent="sea" id="career" title="経歴・選挙">
           {m.election && (
             <div className="mb-5 max-w-[46em]">
               <p className="font-bold">{m.election.label}</p>
@@ -185,7 +186,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           <CitedList items={p.career} sources={p.sources} />
         </Section>
 
-        <Section
+        <Section accent="sun"
           id="policies"
           title="本人が掲げる政策"
           note="議員本人のサイトや選挙公報などでの主張をまとめたものです。実績や効果をこのサイトで確かめたものではありません。"
@@ -193,7 +194,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           <CitedList items={p.policies} sources={p.sources} empty="本人のサイトや選挙公報などから整理できる政策の情報は、まだありません。" />
         </Section>
 
-        <Section
+        <Section accent="coral"
           id="questions"
           title={`一般質問（${asked.length}回）`}
           note={
@@ -246,7 +247,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           )}
         </Section>
 
-        <Section
+        <Section accent="leaf"
           id="votes"
           title="議決での投票"
           note="今任期（2023年5月〜2026年11月24日）の、全会一致で可決・採択されなかった議決が対象です。開会中の令和8年第4回定例会は、11月24日の議決分だけ反映しています。請願・陳情への「反対」は、採択に反対したという意味です。"
@@ -268,7 +269,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           <VoteList title={`市長提出議案・認定・諮問への反対（${againstMayor.length}件）`} list={againstMayor} empty="反対した議案などはありません。" />
         </Section>
 
-        <Section
+        <Section accent="sun"
           id="expenses"
           title="政務活動費"
           note="手書きの収支報告書（スキャン画像）を読み取ったもので、読み違いがあるかもしれません。正確な金額は原本で確認してください。"
@@ -309,7 +310,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
         </Section>
 
         {hasActivities && (
-          <Section id="activities" title="主な活動・報道" note="議員本人の発信と報道をもとにしています。">
+          <Section accent="coral" id="activities" title="主な活動・報道" note="議員本人の発信と報道をもとにしています。">
             {p.activities.length > 0 && <CitedList items={p.activities} sources={p.sources} />}
             {p.news.length > 0 && (
               <>
@@ -320,7 +321,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           </Section>
         )}
 
-        <Section id="sources" title="出典" note={`取得日：${councilMeta.updatedAt}`}>
+        <Section accent="sea" id="sources" title="出典" note={`取得日：${councilMeta.updatedAt}`}>
           <ol className="max-w-[52em] space-y-1.5 text-sm">
             {p.sources.map((s) => (
               <li key={s.n} id={`source-${s.n}`} className="break-all">
