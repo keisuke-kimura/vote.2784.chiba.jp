@@ -5,7 +5,7 @@ import JsonLd from '../JsonLd';
 import { SITE_URL } from '@/lib/seo';
 
 export type Crumb = { label: string; href?: string };
-type NavKey = 'top' | 'candidates' | 'members' | 'themes' | 'areas' | 'votes' | 'guide' | 'about';
+type NavKey = 'top' | 'candidates' | 'members' | 'themes' | 'areas' | 'votes' | 'guide' | 'match' | 'about';
 
 type Props = {
   current?: NavKey;

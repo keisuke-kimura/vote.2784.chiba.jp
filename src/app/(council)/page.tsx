@@ -231,6 +231,16 @@ export default function CouncilTopPage() {
         </Section>
 
         <Link
+          href="/match"
+          className="mt-6 flex flex-col gap-1 rounded-2xl border-2 border-night bg-sea-tint px-5 py-4 hover:bg-sea sm:flex-row sm:items-center sm:justify-between"
+        >
+          <span>
+            <span className="block text-lg font-bold">議案で比べる</span>
+            <span className="block text-sm text-ink-sub">実際に採決された議案に賛成・反対で答えると、各会派・議員の投票とどれだけ同じだったかが分かります。</span>
+          </span>
+          <span className="shrink-0 font-bold text-key underline underline-offset-4">試す</span>
+        </Link>
+        <Link
           href="/guide"
           className="my-6 flex flex-col gap-1 rounded-2xl border-2 border-night bg-sun-tint px-5 py-4 hover:bg-sun sm:flex-row sm:items-center sm:justify-between"
         >
