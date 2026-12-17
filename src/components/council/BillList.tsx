@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Search, ChevronRight } from 'lucide-react';
 import type { BillSummary } from '@/types/council';
+import { VoteRatio } from './ui';
 
 type Props = {
   bills: BillSummary[]; // 新しい順
@@ -13,6 +13,7 @@ type Props = {
 
 const PAGE = 40;
 const PASSED = ['可決', '採択', '採択送付', '認定', '同意', '異議なし', '撤回承認'];
+const FIELD = 'h-12 w-full rounded-lg border border-ink-muted bg-white px-3 text-base';
 
 function shortKaiha(k: string) {
   const m = k.match(/^無所属\((.+)\)$/);
@@ -37,47 +38,32 @@ export default function BillList({ bills, sessions, kinds }: Props) {
     );
   }, [bills, q, kind, session, result]);
 
-  const reset = () => setLimit(PAGE);
-  const chip = (active: boolean) =>
-    `px-3 py-1.5 rounded-full text-sm border transition-colors ${
-      active ? 'bg-gray-900 text-white border-gray-900' : 'bg-white text-gray-700 border-gray-200 hover:border-gray-400'
-    }`;
+  const update = <T,>(set: (v: T) => void) => (v: T) => {
+    set(v);
+    setLimit(PAGE);
+  };
 
   return (
     <div>
-      <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 space-y-3">
-        <label className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-2 focus-within:border-blue-400">
-          <Search className="w-4 h-4 text-gray-400 shrink-0" />
-          <input
-            value={q}
-            onChange={(e) => {
-              setQ(e.target.value);
-              reset();
-            }}
-            placeholder="件名で検索（例：給食、補正予算、意見書）"
-            className="w-full outline-none text-sm bg-transparent"
-          />
+      <div className="grid gap-4 rounded-lg border border-line bg-surface p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
+        <label className="block sm:col-span-2 lg:col-span-1">
+          <span className="mb-1 block text-sm font-bold">件名</span>
+          <input value={q} onChange={(e) => update(setQ)(e.target.value)} placeholder="例：補正予算" className={FIELD} />
         </label>
-        <div className="flex flex-wrap gap-2">
-          <button className={chip(kind === '')} onClick={() => { setKind(''); reset(); }}>
-            すべての種類
-          </button>
-          {kinds.map((k) => (
-            <button key={k.name} className={chip(kind === k.name)} onClick={() => { setKind(k.name); reset(); }} title={k.note}>
-              {k.name}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2 items-center">
-          <select
-            value={session}
-            onChange={(e) => {
-              setSession(e.target.value);
-              reset();
-            }}
-            className="border border-gray-200 rounded-lg px-2 py-1.5 text-sm bg-white"
-            aria-label="会期"
-          >
+        <label className="block">
+          <span className="mb-1 block text-sm font-bold">種類</span>
+          <select value={kind} onChange={(e) => update(setKind)(e.target.value)} className={FIELD}>
+            <option value="">すべての種類</option>
+            {kinds.map((k) => (
+              <option key={k.name} value={k.name}>
+                {k.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-sm font-bold">会期</span>
+          <select value={session} onChange={(e) => update(setSession)(e.target.value)} className={FIELD}>
             <option value="">すべての会期</option>
             {sessions.map((s) => (
               <option key={s} value={s}>
@@ -85,75 +71,59 @@ export default function BillList({ bills, sessions, kinds }: Props) {
               </option>
             ))}
           </select>
-          <select
-            value={result}
-            onChange={(e) => {
-              setResult(e.target.value as typeof result);
-              reset();
-            }}
-            className="border border-gray-200 rounded-lg px-2 py-1.5 text-sm bg-white"
-            aria-label="結果"
-          >
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-sm font-bold">結果</span>
+          <select value={result} onChange={(e) => update(setResult)(e.target.value as typeof result)} className={FIELD}>
             <option value="">すべての結果</option>
             <option value="passed">可決・採択など</option>
             <option value="rejected">否決・不採択</option>
           </select>
-          <span className="text-sm text-gray-500 ml-auto">{filtered.length}件</span>
-        </div>
+        </label>
       </div>
 
-      <ul className="mt-4 space-y-2">
-        {filtered.slice(0, limit).map((b) => {
-          const passed = PASSED.includes(b.result);
-          const total = b.yesCount + b.noCount;
-          return (
-            <li key={b.slug}>
-              <Link
-                href={`/council/votes/${b.slug}`}
-                className="flex gap-3 items-center bg-white border border-gray-200 rounded-xl p-4 hover:border-blue-300 hover:shadow-sm transition"
-              >
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs text-gray-500">
-                    {b.session}・{b.kind}
-                    {b.no}・{b.date.replaceAll('-', '/')}
-                  </p>
-                  <p className="font-semibold text-gray-900 mt-1 break-words leading-snug">{b.title}</p>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
-                    <span
-                      className={`text-xs font-semibold px-2 py-0.5 rounded ${
-                        passed ? 'bg-blue-50 text-blue-700' : 'bg-rose-50 text-rose-700'
-                      }`}
-                    >
-                      {b.result}
-                    </span>
-                    <span className="text-xs text-gray-600">
-                      賛成 {b.yesCount}・反対 {b.noCount}
-                    </span>
-                    <span className="flex h-1.5 w-24 rounded-full overflow-hidden bg-gray-100" aria-hidden>
-                      <span className="bg-blue-400" style={{ width: `${total ? (b.yesCount / total) * 100 : 0}%` }} />
-                      <span className="bg-rose-400" style={{ width: `${total ? (b.noCount / total) * 100 : 0}%` }} />
-                    </span>
-                  </div>
-                  {b.noKaiha.length > 0 && (
-                    <p className="text-xs text-gray-500 mt-1.5 break-words">
-                      反対：{b.noKaiha.map(shortKaiha).join('、')}
-                    </p>
-                  )}
-                </div>
-                <ChevronRight className="w-5 h-5 text-gray-300 shrink-0" />
-              </Link>
+      <p className="mt-6 mb-2 text-sm text-ink-sub" aria-live="polite">
+        {filtered.length}件
+      </p>
+
+      {filtered.length === 0 ? (
+        <p className="border-t border-line py-10">条件に合う案件はありません。件名や絞り込みの条件を変えてください。</p>
+      ) : (
+        <ul className="border-t border-ink">
+          {filtered.slice(0, limit).map((b) => (
+            <li key={b.slug} className="grid gap-x-8 gap-y-2 border-b border-line py-4 md:grid-cols-[1fr_15em]">
+              <div className="min-w-0">
+                <p className="text-sm text-ink-sub">
+                  {b.session}、{b.kind}
+                  {b.no}、{b.date.replaceAll('-', '/')}
+                </p>
+                <Link href={`/council/votes/${b.slug}`} className="link text-[17px] font-bold break-words">
+                  {b.title}
+                </Link>
+                {b.noKaiha.length > 0 && (
+                  <p className="mt-1 text-sm text-ink-sub break-words">反対：{b.noKaiha.map(shortKaiha).join('、')}</p>
+                )}
+              </div>
+              <div className="text-sm">
+                <p>
+                  <span className="font-bold">{b.result}</span>
+                  <span className="ml-3 tabular-nums">
+                    賛成 {b.yesCount}、反対 {b.noCount}
+                  </span>
+                </p>
+                <VoteRatio yes={b.yesCount} no={b.noCount} className="mt-1.5 max-w-[15em]" />
+              </div>
             </li>
-          );
-        })}
-      </ul>
-      {filtered.length === 0 && <p className="text-sm text-gray-500 mt-6 text-center">条件に合う案件はありません。</p>}
+          ))}
+        </ul>
+      )}
       {filtered.length > limit && (
-        <div className="text-center mt-6">
+        <div className="mt-6">
           <button
             onClick={() => setLimit((l) => l + PAGE)}
-            className="px-5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-gray-500"
+            className="inline-flex min-h-12 items-center rounded-lg border border-key bg-white px-6 font-bold text-key hover:bg-key-tint"
           >
-            さらに表示（残り{filtered.length - limit}件）
+            続きを表示する（残り{filtered.length - limit}件）
           </button>
         </div>
       )}

@@ -1,43 +1,45 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Search, ChevronRight } from 'lucide-react';
 import type { CouncilMemberSummary } from '@/types/council';
 
 type SortKey = 'kaiha' | 'kana' | 'termDesc' | 'questionsDesc';
 
 const SORTS: { key: SortKey; label: string }[] = [
   { key: 'kaiha', label: '会派順' },
-  { key: 'kana', label: '名前順' },
+  { key: 'kana', label: '名前順（五十音）' },
   { key: 'termDesc', label: '期数が多い順' },
   { key: 'questionsDesc', label: '一般質問が多い順' },
 ];
 
-const STATUS_STYLE: Record<CouncilMemberSummary['status2027'], string> = {
-  市議選に立候補予定: 'bg-blue-50 text-blue-700 border-blue-200',
-  県議選に立候補予定: 'bg-purple-50 text-purple-700 border-purple-200',
-  不明: 'bg-gray-50 text-gray-500 border-gray-200',
-};
-
 type Props = {
   members: CouncilMemberSummary[];
   kaihaOrder: string[];
-  kaihaColors: Record<string, string>;
   sessionsInTerm: number;
 };
 
-export default function MemberList({ members, kaihaOrder, kaihaColors, sessionsInTerm }: Props) {
-  const [kaiha, setKaiha] = useState<string>('すべて');
+const FIELD = 'h-12 w-full rounded-lg border border-ink-muted bg-white px-3 text-base';
+
+function status(s: CouncilMemberSummary['status2027']) {
+  return s === '不明' ? '—' : s.replace('に立候補予定', '');
+}
+
+export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Props) {
+  const [kaiha, setKaiha] = useState('');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('kaiha');
 
+  // トップの議席図からの「?kaiha=」を反映
+  useEffect(() => {
+    const k = new URLSearchParams(window.location.search).get('kaiha');
+    if (k && kaihaOrder.includes(k)) setKaiha(k);
+  }, [kaihaOrder]);
+
   const shown = useMemo(() => {
     const q = query.trim();
-    const list = members.filter(
-      (m) => (kaiha === 'すべて' || m.kaiha === kaiha) && (!q || m.name.includes(q) || m.kana.includes(q)),
-    );
+    const list = members.filter((m) => (!kaiha || m.kaiha === kaiha) && (!q || m.name.includes(q) || m.kana.includes(q)));
     const byKana = (a: CouncilMemberSummary, b: CouncilMemberSummary) => a.kana.localeCompare(b.kana, 'ja');
     return [...list].sort((a, b) => {
       switch (sort) {
@@ -55,106 +57,113 @@ export default function MemberList({ members, kaihaOrder, kaihaColors, sessionsI
 
   return (
     <div>
-      <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 mb-6 space-y-4">
-        <div className="flex flex-col sm:flex-row gap-3">
-          <label className="relative flex-1">
-            <span className="sr-only">名前で検索</span>
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="名前・よみがなで検索"
-              className="w-full pl-9 pr-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </label>
-          <label className="sm:w-56">
-            <span className="sr-only">並び替え</span>
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as SortKey)}
-              className="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              {SORTS.map((s) => (
-                <option key={s.key} value={s.key}>
-                  {s.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="会派で絞り込み">
-          {['すべて', ...kaihaOrder].map((k) => (
-            <button
-              key={k}
-              onClick={() => setKaiha(k)}
-              aria-pressed={kaiha === k}
-              className={`px-3 py-1.5 rounded-full text-sm border transition-colors cursor-pointer ${
-                kaiha === k ? 'bg-gray-900 text-white border-gray-900' : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
-              }`}
-            >
-              {k}
-              {k !== 'すべて' && (
-                <span className="ml-1 opacity-70">{members.filter((m) => m.kaiha === k).length}</span>
-              )}
-            </button>
-          ))}
-        </div>
+      <div className="grid gap-4 border border-line rounded-lg bg-surface p-4 sm:grid-cols-3 sm:p-5">
+        <label className="block">
+          <span className="mb-1 block text-sm font-bold">名前・よみがな</span>
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="例：たきぐち" className={FIELD} />
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-sm font-bold">会派</span>
+          <select value={kaiha} onChange={(e) => setKaiha(e.target.value)} className={FIELD}>
+            <option value="">すべての会派</option>
+            {kaihaOrder.map((k) => (
+              <option key={k} value={k}>
+                {k}（{members.filter((m) => m.kaiha === k).length}人）
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-sm font-bold">並び順</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className={FIELD}>
+            {SORTS.map((s) => (
+              <option key={s.key} value={s.key}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
-      <p className="text-sm text-gray-600 mb-3">{shown.length}名を表示</p>
+      <p className="mt-6 mb-2 text-sm text-ink-sub" aria-live="polite">
+        {shown.length}人
+      </p>
 
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-        {shown.map((m) => (
-          <li key={m.id}>
-            <Link
-              href={`/council/members/${m.id}`}
-              className="group flex gap-4 h-full bg-white border border-gray-200 rounded-2xl p-4 hover:border-blue-300 hover:shadow-md transition-all"
-            >
-              {m.photo && (
-                <Image
-                  src={m.photo}
-                  alt={`${m.name}議員の写真`}
-                  width={72}
-                  height={90}
-                  className="w-[72px] h-[90px] object-cover rounded-lg shrink-0 bg-gray-100"
-                />
-              )}
-              <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-2">
+      {shown.length === 0 ? (
+        <p className="border-t border-line py-10">条件に合う議員はいません。名前や会派の条件を変えてください。</p>
+      ) : (
+        <>
+          {/* PC：表 */}
+          <table className="hidden w-full border-collapse text-[15px] md:table">
+            <thead>
+              <tr className="border-y border-ink text-left text-sm">
+                <th scope="col" className="py-2.5 pr-3 font-bold">氏名</th>
+                <th scope="col" className="py-2.5 pr-3 font-bold">会派</th>
+                <th scope="col" className="py-2.5 pr-3 font-bold text-right">期数</th>
+                <th scope="col" className="py-2.5 pr-3 font-bold text-right">生年</th>
+                <th scope="col" className="py-2.5 pr-3 font-bold text-right">
+                  一般質問
+                  <span className="block text-xs font-normal text-ink-sub">{sessionsInTerm}会期中</span>
+                </th>
+                <th scope="col" className="py-2.5 pr-3 font-bold text-right">
+                  会派と異なる投票
+                </th>
+                <th scope="col" className="py-2.5 font-bold">2027年の選挙</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((m) => (
+                <tr key={m.id} className="border-b border-line align-middle hover:bg-surface">
+                  <th scope="row" className="py-3 pr-3 text-left font-normal">
+                    <div className="flex items-center gap-3">
+                      {m.photo && (
+                        <Image src={m.photo} alt="" width={40} height={50} className="h-[50px] w-10 shrink-0 object-cover" />
+                      )}
+                      <div>
+                        <span className="block text-xs text-ink-sub">{m.kana}</span>
+                        <Link href={`/council/members/${m.id}`} className="link text-base font-bold">
+                          {m.name}
+                        </Link>
+                        {m.role && <span className="ml-2 text-xs text-ink-sub">{m.role}</span>}
+                      </div>
+                    </div>
+                  </th>
+                  <td className="py-3 pr-3">{m.kaiha}</td>
+                  <td className="py-3 pr-3 text-right tabular-nums">{m.term}期</td>
+                  <td className="py-3 pr-3 text-right tabular-nums">{m.birthYear ?? '—'}</td>
+                  <td className="py-3 pr-3 text-right tabular-nums">{m.questionCount ?? '—'}回</td>
+                  <td className="py-3 pr-3 text-right tabular-nums">{m.differs ?? '—'}件</td>
+                  <td className="py-3">{status(m.status2027)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {/* スマホ：リスト */}
+          <ul className="border-t border-ink md:hidden">
+            {shown.map((m) => (
+              <li key={m.id} className="border-b border-line py-3">
+                <div className="flex gap-3">
+                  {m.photo && <Image src={m.photo} alt="" width={48} height={60} className="h-[60px] w-12 shrink-0 object-cover" />}
                   <div className="min-w-0">
-                    <p className="text-xs text-gray-500 truncate">{m.kana}</p>
-                    <p className="text-lg font-bold text-gray-900 group-hover:text-blue-700 truncate">{m.name}</p>
+                    <span className="block text-xs text-ink-sub">{m.kana}</span>
+                    <Link href={`/council/members/${m.id}`} className="link text-lg font-bold">
+                      {m.name}
+                    </Link>
+                    <p className="text-sm text-ink-sub">
+                      {m.kaiha}、{m.term}期{m.role && `、${m.role}`}
+                    </p>
+                    <p className="text-sm">
+                      一般質問 {m.questionCount ?? '—'}回／会派と異なる投票 {m.differs ?? '—'}件
+                      {m.status2027 !== '不明' && <>／2027年：{status(m.status2027)}</>}
+                    </p>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-blue-500 shrink-0 mt-3" />
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                  <span className={`text-xs px-2 py-0.5 rounded-full border ${kaihaColors[m.kaiha] ?? ''}`}>{m.kaiha}</span>
-                  <span className="text-xs text-gray-600">{m.term}期</span>
-                  {m.birthYear && <span className="text-xs text-gray-600">・{m.birthYear}年生</span>}
-                  {m.role && <span className="text-xs px-2 py-0.5 rounded-full bg-gray-900 text-white">{m.role}</span>}
-                </div>
-                <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                  <div className="bg-gray-50 rounded-lg px-2.5 py-1.5">
-                    <dt className="text-gray-500">一般質問</dt>
-                    <dd className="font-semibold text-gray-900">
-                      {m.questionCount ?? '—'}
-                      <span className="font-normal text-gray-500"> / {sessionsInTerm}会期</span>
-                    </dd>
-                  </div>
-                  <div className="bg-gray-50 rounded-lg px-2.5 py-1.5">
-                    <dt className="text-gray-500">会派と異なる投票</dt>
-                    <dd className="font-semibold text-gray-900">{m.differs ?? '—'}件</dd>
-                  </div>
-                </dl>
-                <p className={`mt-2 inline-block text-xs px-2 py-0.5 rounded border ${STATUS_STYLE[m.status2027]}`}>
-                  2027年：{m.status2027 === '不明' ? '動向不明' : m.status2027}
-                </p>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      {shown.length === 0 && <p className="text-center text-gray-500 py-12">該当する議員はいません</p>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }

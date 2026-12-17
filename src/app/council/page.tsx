@@ -1,144 +1,139 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CalendarDays, Users, ArrowRight, FileSearch } from 'lucide-react';
-import CouncilShell from '@/components/council/CouncilShell';
-import { councilMeta, ELECTION_2027 } from '@/data/council';
+import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
+import { ButtonLink, Section, ext } from '@/components/council/ui';
+import { councilMeta, ELECTION_2027, KAIHA_SEAT_COLORS } from '@/data/council';
+import { bills } from '@/data/council/bills';
 
 export const metadata: Metadata = {
   title: '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
   description: '2027年春の船橋市議会議員選挙に向けて、現職議員の経歴・一般質問・議決での投票・政務活動費を一次資料から整理しています。',
 };
 
-// 会派ごとの帯グラフ色（一覧の会派バッジと同系色）
-const BAR_COLORS: Record<string, string> = {
-  市民民主連合: 'bg-sky-400',
-  公明党: 'bg-violet-400',
-  結: 'bg-emerald-400',
-  清風会: 'bg-amber-400',
-  日本共産党: 'bg-rose-400',
-  飛翔: 'bg-teal-400',
-  市政会: 'bg-orange-400',
-  無所属: 'bg-gray-400',
-};
+function SeatChart() {
+  const seats: (string | null)[] = councilMeta.kaiha.flatMap((k) => Array<string>(k.count).fill(k.name));
+  while (seats.length < councilMeta.seats) seats.push(null);
+  const vacancies = councilMeta.seats - councilMeta.current;
+  const summary = councilMeta.kaiha.map((k) => `${k.name}${k.count}`).join('、');
+  return (
+    <figure>
+      <div
+        role="img"
+        aria-label={`定数${councilMeta.seats}のうち、${summary}${vacancies ? `、欠員${vacancies}` : ''}`}
+        className="grid grid-cols-10 gap-1 sm:gap-1.5 max-w-[560px]"
+      >
+        {seats.map((k, i) => (
+          <span
+            key={i}
+            className={`aspect-square rounded-[3px] ${k ? '' : 'border-2 border-dashed border-ink-muted bg-white'}`}
+            style={k ? { backgroundColor: KAIHA_SEAT_COLORS[k] ?? '#7f7f7f' } : undefined}
+          />
+        ))}
+      </div>
+      <figcaption className="mt-5">
+        <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-2 max-w-[640px] text-[15px]">
+          {councilMeta.kaiha.map((k) => (
+            <li key={k.name} className="flex items-center gap-2.5 border-b border-line-weak pb-1.5">
+              <span className="size-3.5 shrink-0 rounded-[2px]" style={{ backgroundColor: KAIHA_SEAT_COLORS[k.name] }} aria-hidden="true" />
+              <Link href={`/council/members?kaiha=${encodeURIComponent(k.name)}`} className="link">
+                {k.name}
+              </Link>
+              <span className="ml-auto tabular-nums font-bold">{k.count}人</span>
+            </li>
+          ))}
+          {vacancies > 0 && (
+            <li className="flex items-center gap-2.5 border-b border-line-weak pb-1.5">
+              <span className="size-3.5 shrink-0 rounded-[2px] border-2 border-dashed border-ink-muted" aria-hidden="true" />
+              欠員
+              <span className="ml-auto tabular-nums font-bold">{vacancies}</span>
+            </li>
+          )}
+        </ul>
+        <p className="mt-4 max-w-[42em] text-sm text-ink-sub">
+          会派は議会の中のグループで、政党と一致しないことがあります。欠員1は、2025年の市長選挙に議員が立候補して失職したことによるものです。
+        </p>
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function CouncilTopPage() {
-  const vacancies = councilMeta.seats - councilMeta.current;
   return (
-    <CouncilShell title="船橋市議会議員選挙 2027" subtitle="現職議員の活動まとめ">
-      <section className="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          <p className="text-sm font-semibold text-blue-700">2027年 統一地方選挙</p>
-          <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 mt-2 leading-tight">
-            船橋市議会議員選挙
-          </h2>
-          <p className="text-base sm:text-lg text-gray-700 mt-4 max-w-3xl leading-relaxed">
-            投票の前に、いまの議員が4年間で何をしてきたかを確認しましょう。
-            一般質問、議決での賛否、政務活動費など、議会の公開資料から現職{councilMeta.current}名の活動を整理しました。
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/council/members"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity"
-            >
-              現職議員の一覧を見る <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link
-              href="/council/votes"
-              className="inline-flex items-center gap-2 bg-white border border-gray-300 text-gray-800 px-6 py-3 rounded-xl font-semibold hover:border-gray-500 transition-colors"
-            >
-              議案ごとの賛否を見る <ArrowRight className="w-5 h-5" />
-            </Link>
-          </div>
-        </div>
-      </section>
+    <CouncilShell current="top">
+      <div className={`${CONTAINER} pt-10 pb-12 sm:pt-14`}>
+        <h1 className="text-[32px] sm:text-[45px] font-bold leading-[1.3] text-ink">
+          船橋市議会議員選挙 2027
+        </h1>
+        <p className="mt-5 max-w-[36em] text-lg leading-[1.8] text-ink-sub">
+          いまの議員{councilMeta.current}人が、この4年間の議会で何をしてきたか。一般質問、議決での賛否、政務活動費を、議会の公開資料から整理しました。
+        </p>
+        <dl className="mt-8 grid max-w-[720px] grid-cols-1 border-t border-line sm:grid-cols-[10em_1fr]">
+          <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line sm:py-3">投票日</dt>
+          <dd className="pb-3 border-b border-line sm:py-3">
+            <span className="text-2xl font-bold">{ELECTION_2027.votingDay}</span>
+            <span className="block text-sm text-ink-sub">{ELECTION_2027.votingDayNote}</span>
+          </dd>
+          <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line sm:py-3">告示日</dt>
+          <dd className="pb-3 border-b border-line sm:py-3">
+            {ELECTION_2027.noticeDay}
+            <span className="block text-sm text-ink-sub">{ELECTION_2027.noticeDayNote}</span>
+          </dd>
+          <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line sm:py-3">いまの議員の任期</dt>
+          <dd className="pb-3 border-b border-line sm:py-3">{ELECTION_2027.termEnd}まで</dd>
+          <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line sm:py-3">立候補予定者説明会</dt>
+          <dd className="pb-3 border-b border-line sm:py-3">
+            {ELECTION_2027.briefing}（船橋市選挙管理委員会）
+          </dd>
+        </dl>
+        <p className="mt-3 text-sm">
+          <a href="https://www.city.funabashi.lg.jp/shisei/senkyo/index.html" {...ext} className="link">
+            船橋市選挙管理委員会のページ（外部サイト）
+          </a>
+        </p>
+      </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6">
-            <h3 className="flex items-center gap-2 font-bold text-gray-900">
-              <CalendarDays className="w-5 h-5 text-blue-600" /> 選挙の日程
-            </h3>
-            <dl className="mt-4 space-y-3 text-sm">
-              <div>
-                <dt className="text-gray-500">投票日</dt>
-                <dd className="text-lg font-bold text-gray-900">{ELECTION_2027.votingDay}</dd>
-                <dd className="text-xs text-gray-500">{ELECTION_2027.votingDayNote}</dd>
-              </div>
-              <div>
-                <dt className="text-gray-500">告示日</dt>
-                <dd className="font-semibold text-gray-900">{ELECTION_2027.noticeDay}</dd>
-                <dd className="text-xs text-gray-500">{ELECTION_2027.noticeDayNote}</dd>
-              </div>
-              <div>
-                <dt className="text-gray-500">現議員の任期満了</dt>
-                <dd className="font-semibold text-gray-900">{ELECTION_2027.termEnd}</dd>
-              </div>
-              <div>
-                <dt className="text-gray-500">立候補予定者説明会（市選挙管理委員会）</dt>
-                <dd className="font-semibold text-gray-900">{ELECTION_2027.briefing}</dd>
-              </div>
-            </dl>
-            <a
-              href="https://www.city.funabashi.lg.jp/shisei/senkyo/index.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-blue-600 hover:underline mt-4 inline-block"
-            >
-              船橋市選挙管理委員会のページ
-            </a>
-          </div>
+      <div className={CONTAINER}>
+        <Section title={`いまの市議会（定数${councilMeta.seats}）`}>
+          <SeatChart />
+        </Section>
 
-          <div className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6">
-            <h3 className="flex items-center gap-2 font-bold text-gray-900">
-              <Users className="w-5 h-5 text-purple-600" /> いまの市議会
-            </h3>
-            <p className="text-sm text-gray-700 mt-4">
-              定数 <span className="font-bold text-gray-900">{councilMeta.seats}</span>・現員{' '}
-              <span className="font-bold text-gray-900">{councilMeta.current}</span>
-              {vacancies > 0 && <>（欠員{vacancies}）</>}
-            </p>
-            <div className="flex h-4 rounded-full overflow-hidden mt-3" role="img" aria-label="会派別の議席数">
-              {councilMeta.kaiha.map((k) => (
-                <div key={k.name} className={BAR_COLORS[k.name] ?? 'bg-gray-300'} style={{ width: `${(k.count / councilMeta.seats) * 100}%` }} />
-              ))}
+        <Section title="議員と議案を調べる">
+          <div className="grid gap-8 md:grid-cols-2">
+            <div>
+              <h3 className="text-xl font-bold">議員一覧</h3>
+              <p className="mt-2 text-ink-sub">
+                {councilMeta.current}人の会派・期数・一般質問の回数を一覧にしています。議員ごとのページでは、経歴、本人が掲げる政策、一般質問のテーマ、議決での賛否、政務活動費をまとめています。
+              </p>
+              <div className="mt-4">
+                <ButtonLink href="/council/members">議員一覧を見る</ButtonLink>
+              </div>
             </div>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
-              {councilMeta.kaiha.map((k) => (
-                <li key={k.name} className="flex items-center gap-2">
-                  <span className={`w-2.5 h-2.5 rounded-full ${BAR_COLORS[k.name] ?? 'bg-gray-300'}`} />
-                  <span className="text-gray-700">{k.name}</span>
-                  <span className="ml-auto font-semibold text-gray-900">{k.count}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-xs text-gray-500 mt-3 leading-relaxed">
-              会派は議会内のグループで、政党とは一致しない場合があります。欠員1は、2025年の市長選挙に議員が立候補して失職したことによるものです。
-            </p>
+            <div>
+              <h3 className="text-xl font-bold">議案ごとの賛否</h3>
+              <p className="mt-2 text-ink-sub">
+                全会一致にならなかった{bills.length}件の議案・陳情・意見書について、どの会派・議員が賛成し、反対したかを確認できます。
+              </p>
+              <div className="mt-4">
+                <ButtonLink href="/council/votes" variant="secondary">
+                  議案ごとの賛否を見る
+                </ButtonLink>
+              </div>
+            </div>
           </div>
-        </section>
+        </Section>
 
-        <section className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6">
-          <h3 className="flex items-center gap-2 font-bold text-gray-900">
-            <FileSearch className="w-5 h-5 text-emerald-600" /> このサイトで分かること
-          </h3>
-          <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-            {[
-              ['一般質問', '今任期12回の定例会で、いつ・どんなテーマを質問したか'],
-              ['議決での投票', '全会一致にならなかった議案・陳情で、どちらに投票したか。会派と異なる投票も'],
-              ['政務活動費', '交付された活動費をいくら使い、いくら返したか'],
-              ['経歴・主張', '本人の経歴と掲げる政策（本人の主張として区別して掲載）'],
-            ].map(([t, d]) => (
-              <li key={t} className="bg-gray-50 rounded-xl p-4">
-                <p className="font-semibold text-gray-900">{t}</p>
-                <p className="text-gray-600 mt-1">{d}</p>
-              </li>
-            ))}
+        <Section title="このサイトの考え方">
+          <ul className="max-w-[44em] list-disc space-y-2 pl-5">
+            <li>点数付けやランキングはしていません。回数の多い・少ないだけで、議員の良し悪しは判断できません。</li>
+            <li>本人の主張と、議会の記録を分けて載せています。主張の内容は検証していません。</li>
+            <li>すべての項目に出典を付けています。立候補者の一覧は、告示のあとに載せる予定です。</li>
           </ul>
-          <p className="text-xs text-gray-500 mt-4 leading-relaxed">
-            点数付けやランキングは行っていません。数字は議会の公開資料にもとづく記録で、多い・少ないだけで議員の良し悪しを判断できるものではありません。
-            立候補者の一覧は告示後に掲載する予定です。
+          <p className="mt-4">
+            <Link href="/council/about" className="link">
+              データの集め方と注意点
+            </Link>
           </p>
-        </section>
+        </Section>
       </div>
     </CouncilShell>
   );

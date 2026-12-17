@@ -45,17 +45,17 @@ export function ageAt2027(birthYear: number | null): number | null {
   return birthYear ? 2027 - birthYear : null;
 }
 
-/** 会派ごとの表示色（党派色の連想を避け、中立的な色相を割り当てる） */
-const KAIHA_COLORS: Record<string, string> = {
-  市民民主連合: 'bg-sky-100 text-sky-800 border-sky-200',
-  公明党: 'bg-violet-100 text-violet-800 border-violet-200',
-  結: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-  清風会: 'bg-amber-100 text-amber-800 border-amber-200',
-  日本共産党: 'bg-rose-100 text-rose-800 border-rose-200',
-  飛翔: 'bg-teal-100 text-teal-800 border-teal-200',
-  市政会: 'bg-orange-100 text-orange-800 border-orange-200',
-  無所属: 'bg-gray-100 text-gray-700 border-gray-200',
+/**
+ * 会派ごとの色（トップの議席図でのみ使う）。デジタル庁デザインシステムの基本色から、
+ * 政党のイメージカラーを連想させにくい組み合わせを選んでいる。
+ */
+export const KAIHA_SEAT_COLORS: Record<string, string> = {
+  市民民主連合: '#0066be', // light-blue-800
+  公明党: '#5c10be', // purple-800
+  結: '#197a4b', // green-800
+  清風会: '#c74700', // orange-800
+  日本共産党: '#006f83', // cyan-900
+  飛翔: '#507500', // lime-900
+  市政会: '#8b008b', // magenta-900
+  無所属: '#7f7f7f', // solid-gray-500
 };
-export function kaihaColor(kaiha: string): string {
-  return KAIHA_COLORS[kaiha] ?? 'bg-gray-100 text-gray-700 border-gray-200';
-}
