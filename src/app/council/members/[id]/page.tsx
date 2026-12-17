@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ExternalLink, MessageSquare, Vote as VoteIcon, Wallet, BookOpen, Target, Newspaper, Flag, Info } from 'lucide-react';
-import CouncilShell from '@/components/council/CouncilShell';
+import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { CitedList } from '@/components/council/CitedText';
-import { ageAt2027, councilMembers, councilMeta, getMember, kaihaColor, voteItems } from '@/data/council';
+import { Section, VoteTag, ext } from '@/components/council/ui';
+import { ageAt2027, councilMembers, councilMeta, getMember, voteItems } from '@/data/council';
+import type { MemberVote } from '@/types/council';
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -19,39 +20,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!m) return {};
   return {
     title: `${m.name}（${m.kaiha}）- 船橋市議会議員 | 船橋市議会議員選挙 2027`,
-    description: `船橋市議会議員 ${m.name}（${m.kaiha}・${m.term}期）の経歴、一般質問、議決での投票、政務活動費をまとめています。`,
+    description: `船橋市議会議員 ${m.name}（${m.kaiha}、${m.term}期）の経歴、一般質問、議決での投票、政務活動費をまとめています。`,
   };
 }
 
 function sessionLabel(s: string) {
   const m = s.match(/^R(\d+)-(\d+)$/);
-  return m ? `令和${m[1]}年第${m[2]}回定例会` : s;
+  return m ? `令和${m[1]}年第${m[2]}回` : s;
 }
 
 const yen = (n: number | null) => (n == null ? '—' : `${n.toLocaleString('ja-JP')}円`);
-
-function Section({ id, icon, title, note, children }: { id: string; icon: React.ReactNode; title: string; note?: React.ReactNode; children: React.ReactNode }) {
-  return (
-    <section id={id} className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 scroll-mt-24">
-      <h3 className="flex items-center gap-2 text-lg font-bold text-gray-900">
-        {icon}
-        {title}
-      </h3>
-      {note && <div className="text-xs text-gray-500 mt-1 leading-relaxed">{note}</div>}
-      <div className="mt-4">{children}</div>
-    </section>
-  );
-}
-
-function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
-  return (
-    <div className="bg-gray-50 rounded-xl p-3 sm:p-4">
-      <dt className="text-xs text-gray-500">{label}</dt>
-      <dd className="text-xl sm:text-2xl font-bold text-gray-900 mt-1">{value}</dd>
-      {sub && <p className="text-[11px] text-gray-500 mt-0.5 leading-snug">{sub}</p>}
-    </div>
-  );
-}
+const TH = 'py-2.5 pr-4 text-left text-sm font-bold';
+const TD = 'py-3 pr-4 align-top';
 
 export default async function CouncilMemberPage({ params }: PageProps) {
   const { id } = await params;
@@ -68,121 +48,137 @@ export default async function CouncilMemberPage({ params }: PageProps) {
   const links = p.links.filter((l) => l.url !== officialSite);
   const differing = m.votes.list.filter((v) => v.differs);
   const againstMayor = m.votes.list.filter((v) => v.vote === '反対' && ['議案', '認定', '諮問'].includes(voteItems[v.item].kind));
+  const hasActivities = p.activities.length > 0 || p.news.length > 0;
+
+  const toc: [string, string][] = [
+    ['career', '経歴・選挙'],
+    ['policies', '本人が掲げる政策'],
+    ['questions', '一般質問'],
+    ['votes', '議決での投票'],
+    ['expenses', '政務活動費'],
+    ...(hasActivities ? ([['activities', '主な活動・報道']] as [string, string][]) : []),
+    ['sources', '出典'],
+  ];
 
   return (
-    <CouncilShell title={m.name} subtitle="船橋市議会議員 現職" backHref="/council/members" backLabel="一覧">
-      {/* プロフィール */}
-      <section className="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-          <div className="flex flex-col sm:flex-row gap-6">
-            {m.photo && (
-              <Image
-                src={m.photo}
-                alt={`${m.name}議員の写真`}
-                width={160}
-                height={200}
-                priority
-                className="w-32 h-40 sm:w-40 sm:h-50 object-cover rounded-2xl bg-white shadow-sm"
-              />
-            )}
-            <div className="min-w-0 flex-1">
-              <p className="text-sm text-gray-600">{p.kana}</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">{m.name}</h2>
-              <div className="flex flex-wrap items-center gap-2 mt-3">
-                <span className={`text-sm px-3 py-1 rounded-full border ${kaihaColor(m.kaiha)}`}>
-                  {m.kaiha}
-                  {m.kaihaRep && '（会派代表）'}
-                </span>
-                <span className="text-sm px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-700">{m.term}期</span>
-                {m.birthYear && (
-                  <span className="text-sm px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-700">
-                    {m.birthYear}年生（選挙時 {age! - 1}〜{age}歳）
-                  </span>
-                )}
-                {m.role && <span className="text-sm px-3 py-1 rounded-full bg-gray-900 text-white">{m.role}</span>}
-              </div>
-              <p className="text-sm text-gray-600 mt-3">
-                所属委員会など（議会名簿の表記）：{m.committees || '—'}
-              </p>
-              {(officialSite || links.length > 0) && (
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {officialSite && (
-                    <a href={officialSite} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
-                      公式サイト <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                  {links.map((l) => (
-                    <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg bg-white border border-gray-200 text-gray-700 hover:bg-gray-50">
-                      {l.label} <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  ))}
-                </div>
+    <CouncilShell
+      current="members"
+      breadcrumbs={[{ label: 'トップ', href: '/council' }, { label: '議員一覧', href: '/council/members' }, { label: m.name }]}
+    >
+      <div className={`${CONTAINER} pt-6 pb-8`}>
+        <div className="flex flex-col gap-6 sm:flex-row">
+          {m.photo && (
+            <Image src={m.photo} alt={`${m.name}議員の写真`} width={160} height={200} priority className="h-[200px] w-40 object-cover" />
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="text-ink-sub">{p.kana}</p>
+            <h1 className="text-[32px] font-bold leading-[1.4] sm:text-[36px]">{m.name}</h1>
+            <dl className="mt-4 grid max-w-[640px] grid-cols-[7em_1fr] border-t border-line text-[15px]">
+              <dt className="border-b border-line py-2 text-ink-sub">会派</dt>
+              <dd className="border-b border-line py-2">
+                {m.kaiha}
+                {m.kaihaRep && '（会派代表）'}
+              </dd>
+              <dt className="border-b border-line py-2 text-ink-sub">期数</dt>
+              <dd className="border-b border-line py-2">{m.term}期</dd>
+              {m.birthYear && (
+                <>
+                  <dt className="border-b border-line py-2 text-ink-sub">生年</dt>
+                  <dd className="border-b border-line py-2">
+                    {m.birthYear}年（2027年の選挙時 {age! - 1}〜{age}歳）
+                  </dd>
+                </>
               )}
-            </div>
-          </div>
-
-          {/* 2027年の動き */}
-          <div className="mt-6 bg-white/80 border border-gray-200 rounded-xl p-4 flex items-start gap-3">
-            <Flag className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-            <div className="text-sm">
-              <p className="font-semibold text-gray-900">2027年の選挙：{m.status2027.status === '不明' ? '動向不明' : m.status2027.status}</p>
-              <p className="text-gray-600 mt-0.5">
-                {m.status2027.basis}
-                {m.status2027.source && (
-                  <>
-                    {' '}
-                    <a href={m.status2027.source} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-                      出典
+              {m.role && (
+                <>
+                  <dt className="border-b border-line py-2 text-ink-sub">役職</dt>
+                  <dd className="border-b border-line py-2">{m.role}</dd>
+                </>
+              )}
+              <dt className="border-b border-line py-2 text-ink-sub">委員会など</dt>
+              <dd className="border-b border-line py-2">{m.committees || '—'}</dd>
+            </dl>
+            {(officialSite || links.length > 0) && (
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+                {officialSite && (
+                  <li>
+                    <a href={officialSite} {...ext} className="link">
+                      公式サイト（外部サイト）
                     </a>
-                  </>
+                  </li>
                 )}
-              </p>
-            </div>
+                {links.map((l) => (
+                  <li key={l.url}>
+                    <a href={l.url} {...ext} className="link">
+                      {l.label}（外部サイト）
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
-      </section>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        {/* 数字で見る */}
-        <section aria-label="数字で見る">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <Stat label="一般質問をした会期" value={<>{gq.count ?? '—'}<span className="text-sm font-normal text-gray-500"> / {gq.sessions ?? councilMeta.sessionsInTerm}</span></>} sub="今任期の定例会（R5-2〜R8-4）" />
-            <Stat label="市長提出議案等への反対" value={<>{m.votes.againstMayor ?? '—'}<span className="text-sm font-normal text-gray-500">件</span></>} sub="議案・認定・諮問" />
-            <Stat label="会派と異なる投票" value={<>{m.votes.differs ?? '—'}<span className="text-sm font-normal text-gray-500">件</span></>} sub="全会一致でない議決のうち" />
-            <Stat label="政務活動費の支出" value={totalGranted ? `${Math.round((totalSpent / totalGranted) * 100)}%` : '—'} sub={totalGranted ? `交付 ${yen(totalGranted)} のうち（R5〜R7年度）` : '掲載なし'} />
-          </dl>
-          {gq.note && <p className="text-xs text-gray-500 mt-2">※ {gq.note}</p>}
-        </section>
+        <div className="mt-6 max-w-[720px] border-l-4 border-key bg-key-tint px-4 py-3">
+          <p className="font-bold">2027年の選挙：{m.status2027.status === '不明' ? '立候補の公表は確認できていません' : m.status2027.status}</p>
+          <p className="mt-1 text-sm text-ink-sub">
+            {m.status2027.basis}
+            {m.status2027.source && (
+              <>
+                {' '}
+                <a href={m.status2027.source} {...ext} className="link">
+                  出典
+                </a>
+              </>
+            )}
+          </p>
+        </div>
 
-        {/* 目次 */}
-        <nav className="flex flex-wrap gap-2 text-sm" aria-label="ページ内リンク">
+        <dl className="mt-8 grid grid-cols-2 border-t border-line lg:grid-cols-4">
           {[
-            ['career', '経歴'],
-            ['policies', '掲げる政策'],
-            ['questions', '一般質問'],
-            ['votes', '議決での投票'],
-            ['expenses', '政務活動費'],
-            ...(p.activities.length > 0 || p.news.length > 0 ? [['activities', '活動・報道']] : []),
-            ['sources', '出典'],
-          ].map(([href, label]) => (
-            <a key={href} href={`#${href}`} className="px-3 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 hover:bg-gray-50">
-              {label}
-            </a>
+            ['一般質問をした会期', `${gq.count ?? '—'}`, `/ ${gq.sessions ?? councilMeta.sessionsInTerm}会期`],
+            ['市長提出議案などへの反対', `${m.votes.againstMayor ?? '—'}`, '件'],
+            ['会派と異なる投票', `${m.votes.differs ?? '—'}`, '件'],
+            ['政務活動費の支出率', totalGranted ? `${Math.round((totalSpent / totalGranted) * 100)}` : '—', totalGranted ? '%（令和5〜7年度）' : ''],
+          ].map(([label, value, unit]) => (
+            <div key={label} className="border-b border-line py-3 pr-4">
+              <dt className="text-sm text-ink-sub">{label}</dt>
+              <dd className="mt-1">
+                <span className="text-[28px] font-bold tabular-nums leading-none">{value}</span>
+                <span className="ml-1 text-sm text-ink-sub">{unit}</span>
+              </dd>
+            </div>
           ))}
-        </nav>
+        </dl>
+        {gq.note && <p className="mt-2 text-sm text-ink-sub">※{gq.note}</p>}
 
-        <Section id="career" icon={<BookOpen className="w-5 h-5 text-blue-600" />} title="経歴・選挙">
+        <nav aria-label="このページの目次" className="mt-8">
+          <p className="text-sm font-bold">このページの内容</p>
+          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+            {toc.map(([href, label]) => (
+              <li key={href}>
+                <a href={`#${href}`} className="link">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <div className={CONTAINER}>
+        <Section id="career" title="経歴・選挙">
           {m.election && (
-            <div className="mb-4 bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm text-gray-800">
-              <p className="font-semibold">{m.election.label}</p>
-              <p className="mt-1">
-                {m.election.party && <>{m.election.party}・</>}
-                {m.election.status && <>{m.election.status}・</>}
+            <div className="mb-5 max-w-[46em]">
+              <p className="font-bold">{m.election.label}</p>
+              <p>
+                {[m.election.party, m.election.status].filter(Boolean).join('、')}
+                {(m.election.party || m.election.status) && '、'}
                 得票 {Number(m.election.votes).toLocaleString('ja-JP', { maximumFractionDigits: 3 })}票
                 {m.election.rank && <>（{m.election.rank}位）</>}
               </p>
-              <p className="text-xs text-gray-500 mt-1">
-                党派は選挙時の届出・選挙公報の表記で、現在の所属とは異なる場合があります。得票の小数は按分票によるものです。
+              <p className="mt-1 text-sm text-ink-sub">
+                党派は選挙のときの届出・選挙公報の表記で、いまの所属とは違うことがあります。得票の小数は按分票によるものです。
               </p>
             </div>
           )}
@@ -191,100 +187,57 @@ export default async function CouncilMemberPage({ params }: PageProps) {
 
         <Section
           id="policies"
-          icon={<Target className="w-5 h-5 text-purple-600" />}
-          title="本人が掲げる政策・注力分野"
-          note="議員本人のサイト・選挙公報などでの主張を要約したものです。実績や効果を当サイトが検証したものではありません。"
+          title="本人が掲げる政策"
+          note="議員本人のサイトや選挙公報などでの主張をまとめたものです。実績や効果をこのサイトで確かめたものではありません。"
         >
-          <CitedList items={p.policies} sources={p.sources} empty="本人のサイト・選挙公報などから整理できる政策の情報はまだありません。" />
+          <CitedList items={p.policies} sources={p.sources} empty="本人のサイトや選挙公報などから整理できる政策の情報は、まだありません。" />
         </Section>
 
         <Section
           id="questions"
-          icon={<MessageSquare className="w-5 h-5 text-emerald-600" />}
           title={`一般質問（${asked.length}回）`}
-          note={<>一般質問主意通告書に記載された大項目です（実際の質疑の内容は会議録でご確認ください）。{gq.themes && gq.themes !== '—' && <>主なテーマ：{gq.themes}（キーワードによる機械的な分類）</>}</>}
+          note={
+            <>
+              一般質問主意通告書に書かれた大項目です。実際のやりとりは会議録で確認してください。
+              {gq.themes && gq.themes !== '—' && <>主なテーマ：{gq.themes}（キーワードによる機械的な分類）</>}
+            </>
+          }
         >
           {gq.list.length === 0 ? (
-            <p className="text-sm text-gray-500">今任期の一般質問はありません。</p>
+            <p className="text-ink-sub">今任期の一般質問はありません。</p>
           ) : (
-            <ol className="relative border-l-2 border-gray-100 ml-2 space-y-5">
-              {gq.list.map((q) => (
-                <li key={q.session + q.date} className="pl-5 relative">
-                  <span className={`absolute -left-[7px] top-1.5 w-3 h-3 rounded-full ${q.cancelled ? 'bg-gray-300' : 'bg-emerald-500'}`} />
-                  <p className="text-sm font-semibold text-gray-900">
-                    {sessionLabel(q.session)}
-                    <span className="font-normal text-gray-500 ml-2">
-                      {q.date}
-                      {q.minutes && `・${q.minutes}`}
-                    </span>
-                    {q.cancelled && <span className="ml-2 text-xs text-gray-500">（取りやめ）</span>}
-                  </p>
-                  <ul className="mt-1.5 flex flex-wrap gap-1.5">
-                    {q.topics.map((t, i) => (
-                      <li key={i} className="text-xs sm:text-sm bg-gray-50 border border-gray-100 rounded-lg px-2 py-1 text-gray-700">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                  <a href={q.source} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline mt-1 inline-block">
-                    通告書（船橋市議会）
-                  </a>
-                </li>
-              ))}
-            </ol>
-          )}
-        </Section>
-
-        <Section
-          id="votes"
-          icon={<VoteIcon className="w-5 h-5 text-rose-600" />}
-          title="議決での投票"
-          note="今任期（2023年5月〜2026年11月24日）の、全会一致で可決・採択されなかった議決が対象です。開会中の令和8年第4回定例会は、11月24日の議決分のみ反映しています。請願・陳情への「反対」は採択に反対したことを意味します。"
-        >
-          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-            <Stat label="対象の議決" value={m.votes.target ?? '—'} />
-            <Stat label="市長提出議案等に反対" value={m.votes.againstMayor ?? '—'} />
-            <Stat label="議員提出議案に反対" value={m.votes.againstMotion ?? '—'} />
-            <Stat label="請願・陳情の採択に反対" value={m.votes.againstPetition ?? '—'} />
-          </dl>
-
-          <VoteList title={`会派と異なる投票（${differing.length}件）`} list={differing} empty="会派と異なる投票はありません。" open />
-          <VoteList title={`市長提出議案・認定・諮問への反対（${againstMayor.length}件）`} list={againstMayor} empty="反対した議案等はありません。" />
-        </Section>
-
-        <Section
-          id="expenses"
-          icon={<Wallet className="w-5 h-5 text-amber-600" />}
-          title="政務活動費"
-          note="収支報告書（手書きのスキャン画像）を読み取ったもので、読み誤りの可能性があります。正確な金額は原本をご確認ください。"
-        >
-          {m.expenses.length === 0 ? (
-            <p className="text-sm text-gray-600">収支報告書の掲載はありません（交付申請をしていない場合は掲載されません）。</p>
-          ) : (
-            <div className="overflow-x-auto -mx-1">
-              <table className="w-full text-sm min-w-[560px]">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[560px] border-collapse text-[15px]">
                 <thead>
-                  <tr className="text-left text-gray-500 border-b border-gray-100">
-                    <th className="py-2 px-1 font-medium">年度</th>
-                    <th className="py-2 px-1 font-medium text-right">交付額</th>
-                    <th className="py-2 px-1 font-medium text-right">支出額</th>
-                    <th className="py-2 px-1 font-medium text-right">残額</th>
-                    <th className="py-2 px-1 font-medium">主な支出</th>
+                  <tr className="border-y border-ink">
+                    <th scope="col" className={`${TH} w-[9em]`}>会期</th>
+                    <th scope="col" className={`${TH} w-[7em]`}>質問日</th>
+                    <th scope="col" className={TH}>質問の項目</th>
+                    <th scope="col" className={`${TH} w-[5em]`}>出典</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {m.expenses.map((e) => (
-                    <tr key={e.year} className="border-b border-gray-50 align-top">
-                      <td className="py-2 px-1 whitespace-nowrap">
-                        <a href={e.source} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-                          {e.year}
-                        </a>
-                        {e.unit === '会派' && <span className="block text-xs text-gray-500">会派として交付</span>}
+                  {gq.list.map((q) => (
+                    <tr key={q.session + q.date} className="border-b border-line">
+                      <th scope="row" className={`${TD} text-left font-normal whitespace-nowrap`}>
+                        {sessionLabel(q.session)}
+                      </th>
+                      <td className={`${TD} whitespace-nowrap tabular-nums`}>
+                        {q.date ? q.date.replaceAll('-', '/') : '—'}
+                        {q.cancelled && <span className="block text-sm text-ink-sub">取りやめ</span>}
                       </td>
-                      <td className="py-2 px-1 text-right whitespace-nowrap">{yen(e.granted)}</td>
-                      <td className="py-2 px-1 text-right whitespace-nowrap">{yen(e.spent)}</td>
-                      <td className="py-2 px-1 text-right whitespace-nowrap">{yen(e.remaining)}</td>
-                      <td className="py-2 px-1 text-xs text-gray-600">{e.breakdown.replaceAll(';', '、')}</td>
+                      <td className={TD}>
+                        <ul className="list-disc pl-4 marker:text-ink-muted">
+                          {q.topics.map((t, i) => (
+                            <li key={i}>{t}</li>
+                          ))}
+                        </ul>
+                      </td>
+                      <td className={TD}>
+                        <a href={q.source} {...ext} className="link text-sm">
+                          通告書
+                        </a>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -293,25 +246,87 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           )}
         </Section>
 
-        {(p.activities.length > 0 || p.news.length > 0) && (
-        <Section id="activities" icon={<Newspaper className="w-5 h-5 text-sky-600" />} title="主な活動・報道" note="議員本人の発信と報道をもとにしています。">
+        <Section
+          id="votes"
+          title="議決での投票"
+          note="今任期（2023年5月〜2026年11月24日）の、全会一致で可決・採択されなかった議決が対象です。開会中の令和8年第4回定例会は、11月24日の議決分だけ反映しています。請願・陳情への「反対」は、採択に反対したという意味です。"
+        >
+          <dl className="grid max-w-[720px] grid-cols-[1fr_auto] border-t border-line text-[15px]">
+            {[
+              ['対象の議決', m.votes.target],
+              ['市長提出議案・認定・諮問に反対', m.votes.againstMayor],
+              ['議員提出議案に反対', m.votes.againstMotion],
+              ['請願・陳情の採択に反対', m.votes.againstPetition],
+            ].map(([label, v]) => (
+              <div key={label as string} className="contents">
+                <dt className="border-b border-line py-2">{label}</dt>
+                <dd className="border-b border-line py-2 text-right font-bold tabular-nums">{v ?? '—'}件</dd>
+              </div>
+            ))}
+          </dl>
+          <VoteList title={`会派と異なる投票（${differing.length}件）`} list={differing} empty="会派と異なる投票はありません。" open />
+          <VoteList title={`市長提出議案・認定・諮問への反対（${againstMayor.length}件）`} list={againstMayor} empty="反対した議案などはありません。" />
+        </Section>
+
+        <Section
+          id="expenses"
+          title="政務活動費"
+          note="手書きの収支報告書（スキャン画像）を読み取ったもので、読み違いがあるかもしれません。正確な金額は原本で確認してください。"
+        >
+          {m.expenses.length === 0 ? (
+            <p className="text-ink-sub">収支報告書は掲載されていません（交付を申請していない場合は掲載されません）。</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[600px] border-collapse text-[15px]">
+                <thead>
+                  <tr className="border-y border-ink">
+                    <th scope="col" className={TH}>年度</th>
+                    <th scope="col" className={`${TH} text-right`}>交付額</th>
+                    <th scope="col" className={`${TH} text-right`}>支出額</th>
+                    <th scope="col" className={`${TH} text-right`}>残額</th>
+                    <th scope="col" className={TH}>主な支出</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {m.expenses.map((e) => (
+                    <tr key={e.year} className="border-b border-line">
+                      <th scope="row" className={`${TD} text-left font-normal whitespace-nowrap`}>
+                        <a href={e.source} {...ext} className="link">
+                          {e.year}
+                        </a>
+                        {e.unit === '会派' && <span className="block text-sm text-ink-sub">会派として交付</span>}
+                      </th>
+                      <td className={`${TD} text-right tabular-nums whitespace-nowrap`}>{yen(e.granted)}</td>
+                      <td className={`${TD} text-right tabular-nums whitespace-nowrap`}>{yen(e.spent)}</td>
+                      <td className={`${TD} text-right tabular-nums whitespace-nowrap`}>{yen(e.remaining)}</td>
+                      <td className={`${TD} text-sm text-ink-sub`}>{e.breakdown.replaceAll(';', '、')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Section>
+
+        {hasActivities && (
+          <Section id="activities" title="主な活動・報道" note="議員本人の発信と報道をもとにしています。">
             {p.activities.length > 0 && <CitedList items={p.activities} sources={p.sources} />}
             {p.news.length > 0 && (
-              <div className="mt-5 pt-5 border-t border-gray-100">
-                <h4 className="text-sm font-semibold text-gray-900 mb-2">報道・話題</h4>
+              <>
+                <h3 className="mt-8 mb-3 text-xl font-bold">報道・話題</h3>
                 <CitedList items={p.news} sources={p.sources} />
-              </div>
+              </>
             )}
           </Section>
         )}
 
-        <Section id="sources" icon={<Info className="w-5 h-5 text-gray-500" />} title="出典" note={`取得日：${councilMeta.updatedAt}`}>
-          <ol className="space-y-1.5 text-xs text-gray-600">
+        <Section id="sources" title="出典" note={`取得日：${councilMeta.updatedAt}`}>
+          <ol className="max-w-[52em] space-y-1.5 text-sm">
             {p.sources.map((s) => (
               <li key={s.n} id={`source-${s.n}`} className="break-all">
                 [{s.n}]{' '}
                 {s.url ? (
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                  <a href={s.url} {...ext} className="link">
                     {s.label || s.url}
                   </a>
                 ) : (
@@ -322,9 +337,9 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           </ol>
         </Section>
 
-        <p className="text-center">
-          <Link href="/council/members" className="text-sm text-blue-600 hover:underline">
-            ← 議員一覧に戻る
+        <p className="border-t border-line pt-6">
+          <Link href="/council/members" className="link">
+            議員一覧に戻る
           </Link>
         </p>
       </div>
@@ -332,40 +347,33 @@ export default async function CouncilMemberPage({ params }: PageProps) {
   );
 }
 
-function VoteList({ title, list, empty, open }: { title: string; list: { item: number; vote: string; differs: boolean }[]; empty: string; open?: boolean }) {
+function VoteList({ title, list, empty, open }: { title: string; list: MemberVote[]; empty: string; open?: boolean }) {
   return (
-    <details open={open} className="group border border-gray-100 rounded-xl mb-3">
-      <summary className="cursor-pointer select-none px-4 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-50 rounded-xl">{title}</summary>
-      <div className="px-4 pb-4">
-        {list.length === 0 ? (
-          <p className="text-sm text-gray-500">{empty}</p>
-        ) : (
-          <ul className="divide-y divide-gray-50">
-            {list.map((v) => {
-              const it = voteItems[v.item];
-              return (
-                <li key={v.item} className="py-2.5 flex gap-3 items-start">
-                  <span
-                    className={`shrink-0 text-xs font-semibold px-2 py-0.5 rounded mt-0.5 ${
-                      v.vote === '賛成' ? 'bg-blue-50 text-blue-700' : v.vote === '反対' ? 'bg-rose-50 text-rose-700' : 'bg-gray-100 text-gray-600'
-                    }`}
-                  >
-                    {v.vote}
-                  </span>
-                  <div className="min-w-0 text-sm">
-                    <Link href={`/council/votes/${it.slug}`} className="text-gray-900 hover:text-blue-700 hover:underline break-words">
-                      {it.title}
-                    </Link>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      {it.session}・{it.kind}{it.no}・{it.date}・結果：{it.result}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
+    <details open={open} className="mt-6 border-t border-line">
+      <summary className="cursor-pointer py-3 text-lg font-bold">{title}</summary>
+      {list.length === 0 ? (
+        <p className="pb-3 text-ink-sub">{empty}</p>
+      ) : (
+        <ul className="border-t border-line-weak">
+          {list.map((v) => {
+            const it = voteItems[v.item];
+            return (
+              <li key={v.item} className="flex items-start gap-3 border-b border-line-weak py-3">
+                <VoteTag vote={v.vote} />
+                <div className="min-w-0">
+                  <Link href={`/council/votes/${it.slug}`} className="link break-words">
+                    {it.title}
+                  </Link>
+                  <p className="text-sm text-ink-sub">
+                    {it.session}、{it.kind}
+                    {it.no}、{it.date.replaceAll('-', '/')}、{it.result}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </details>
   );
 }

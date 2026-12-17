@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import CouncilShell from '@/components/council/CouncilShell';
+import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
+import { PageHeader } from '@/components/council/ui';
 import BillList from '@/components/council/BillList';
 import { bills, toBillSummary } from '@/data/council/bills';
 
@@ -23,21 +24,24 @@ export default function CouncilVotesPage() {
   const kinds = KINDS.filter((k) => list.some((b) => b.kind === k.name));
   const total = bills.length;
   return (
-    <CouncilShell title="議案ごとの賛否" subtitle="船橋市議会議員選挙 2027" backHref="/council" backLabel="トップ">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">議案ごとの賛否</h2>
-          <p className="text-sm text-gray-600 mt-2 leading-relaxed">
-            今任期（2023年5月〜）の本会議で、全会一致での可決・採択にならなかった{total}件を新しい順に並べています。
-            案件を選ぶと、会派ごと・議員ごとの賛否を確認できます。
-          </p>
-          <ul className="text-xs text-gray-500 mt-3 space-y-1 leading-relaxed list-disc pl-4">
-            <li>全会一致で可決・採択された案件は、議員別の賛否を整理していないため掲載していません（全員が採択に反対した陳情は掲載しています）。</li>
-            <li>陳情・請願の「賛成」は採択に賛成、「反対」は採択に反対したことを意味します。</li>
-            <li>件名は議会の公表どおりです（陳情・意見書の件名には、提出者の表現がそのまま含まれます）。内容は各案件の出典からご確認ください。</li>
-            <li>令和8年第4回定例会（開会中）は、2026年11月24日の議決分までを反映しています。</li>
-          </ul>
-        </div>
+    <CouncilShell current="votes" breadcrumbs={[{ label: 'トップ', href: '/council' }, { label: '議案ごとの賛否' }]}>
+      <PageHeader
+        title="議案ごとの賛否"
+        lead={
+          <>
+            <p>
+              今任期（2023年5月〜）の本会議で、全会一致での可決・採択にならなかった{total}件を、新しい順に並べています。件名を選ぶと、会派ごと・議員ごとの賛否を確認できます。
+            </p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
+              <li>全会一致で可決・採択された案件は、議員ごとの賛否を整理していないため載せていません。全員が採択に反対した陳情は載せています。</li>
+              <li>陳情・請願の「賛成」は採択に賛成、「反対」は採択に反対したという意味です。</li>
+              <li>件名は議会の公表どおりです。陳情・意見書の件名には、提出者の表現がそのまま含まれます。</li>
+              <li>開会中の令和8年第4回定例会は、2026年11月24日の議決分まで反映しています。</li>
+            </ul>
+          </>
+        }
+      />
+      <div className={CONTAINER}>
         <BillList bills={list} sessions={sessions} kinds={kinds} />
       </div>
     </CouncilShell>

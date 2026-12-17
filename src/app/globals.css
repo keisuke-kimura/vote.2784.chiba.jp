@@ -58,3 +58,42 @@ body {
   animation: float-delayed 8s ease-in-out infinite;
   animation-delay: 2s;
 }
+
+/* ---------- 2027年市議選ページ（/council）: デジタル庁デザインシステムのトークンに準拠 ---------- */
+@theme {
+  --color-ink: #1a1a1a;          /* solid-gray-900 */
+  --color-ink-sub: #4d4d4d;      /* solid-gray-700 */
+  --color-ink-muted: #666666;    /* solid-gray-600 */
+  --color-line: #cccccc;         /* solid-gray-200 */
+  --color-line-weak: #e6e6e6;    /* solid-gray-100 */
+  --color-surface: #f2f2f2;      /* solid-gray-50 */
+  --color-key: #0017c1;          /* blue-900 */
+  --color-key-strong: #00118f;   /* blue-1000 */
+  --color-key-tint: #e8f1fe;     /* blue-50 */
+  --color-yes: #0031d8;          /* blue-800 */
+  --color-no: #4d4d4d;           /* solid-gray-700 */
+  --color-notice: #fbf5e0;       /* yellow-50 */
+}
+
+.council {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-noto-sans-jp), 'Noto Sans JP', sans-serif;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+.council :focus-visible {
+  outline: 4px solid #1a1a1a;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffe380;
+  border-radius: 4px;
+}
+.council a.link {
+  color: var(--color-key);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.council a.link:hover {
+  color: var(--color-key-strong);
+  text-decoration-thickness: 2px;
+}

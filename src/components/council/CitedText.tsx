@@ -18,12 +18,12 @@ export function CitedText({ text, sources }: { text: string; sources: ProfileSou
                   target="_blank"
                   rel="noopener noreferrer"
                   title={src.label}
-                  className="text-blue-600 hover:underline"
+                  className="text-key underline underline-offset-2 hover:text-key-strong"
                 >
                   [{n}]
                 </a>
               ) : (
-                <a href={`#source-${n}`} className="text-blue-600 hover:underline">
+                <a href={`#source-${n}`} className="text-key underline underline-offset-2 hover:text-key-strong">
                   [{n}]
                 </a>
               )}
@@ -47,18 +47,12 @@ export function CitedList({
   sources: ProfileSource[];
   empty?: string;
 }) {
-  if (items.length === 0) return <p className="text-sm text-gray-500">{empty}</p>;
+  if (items.length === 0) return <p className="text-ink-sub">{empty}</p>;
   return (
-    <ul className="space-y-2">
+    <ul className="max-w-[46em] list-disc space-y-2 pl-5 marker:text-ink-muted">
       {items.map((it, i) => (
-        <li
-          key={i}
-          className={`text-sm text-gray-700 leading-relaxed flex gap-2 ${it.depth > 0 ? 'ml-5' : ''}`}
-        >
-          <span className="text-gray-400 shrink-0">{it.depth > 0 ? '–' : '・'}</span>
-          <span className="min-w-0 break-words">
-            <CitedText text={it.text} sources={sources} />
-          </span>
+        <li key={i} className={`break-words ${it.depth > 0 ? 'ml-5 list-[circle]' : ''}`}>
+          <CitedText text={it.text} sources={sources} />
         </li>
       ))}
     </ul>
