@@ -33,9 +33,11 @@ export const metadata: Metadata = {
     siteName: '船橋市議会議員選挙 2027',
     locale: 'ja_JP',
     type: 'website',
+    images: [{ url: '/og-council.png', width: 1200, height: 630, alt: '船橋市議会議員選挙 2027：議員・議案の賛否・立候補予定者を出典つきでまとめたサイト' }],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
+    images: ['/og-council.png'],
     title: '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
     description: '現職議員49名の一般質問・議決での賛否・政務活動費を、議会の公開資料から整理しています。',
   },

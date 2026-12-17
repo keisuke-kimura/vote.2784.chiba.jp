@@ -9,7 +9,7 @@ export function seo(title: string, description: string): Metadata {
     title,
     description,
     alternates: { canonical: './' },
-    openGraph: { title, description, url: './', siteName: SITE_NAME, locale: 'ja_JP', type: 'website', images: ['/og-image.png'] },
-    twitter: { card: 'summary', title, description },
+    openGraph: { title, description, url: './', siteName: SITE_NAME, locale: 'ja_JP', type: 'website', images: [{ url: '/og-council.png', width: 1200, height: 630, alt: '船橋市議会議員選挙 2027：議員・議案の賛否・立候補予定者を出典つきでまとめたサイト' }] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/og-council.png'] },
   };
 }
