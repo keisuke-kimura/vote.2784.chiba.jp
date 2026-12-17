@@ -6,20 +6,49 @@ import Image from 'next/image';
 import type { CouncilMemberSummary } from '@/types/council';
 import { KaihaDot } from './ui';
 import FilterPanel from './FilterPanel';
+import { ThemeIcon } from './Illustrations';
 
-type SortKey = 'kaiha' | 'kana' | 'termDesc' | 'questionsDesc';
+type ThemeOption = { slug: string; name: string; counts: Record<string, number> };
+
+type SortKey = 'kaiha' | 'kana' | 'termDesc' | 'questionsDesc' | 'themeDesc';
 
 const SORTS: { key: SortKey; label: string }[] = [
   { key: 'kaiha', label: '会派順' },
   { key: 'kana', label: '名前順（五十音）' },
   { key: 'termDesc', label: '期数が多い順' },
   { key: 'questionsDesc', label: '一般質問が多い順' },
+  { key: 'themeDesc', label: '選んだテーマの質問が多い順' },
 ];
+
+/** よく取り上げたテーマ（テーマを選んでいるときは、そのテーマを先頭に） */
+function Themes({ m, sel }: { m: CouncilMemberSummary; sel?: ThemeOption }) {
+  const list = sel
+    ? [{ slug: sel.slug, name: sel.name, count: sel.counts[m.id] ?? 0 }, ...m.themes.filter((t) => t.slug !== sel.slug)].slice(0, 3)
+    : m.themes;
+  if (list.length === 0) return <span className="text-sm text-ink-sub">—</span>;
+  return (
+    <span className="flex flex-wrap gap-1.5">
+      {list.map((t) => (
+        <span
+          key={t.slug}
+          className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 text-[13px] leading-7 ${
+            sel?.slug === t.slug ? 'bg-sun font-bold' : 'bg-surface'
+          }`}
+        >
+          <ThemeIcon slug={t.slug} className="size-4" />
+          {t.name}
+          <span className="tabular-nums text-ink-sub">{t.count}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
 
 type Props = {
   members: CouncilMemberSummary[];
   kaihaOrder: string[];
   sessionsInTerm: number;
+  themeOptions: ThemeOption[];
 };
 
 const FIELD = 'h-12 w-full rounded-lg border border-ink-muted bg-white px-3 text-base';
@@ -28,7 +57,9 @@ function status(s: CouncilMemberSummary['status2027']) {
   return s === '不明' ? '—' : s.replace('に立候補予定', '');
 }
 
-export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Props) {
+export default function MemberList({ members, kaihaOrder, sessionsInTerm, themeOptions }: Props) {
+  const [theme, setTheme] = useState('');
+  const themeSel = themeOptions.find((t) => t.slug === theme);
   const [kaiha, setKaiha] = useState('');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('kaiha');
@@ -48,7 +79,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
   const shown = useMemo(() => {
     const q = query.trim();
     const list = members.filter(
-      (m) => (!kaiha || m.kaiha === kaiha) && (term === null || m.term === term) && (!q || m.name.includes(q) || m.kana.includes(q)),
+      (m) => (!kaiha || m.kaiha === kaiha) && (!themeSel || (themeSel.counts[m.id] ?? 0) > 0) && (term === null || m.term === term) && (!q || m.name.includes(q) || m.kana.includes(q)),
     );
     const byKana = (a: CouncilMemberSummary, b: CouncilMemberSummary) => a.kana.localeCompare(b.kana, 'ja');
     return [...list].sort((a, b) => {
@@ -57,13 +88,15 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
           return byKana(a, b);
         case 'termDesc':
           return (b.term ?? 0) - (a.term ?? 0) || byKana(a, b);
+        case 'themeDesc':
+          return (themeSel?.counts[b.id] ?? 0) - (themeSel?.counts[a.id] ?? 0) || byKana(a, b);
         case 'questionsDesc':
           return (b.questionCount ?? -1) - (a.questionCount ?? -1) || byKana(a, b);
         default:
           return kaihaOrder.indexOf(a.kaiha) - kaihaOrder.indexOf(b.kaiha) || (b.term ?? 0) - (a.term ?? 0) || byKana(a, b);
       }
     });
-  }, [members, kaiha, query, sort, kaihaOrder, term]);
+  }, [themeSel, members, kaiha, query, sort, kaihaOrder, term]);
 
   return (
     <div>
@@ -105,10 +138,11 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
       <FilterPanel
         label="名前・会派で探す"
         tint="bg-leaf-tint"
-        active={[query && `「${query}」`, kaiha, sort !== 'kaiha' && SORTS.find((s) => s.key === sort)?.label].filter((x): x is string => !!x)}
+        active={[query && `「${query}」`, kaiha, themeSel && `テーマ：${themeSel.name}`, sort !== 'kaiha' && SORTS.find((s) => s.key === sort)?.label].filter((x): x is string => !!x)}
         onClear={() => {
           setQuery('');
           setKaiha('');
+          setTheme('');
           setSort('kaiha');
         }}
       >
@@ -128,9 +162,27 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
           </select>
         </label>
         <label className="block">
+          <span className="mb-1 block text-sm font-bold">一般質問のテーマ</span>
+          <select
+            value={theme}
+            onChange={(e) => {
+              setTheme(e.target.value);
+              setSort(e.target.value ? 'themeDesc' : 'kaiha');
+            }}
+            className={FIELD}
+          >
+            <option value="">すべてのテーマ</option>
+            {themeOptions.map((t) => (
+              <option key={t.slug} value={t.slug}>
+                {t.name}（{Object.keys(t.counts).length}人）
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
           <span className="mb-1 block text-sm font-bold">並び順</span>
           <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className={FIELD}>
-            {SORTS.map((s) => (
+            {SORTS.filter((s) => s.key !== 'themeDesc' || themeSel).map((s) => (
               <option key={s.key} value={s.key}>
                 {s.label}
               </option>
@@ -154,15 +206,15 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
                 <th scope="col" className="py-2.5 pr-3 font-bold">氏名</th>
                 <th scope="col" className="py-2.5 pr-3 font-bold">会派</th>
                 <th scope="col" className="py-2.5 pr-3 font-bold text-right">期数</th>
-                <th scope="col" className="py-2.5 pr-3 font-bold text-right">生年</th>
                 <th scope="col" className="py-2.5 pr-3 font-bold text-right">
                   一般質問
                   <span className="block text-xs font-normal text-ink-sub">{sessionsInTerm}会期中</span>
                 </th>
-                <th scope="col" className="py-2.5 pr-3 font-bold text-right">
-                  会派と異なる投票
+                <th scope="col" className="py-2.5 pr-3 font-bold">
+                  よく取り上げたテーマ
+                  <span className="block text-xs font-normal text-ink-sub">一般質問の項目数</span>
                 </th>
-                <th scope="col" className="py-2.5 font-bold">2027年の選挙</th>
+                <th scope="col" className="whitespace-nowrap py-2.5 font-bold">2027年の選挙</th>
               </tr>
             </thead>
             <tbody>
@@ -189,9 +241,10 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
                     </span>
                   </td>
                   <td className="py-3 pr-3 text-right tabular-nums">{m.term}期</td>
-                  <td className="py-3 pr-3 text-right tabular-nums">{m.birthYear ?? '—'}</td>
                   <td className="py-3 pr-3 text-right tabular-nums">{m.questionCount ?? '—'}回</td>
-                  <td className="py-3 pr-3 text-right tabular-nums">{m.differs ?? '—'}件</td>
+                  <td className="py-3 pr-3">
+                    <Themes m={m} sel={themeSel} />
+                  </td>
                   <td className="py-3">{status(m.status2027)}</td>
                 </tr>
               ))}
@@ -215,10 +268,12 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
                       </span>
                       <span className="mt-2 flex flex-wrap gap-1.5 text-xs">
                         <span className="rounded-full bg-sea-tint px-2.5 leading-6">一般質問 {m.questionCount ?? '—'}回</span>
-                        <span className="rounded-full bg-coral-tint px-2.5 leading-6">会派と異なる投票 {m.differs ?? '—'}件</span>
                         {m.status2027 !== '不明' && (
                           <span className="rounded-full bg-sun-tint px-2.5 leading-6">2027年：{status(m.status2027)}</span>
                         )}
+                      </span>
+                      <span className="mt-2 block">
+                        <Themes m={m} sel={themeSel} />
                       </span>
                     </span>
                   </span>

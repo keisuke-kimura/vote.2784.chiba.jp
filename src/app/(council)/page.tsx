@@ -67,8 +67,10 @@ export default function CouncilTopPage() {
       <div className="bg-sun">
         <div className={`${CONTAINER} relative pt-10 pb-12 sm:pt-14 sm:pb-16`}>
           <HeroScene className="pointer-events-none absolute right-6 top-10 hidden w-[340px] lg:block xl:w-[400px]" />
-          <h1 className="text-[34px] sm:text-[52px] font-bold leading-[1.25] text-ink">
-            船橋市議会議員選挙 <span className="whitespace-nowrap">2027</span>
+          {/* Safari は文節での改行に対応していないため、改行してよい位置を明示する */}
+          <h1 className="text-[30px] min-[380px]:text-[34px] sm:text-[52px] font-bold leading-[1.25] text-ink">
+            <span className="inline-block whitespace-nowrap">船橋市議会議員選挙</span>{' '}
+            <span className="inline-block whitespace-nowrap">2027</span>
           </h1>
           <p className="mt-5 max-w-[34em] text-lg leading-[1.8] text-ink">
             いまの議員{councilMeta.current}人が、この4年間の議会で何をしてきたか。一般質問、議決での賛否、政務活動費を、議会の公開資料から整理しました。
