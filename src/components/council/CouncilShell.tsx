@@ -3,7 +3,7 @@ import { councilMeta, KAIHA_SEAT_COLORS } from '@/data/council';
 import Logo from './Logo';
 
 export type Crumb = { label: string; href?: string };
-type NavKey = 'top' | 'members' | 'votes' | 'about';
+type NavKey = 'top' | 'candidates' | 'members' | 'votes' | 'about';
 
 type Props = {
   current?: NavKey;
@@ -12,6 +12,7 @@ type Props = {
 };
 
 const NAV: { key: NavKey; label: string; href: string }[] = [
+  { key: 'candidates', label: '立候補予定者', href: '/candidates' },
   { key: 'members', label: '議員一覧', href: '/members' },
   { key: 'votes', label: '議案ごとの賛否', href: '/votes' },
   { key: 'about', label: 'このサイトについて', href: '/about' },

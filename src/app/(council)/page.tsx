@@ -3,8 +3,10 @@ import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { ButtonLink, Section, ext } from '@/components/council/ui';
 import Countdown from '@/components/council/Countdown';
+import { CandidatesArt, HeroScene, MembersArt, StepArt, VotesArt } from '@/components/council/Illustrations';
 import { councilMeta, ELECTION_2027, KAIHA_SEAT_COLORS } from '@/data/council';
 import { bills } from '@/data/council/bills';
+import { candidates2027 } from '@/data/council/candidates';
 
 export const metadata: Metadata = {
   title: '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
@@ -62,15 +64,17 @@ export default function CouncilTopPage() {
   return (
     <CouncilShell current="top">
       <div className="bg-sun">
-        <div className={`${CONTAINER} pt-10 pb-12 sm:pt-14 sm:pb-16`}>
+        <div className={`${CONTAINER} relative pt-10 pb-12 sm:pt-14 sm:pb-16`}>
+          <HeroScene className="pointer-events-none absolute right-6 top-10 hidden w-[340px] lg:block xl:w-[400px]" />
           <h1 className="text-[34px] sm:text-[52px] font-bold leading-[1.25] text-ink">
             船橋市議会議員選挙 <span className="whitespace-nowrap">2027</span>
           </h1>
           <p className="mt-5 max-w-[34em] text-lg leading-[1.8] text-ink">
             いまの議員{councilMeta.current}人が、この4年間の議会で何をしてきたか。一般質問、議決での賛否、政務活動費を、議会の公開資料から整理しました。
           </p>
-          <div className="mt-7">
+          <div className="mt-7 flex items-end justify-between gap-4">
             <Countdown />
+            <HeroScene className="pointer-events-none -mb-2 w-[150px] shrink-0 min-[420px]:w-[190px] lg:hidden" />
           </div>
           <dl className="mt-8 grid max-w-[720px] grid-cols-1 rounded-2xl bg-white px-5 py-2 sm:grid-cols-[10em_1fr] sm:px-6">
             <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line-weak sm:py-3">投票日</dt>
@@ -98,13 +102,46 @@ export default function CouncilTopPage() {
       <div className="h-3 bg-sea" aria-hidden="true" />
 
       <div className={CONTAINER}>
-        <Section title={`いまの市議会（定数${councilMeta.seats}）`} accent="sea" className="pt-12">
+        <Section title="投票日までの流れ" accent="sun" className="pt-12">
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { art: 'briefing' as const, when: ELECTION_2027.briefing, what: '立候補予定者説明会', note: '選挙管理委員会が開く、立候補の手続きの説明会' },
+              { art: 'notice' as const, when: ELECTION_2027.noticeDay, what: '告示（選挙運動のスタート）', note: '立候補の届け出が受け付けられ、ポスターの掲示などが始まる（推定）' },
+              { art: 'early' as const, when: '告示の翌日〜投票日の前日', what: '期日前投票', note: '投票日に行けない人は、この期間に投票できる' },
+              { art: 'day' as const, when: ELECTION_2027.votingDay, what: '投票日', note: '同じ日の夜に開票（見込み）' },
+            ].map((s, i) => (
+              <li key={s.what} className="relative rounded-2xl bg-surface p-5">
+                <span className="absolute right-4 top-4 flex size-8 items-center justify-center rounded-full bg-night text-sm font-bold text-white">
+                  {i + 1}
+                </span>
+                <StepArt kind={s.art} className="size-14" />
+                <p className="mt-3 text-sm font-bold text-ink-sub">{s.when}</p>
+                <p className="text-lg font-bold">{s.what}</p>
+                <p className="mt-1 text-sm text-ink-sub">{s.note}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 text-sm text-ink-sub">日程は見込みを含みます。正式な日程は船橋市選挙管理委員会の発表で確認してください。</p>
+        </Section>
+
+        <Section title={`いまの市議会（定数${councilMeta.seats}）`} accent="sea">
           <SeatChart />
         </Section>
 
-        <Section title="議員と議案を調べる" accent="coral">
-          <div className="grid gap-5 md:grid-cols-2">
+        <Section title="候補者・議員・議案を調べる" accent="coral">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="rounded-2xl bg-sun-tint p-6 sm:p-7">
+              <CandidatesArt className="mb-3 h-20 w-auto" />
+              <h3 className="text-xl font-bold">立候補予定者</h3>
+              <p className="mt-2 text-ink">
+                新人を含め、立候補を表明している{candidates2027.length > 0 ? `${candidates2027.length}人` : '人'}を、政党の発表や本人の発信、報道をもとにまとめています。
+              </p>
+              <div className="mt-5">
+                <ButtonLink href="/candidates">立候補予定者を見る</ButtonLink>
+              </div>
+            </div>
             <div className="rounded-2xl bg-leaf-tint p-6 sm:p-7">
+              <MembersArt className="mb-3 h-20 w-auto" />
               <h3 className="text-xl font-bold">議員一覧</h3>
               <p className="mt-2 text-ink">
                 {councilMeta.current}人の会派・期数・一般質問の回数を一覧にしています。議員ごとのページでは、経歴、本人が掲げる政策、一般質問のテーマ、議決での賛否、政務活動費をまとめています。
@@ -114,6 +151,7 @@ export default function CouncilTopPage() {
               </div>
             </div>
             <div className="rounded-2xl bg-coral-tint p-6 sm:p-7">
+              <VotesArt className="mb-3 h-20 w-auto" />
               <h3 className="text-xl font-bold">議案ごとの賛否</h3>
               <p className="mt-2 text-ink">
                 全会一致にならなかった{bills.length}件の議案・陳情・意見書について、どの会派・議員が賛成し、反対したかを確認できます。

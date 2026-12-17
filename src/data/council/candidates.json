@@ -1,0 +1,307 @@
+[
+ {
+  "name": "池沢みちよ",
+  "kana": "いけざわ みちよ",
+  "kind": "現職",
+  "memberId": "m04",
+  "party": "立憲民主党",
+  "relation": "公認",
+  "age": "59歳・1967年生（党ページ）",
+  "career": "幼稚園教諭などを経て船橋市議（3期）",
+  "policies": [],
+  "announced": "",
+  "sources": [
+   "https://cdp-japan.jp/election/744"
+  ],
+  "links": [],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "岩井友子",
+  "kana": "いわい ともこ",
+  "kind": "現職",
+  "memberId": "m37",
+  "party": "日本共産党",
+  "relation": "予定候補（党が発表）",
+  "age": "1960年生（市議会名簿）",
+  "career": "船橋市議（10期）",
+  "policies": [
+   "中学校給食の無償化",
+   "船橋独自の給付制奨学金・シルバーパスの導入",
+   "避難所の個室化など災害対策・医療センターは移転でなく改修で守る"
+  ],
+  "announced": "2026-09-12（船橋市での演説会で紹介。記事は9月13日付）",
+  "sources": [
+   "https://www.jcp.or.jp/akahata/aik26/2026-09-13/2026091301_01_0.php",
+   "https://jcp-funabashi.jp/"
+  ],
+  "links": [],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "浦田秀夫",
+  "kana": "うらた ひでお",
+  "kind": "現職",
+  "memberId": "m08",
+  "party": "立憲民主党",
+  "relation": "公認",
+  "age": "76歳・1950年生（党ページ）",
+  "career": "NTT勤務、日本社会党千葉県本部職員を経て船橋市議（9期）",
+  "policies": [
+   "子ども医療費助成の拡大・学校給食の無料化",
+   "大型公共工事の見直しと入札制度改革",
+   "特養整備・医療センターの市民病院機能維持（2019年選挙前の後援会資料。2027年向けの政策は未確認）"
+  ],
+  "announced": "",
+  "sources": [
+   "https://cdp-japan.jp/election/744"
+  ],
+  "links": [
+   "http://urata-hideo.seesaa.net/"
+  ],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "岡田とおる",
+  "kana": "おかだ とおる",
+  "kind": "現職",
+  "memberId": "m03",
+  "party": "立憲民主党",
+  "relation": "公認",
+  "age": "57歳・1969年生（党ページ）",
+  "career": "理学療法士（市内の整形外科病院に勤務）を経て船橋市議（3期）。現議長",
+  "policies": [],
+  "announced": "",
+  "sources": [
+   "https://cdp-japan.jp/election/744"
+  ],
+  "links": [
+   "http://f-toru-okada.com/"
+  ],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "金沢和子",
+  "kana": "かなざわ かずこ",
+  "kind": "現職",
+  "memberId": "m36",
+  "party": "日本共産党",
+  "relation": "予定候補（党が発表）",
+  "age": "1969年生（市議会名簿）",
+  "career": "船橋市議（8期）。党市議団の会派代表",
+  "policies": [
+   "生活相談を通じて市民の声を市政に届ける",
+   "支援員の充実など特別支援教育の改善",
+   "市立医療センターの移転中止（現在地での改修）"
+  ],
+  "announced": "2026-09-12（船橋市での演説会で紹介。記事は9月13日付）",
+  "sources": [
+   "https://www.jcp.or.jp/akahata/aik26/2026-09-13/2026091301_01_0.php",
+   "https://jcp-funabashi.jp/"
+  ],
+  "links": [
+   "http://k-kazuko.cocolog-nifty.com/kanazawa/"
+  ],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "かなみつ理恵",
+  "kana": "かなみつ りえ",
+  "kind": "現職",
+  "memberId": "m33",
+  "party": "日本共産党",
+  "relation": "予定候補（党が発表）",
+  "age": "1963年生（市議会名簿）",
+  "career": "船橋市議（1期）",
+  "policies": [
+   "給食費ゼロ・18歳まで医療費ゼロ",
+   "平和都市（夜間・早朝の飛行訓練音の低減など）",
+   "ジェンダー平等（公的施設への生理用品常備、痴漢ゼロ）（2023年選挙公報。2027年向けは未確認）"
+  ],
+  "announced": "2026-09-12（船橋市での演説会で紹介。記事は9月13日付）",
+  "sources": [
+   "https://www.jcp.or.jp/akahata/aik26/2026-09-13/2026091301_01_0.php"
+  ],
+  "links": [
+   "https://kana3rie.com/"
+  ],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "神子そよ子",
+  "kana": "かみこ そよこ",
+  "kind": "現職",
+  "memberId": "m34",
+  "party": "日本共産党",
+  "relation": "予定候補（党が発表）",
+  "age": "1965年生（市議会名簿）",
+  "career": "船橋市議（2期）",
+  "policies": [
+   "国保料・介護保険料の引き下げと子ども医療費無料化の拡大",
+   "中学校給食費の完全無償化・教員未配置の解消",
+   "交通不便地域の解消・高根木戸駅北口のエレベーター設置"
+  ],
+  "announced": "2026-09-12（船橋市での演説会で紹介。記事は9月13日付）",
+  "sources": [
+   "https://www.jcp.or.jp/akahata/aik26/2026-09-13/2026091301_01_0.php",
+   "https://jcp-funabashi.jp/"
+  ],
+  "links": [
+   "http://twitter.com/kamiko41218185"
+  ],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "斉藤誠",
+  "kana": "さいとう まこと",
+  "kind": "現職",
+  "memberId": "m10",
+  "party": "立憲民主党",
+  "relation": "公認",
+  "age": "59歳・1967年生（党ページ）",
+  "career": "損害保険会社の千葉支店勤務を経て船橋市議（7期）",
+  "policies": [],
+  "announced": "",
+  "sources": [
+   "https://cdp-japan.jp/election/744"
+  ],
+  "links": [
+   "http://seisaku-makoto.com/"
+  ],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "高橋けんたろう",
+  "kana": "たかはし けんたろう",
+  "kind": "現職",
+  "memberId": "m05",
+  "party": "立憲民主党",
+  "relation": "公認",
+  "age": "46歳・1980年生（党ページ）",
+  "career": "会社員、ウェブ制作会社の創業、衆議院議員秘書を経て船橋市議（3期）",
+  "policies": [
+   "「市政改革」を掲げる",
+   "安心・安全に暮らせる船橋と共生社会の実現",
+   "しがらみにとらわれない是々非々の判断"
+  ],
+  "announced": "",
+  "sources": [
+   "https://cdp-japan.jp/election/744"
+  ],
+  "links": [
+   "http://高橋健太郎.com/"
+  ],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "玉ほりりえ",
+  "kana": "たまほり りえ",
+  "kind": "新人",
+  "memberId": null,
+  "party": "日本共産党",
+  "relation": "予定候補（党が発表）",
+  "age": "1987年生（党市議団サイト）",
+  "career": "切花卸・運送会社勤務を経て2026年から日本共産党職員。党船橋市若者・くらし相談室長",
+  "policies": [
+   "家賃助成の創設と市営住宅の増設",
+   "中学校給食の無償化・国保料の値下げ",
+   "医療センター移転の中止と災害に強いまちづくり（党市議団サイトの本人紹介）"
+  ],
+  "announced": "2026-09-12（船橋市での演説会で紹介。記事は9月13日付）",
+  "sources": [
+   "https://www.jcp.or.jp/akahata/aik26/2026-09-13/2026091301_01_0.php",
+   "https://jcp-funabashi.jp/prof-tamahori/"
+  ],
+  "links": [
+   "https://twitter.com/tamahori_rie",
+   "https://www.instagram.com/tamahoririe2026"
+  ],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "萩原一樹",
+  "kana": "はぎわら かずき",
+  "kind": "新人",
+  "memberId": null,
+  "party": "国民民主党",
+  "relation": "公認",
+  "age": "31歳（公認決定時・党の一覧）／1995年生（本人ブログ）",
+  "career": "介護福祉士・保育士。国民民主党千葉県連 船橋市政策委員。2021年市議補選・2023年市議選に立候補（いずれも落選）",
+  "policies": [],
+  "announced": "",
+  "sources": [
+   "https://new-kokumin.jp/wp-content/uploads/2025/11/e21d7f2cdf18f568b6aa1c06c8362023.pdf"
+  ],
+  "links": [
+   "https://ameblo.jp/funabashi-hagihagi/",
+   "https://twitter.com/KHagi_Funabashi"
+  ],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "平野宏子",
+  "kana": "ひらの ひろこ",
+  "kind": "新人",
+  "memberId": null,
+  "party": "参政党",
+  "relation": "公認候補予定者",
+  "age": "",
+  "career": "参政党船橋市政改革委員（選挙ドットコムの掲載による）",
+  "policies": [],
+  "announced": "2026-10-28（党の定例記者会見で発表）",
+  "sources": [
+   "https://sanseito.jp/news/n11704/",
+   "https://go2senkyo.com/seijika/201376"
+  ],
+  "links": [],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "三橋さぶろう",
+  "kana": "みつはし さぶろう",
+  "kind": "現職",
+  "memberId": "m06",
+  "party": "立憲民主党",
+  "relation": "公認",
+  "age": "48歳・1978年生（党ページ）",
+  "career": "会社員、衆議院議員公設秘書を経て船橋市議（3期）",
+  "policies": [
+   "子育て支援（保育所・放課後ルーム等の充実、公立夜間中学の設置）",
+   "救急隊の増設・警察官の増員など安全対策",
+   "議員報酬・政務活動費の見直しと議員定数の削減"
+  ],
+  "announced": "",
+  "sources": [
+   "https://cdp-japan.jp/election/744"
+  ],
+  "links": [
+   "http://mituhashisaburo.jp/index.html"
+  ],
+  "checkedAt": "2026-12-18"
+ },
+ {
+  "name": "渡部泰央",
+  "kana": "わたなべ やすお",
+  "kind": "新人",
+  "memberId": null,
+  "party": "参政党",
+  "relation": "公認候補予定者（第48次公認）",
+  "age": "1980年生（本人が選挙ドットコムに掲載したプロフィール）",
+  "career": "一級建築士。大手建設会社勤務を経て建築関連の事業に従事。参政党千葉県船橋市政改革委員",
+  "policies": [
+   "市の現状を市民に分かりやすく伝え続ける",
+   "外国人の急激な増加を止める",
+   "継続的なインフラ整備で市民の命と経済基盤を守る（選挙ドットコムの本人プロフィール）"
+  ],
+  "announced": "2026-08-28（党の定例記者会見で発表）",
+  "sources": [
+   "https://sanseito.jp/news/n10579/",
+   "https://go2senkyo.com/seijika/200050"
+  ],
+  "links": [
+   "https://watanabeyasuo.com/",
+   "https://twitter.com/watanabeyasuo55"
+  ],
+  "checkedAt": "2026-12-18"
+ }
+]

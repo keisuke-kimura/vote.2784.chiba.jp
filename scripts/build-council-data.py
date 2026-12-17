@@ -301,23 +301,54 @@ def main():
     status = {r["id"]: r for r in rows("members/status-2027.csv")}
     for om in out_members:
         st = status.get(om["id"], {})
-        om["status2027"] = {"status": st.get("2027年の状況", "不明"), "basis": st.get("根拠", ""), "source": st.get("出典URL") or None}
+        s27 = st.get("2027年の状況", "不明")
+        if s27.startswith("要確認"):
+            # 同一人物か・いつの表明かが確かめきれないものは、サイトでは「不明」として扱う
+            om["status2027"] = {"status": "不明", "basis": "本人・政党による出馬／引退の表明を確認できていない", "source": None}
+        else:
+            om["status2027"] = {"status": s27, "basis": st.get("根拠", ""), "source": (st.get("出典URL") or "").split(" ; ")[0] or None}
 
     kaiha_counts = Counter(m["会派"] for m in members)
     meta = {
-        "updatedAt": "2026-12-12",
+        "updatedAt": "2026-12-12",  # 現職の議会データの取得日（立候補予定者は candidates.json の checkedAt）
         "seats": 50,
         "current": len(members),
         "kaiha": [{"name": k, "count": v} for k, v in kaiha_counts.most_common()],
         "sessionsInTerm": 12,
     }
 
+    # 2027年の立候補予定者（本人・政党の発表や報道で確認できた人だけ）。五十音順
+    cand_path = RES / "candidates" / "candidates-2027.csv"
+    candidates = []
+    if cand_path.exists():
+        # 「不明」「不明（…）」は空として扱う（調査メモには残すが、サイトには出さない）
+        known = lambda s: "" if (s or "").strip().startswith("不明") else (s or "").strip()
+        split = lambda s, sep: [x.strip() for x in (s or "").split(sep) if known(x)]
+        for r in rows("candidates/candidates-2027.csv"):
+            candidates.append({
+                "name": re.sub(r"（.*?）$", "", r["氏名"].strip()),
+                "kana": r["よみ"].strip(),
+                "kind": r["区分"].strip(),
+                "memberId": r["現職ID"].strip() or None,
+                "party": r["政党・所属"].strip() or "不明",
+                "relation": r["関係"].strip(),
+                "age": known(r["年齢・生年"]),
+                "career": known(r["経歴（公表分）"]),
+                "policies": split(r["掲げる政策（本人の主張・要約）"], " / "),
+                "announced": known(r["表明・発表日"]),
+                "sources": split(r["出典URL"], " ; "),
+                "links": split(r["本人サイト・SNS"], " ; "),
+                "checkedAt": r["確認日"].strip(),
+            })
+        candidates.sort(key=lambda c: c["kana"])
+
     OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "candidates.json").write_text(json.dumps(candidates, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "members.json").write_text(json.dumps(out_members, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "vote-items.json").write_text(json.dumps(vote_items, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "bills.json").write_text(json.dumps(bills, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"members={len(out_members)} vote_items={len(vote_items)} bills={len(bills)} photos={sum(1 for m in out_members if m['photo'])}")
+    print(f"candidates={len(candidates)} members={len(out_members)} vote_items={len(vote_items)} bills={len(bills)} photos={sum(1 for m in out_members if m['photo'])}")
 
 
 if __name__ == "__main__":
