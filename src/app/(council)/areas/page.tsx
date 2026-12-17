@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { seo } from '@/lib/seo';
 import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { PageHeader, Section, ext } from '@/components/council/ui';
 import AreaMap from '@/components/council/AreaMap';
 import { AREA_SOURCES, AREA_TINT, areas } from '@/data/council/areas';
 
-export const metadata: Metadata = {
-  title: '地域から探す - 船橋市議会議員選挙 2027',
-  description: '船橋市の5つの地域（南部・西部・中部・東部・北部）ごとに、その地域の地名が出てくる一般質問と、前回2023年の投票率（推計）をまとめています。',
-};
+export const metadata: Metadata = seo(
+  '地域から探す - 船橋市議会議員選挙 2027',
+  '船橋市の5つの地域（南部・西部・中部・東部・北部）ごとに、その地域の地名が出てくる一般質問と、前回2023年の投票率（推計）をまとめています。',
+);
 
 export default function AreasPage() {
   const maxRate = Math.max(...areas.map((a) => a.turnout2023.rate ?? 0));

@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { seo } from '@/lib/seo';
 import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { PageHeader, Section, ext } from '@/components/council/ui';
 import { candidates2027 } from '@/data/council/candidates';
 import { ELECTION_2027 } from '@/data/council';
 
-export const metadata: Metadata = {
-  title: '立候補予定者 - 船橋市議会議員選挙 2027',
-  description: '2027年の船橋市議会議員選挙に立候補を表明している人を、本人・政党の発表や報道をもとにまとめています。',
-};
+export const metadata: Metadata = seo(
+  '立候補予定者 - 船橋市議会議員選挙 2027',
+  '2027年の船橋市議会議員選挙に立候補を表明している人を、本人・政党の発表や報道をもとにまとめています。',
+);
 
 const KINDS = ['新人', '現職', '元職'] as const;
 const KIND_TINT: Record<string, string> = { 新人: 'bg-sun', 現職: 'bg-sea-tint', 元職: 'bg-leaf-tint' };

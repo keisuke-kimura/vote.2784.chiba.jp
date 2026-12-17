@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { seo } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
@@ -16,10 +17,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const a = getArea((await params).slug);
   if (!a) return {};
-  return {
-    title: `${a.name} - 地域から探す - 船橋市議会議員選挙 2027`,
-    description: `船橋市${a.name}（${a.communities.join('・')}）の地名が出てくる一般質問と、質問した議員、2023年市議選の投票率（推計）をまとめています。`,
-  };
+  return seo(
+    `${a.name} - 地域から探す - 船橋市議会議員選挙 2027`,
+    `船橋市${a.name}（${a.communities.join('・')}）の地名が出てくる一般質問と、質問した議員、2023年市議選の投票率（推計）をまとめています。`,
+  );
 }
 
 const n = (x: number) => x.toLocaleString('ja-JP');

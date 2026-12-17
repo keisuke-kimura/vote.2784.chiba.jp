@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { seo } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
@@ -18,10 +19,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const t = getTheme((await params).slug);
   if (!t) return {};
-  return {
-    title: `${t.name} - テーマから探す - 船橋市議会議員選挙 2027`,
-    description: `「${t.name}」について一般質問をした議員と質問の項目、関わる議案の賛否、このテーマを掲げる立候補予定者をまとめています。`,
-  };
+  return seo(
+    `${t.name} - テーマから探す - 船橋市議会議員選挙 2027`,
+    `「${t.name}」について一般質問をした議員と質問の項目、関わる議案の賛否、このテーマを掲げる立候補予定者をまとめています。`,
+  );
 }
 
 const SHOW = 40;

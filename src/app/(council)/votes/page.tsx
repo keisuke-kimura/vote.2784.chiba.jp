@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import { seo } from '@/lib/seo';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { PageHeader } from '@/components/council/ui';
 import BillList from '@/components/council/BillList';
 import { bills, toBillSummary } from '@/data/council/bills';
 
-export const metadata: Metadata = {
-  title: '議案ごとの賛否 - 船橋市議会議員選挙 2027',
-  description: '今任期の船橋市議会で全会一致にならなかった議案・陳情・意見書など371件について、どの会派・議員が賛成し、反対したかを確認できます。',
-};
+export const metadata: Metadata = seo(
+  '議案ごとの賛否 - 船橋市議会議員選挙 2027',
+  '今任期の船橋市議会で全会一致にならなかった議案・陳情・意見書など371件について、どの会派・議員が賛成し、反対したかを確認できます。',
+);
 
 const KINDS = [
   { name: '議案', note: '市長が提出する条例・予算など' },

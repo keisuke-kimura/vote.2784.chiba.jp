@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import { seo } from '@/lib/seo';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { PageHeader, Section, ext } from '@/components/council/ui';
 import { councilMeta } from '@/data/council';
 import { bills } from '@/data/council/bills';
 
-export const metadata: Metadata = {
-  title: 'このサイトについて - 船橋市議会議員選挙 2027',
-  description: 'データの集め方、AIの使い方、注意点をまとめています。',
-};
+export const metadata: Metadata = seo(
+  'このサイトについて - 船橋市議会議員選挙 2027',
+  'データの集め方、AIの使い方、注意点をまとめています。',
+);
 
 const SOURCES: { title: string; body: React.ReactNode; href: string; hrefLabel: string }[] = [
   {

@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
+import { seo } from '@/lib/seo';
 import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { PageHeader, Section, ext } from '@/components/council/ui';
 
-export const metadata: Metadata = {
-  title: '2025年 船橋市長選挙の結果 - アーカイブ',
-  description: '2025年6月22日に行われた船橋市長選挙と船橋市議会議員補欠選挙の結果です。',
-};
+export const metadata: Metadata = seo(
+  '2025年 船橋市長選挙の結果 - アーカイブ',
+  '2025年6月22日に行われた船橋市長選挙と船橋市議会議員補欠選挙の結果です。',
+);
 
 // 出典: 船橋市選挙管理委員会「令和7年船橋市長選挙及び船橋市議会議員補欠選挙 開票結果」「投開票結果」
 const RESULT_URL = 'https://www.city.funabashi.lg.jp/shisei/senkyo/007/p137784.html';

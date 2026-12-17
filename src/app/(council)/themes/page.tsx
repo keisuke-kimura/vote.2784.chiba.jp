@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { seo } from '@/lib/seo';
 import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { PageHeader, Section } from '@/components/council/ui';
@@ -6,10 +7,10 @@ import { ThemeIcon } from '@/components/council/Illustrations';
 import { themes } from '@/data/council/themes';
 import { councilMeta } from '@/data/council';
 
-export const metadata: Metadata = {
-  title: 'テーマから探す - 船橋市議会議員選挙 2027',
-  description: '子育て・教育・防災などのテーマごとに、議員の一般質問、関わる議案、立候補予定者の政策をまとめています。',
-};
+export const metadata: Metadata = seo(
+  'テーマから探す - 船橋市議会議員選挙 2027',
+  '子育て・教育・防災などのテーマごとに、議員の一般質問、関わる議案、立候補予定者の政策をまとめています。',
+);
 
 const TINTS = ['bg-sun-tint', 'bg-sea-tint', 'bg-coral-tint', 'bg-leaf-tint'];
 
