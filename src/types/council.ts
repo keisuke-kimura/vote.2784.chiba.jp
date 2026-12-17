@@ -152,3 +152,20 @@ export interface CouncilMeta {
   kaiha: { name: string; count: number }[];
   sessionsInTerm: number;
 }
+
+/** 2027年の立候補予定者（本人・政党の発表や報道で確認できた人だけ） */
+export type Candidate2027 = {
+  name: string;
+  kana: string;
+  kind: string; // 現職 / 新人 / 元職
+  memberId: string | null;
+  party: string;
+  relation: string; // 公認・推薦など
+  age: string;
+  career: string;
+  policies: string[];
+  announced: string;
+  sources: string[];
+  links: string[];
+  checkedAt: string;
+};
