@@ -126,6 +126,7 @@ export interface CouncilMember {
   expenses: ActivityExpense[];
   profile: CouncilMemberProfile;
   status2027: Status2027;
+  themes: { slug: string; count: number }[]; // 一般質問でよく取り上げたテーマ（上位4つ）
 }
 
 export interface Status2027 {
@@ -151,6 +152,8 @@ export interface CouncilMeta {
   current: number;
   kaiha: { name: string; count: number }[];
   sessionsInTerm: number;
+  themeTopicsTotal: number;
+  themeUnclassified: number;
 }
 
 /** 2027年の立候補予定者（本人・政党の発表や報道で確認できた人だけ） */

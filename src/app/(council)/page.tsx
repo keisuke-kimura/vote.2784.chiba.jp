@@ -3,7 +3,8 @@ import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { ButtonLink, Section, ext } from '@/components/council/ui';
 import Countdown from '@/components/council/Countdown';
-import { CandidatesArt, HeroScene, MembersArt, StepArt, VotesArt } from '@/components/council/Illustrations';
+import { CandidatesArt, HeroScene, MembersArt, StepArt, ThemeIcon, VotesArt } from '@/components/council/Illustrations';
+import { themes } from '@/data/council/themes';
 import { councilMeta, ELECTION_2027, KAIHA_SEAT_COLORS } from '@/data/council';
 import { bills } from '@/data/council/bills';
 import { candidates2027 } from '@/data/council/candidates';
@@ -163,7 +164,23 @@ export default function CouncilTopPage() {
           </div>
         </Section>
 
-        <Section title="このサイトの考え方" accent="leaf">
+        <Section title="テーマから探す" accent="leaf" note="子育て、防災、まちづくりなど、気になるテーマから議員の質問や議案を探せます。">
+          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+            {themes.map((th) => (
+              <li key={th.slug}>
+                <Link
+                  href={`/themes/${th.slug}`}
+                  className="flex h-full flex-col items-center gap-1.5 rounded-2xl border border-line bg-white px-2 py-3 text-center hover:bg-sun-tint"
+                >
+                  <ThemeIcon slug={th.slug} className="size-10" />
+                  <span className="text-sm font-bold leading-snug text-ink">{th.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section title="このサイトの考え方" accent="sun">
           <ul className="max-w-[44em] list-disc space-y-2 pl-5">
             <li>点数付けやランキングはしていません。回数の多い・少ないだけで、議員の良し悪しは判断できません。</li>
             <li>本人の主張と、議会の記録を分けて載せています。主張の内容は検証していません。</li>

@@ -157,3 +157,99 @@ export function StepArt({ kind, className = '' }: { kind: 'briefing' | 'notice' 
     </svg>
   );
 }
+
+/** 政策テーマのアイコン */
+export function ThemeIcon({ slug, className = '' }: { slug: string; className?: string }) {
+  const s = { ...S, strokeWidth: 2.5 };
+  const body: Record<string, React.ReactNode> = {
+    kosodate: (
+      <>
+        <circle cx="15" cy="12" r="5" fill={W} {...s} />
+        <path d="M7 34v-8a8 8 0 0 1 16 0v8z" fill={SEA} {...s} />
+        <circle cx="29" cy="20" r="4" fill={W} {...s} />
+        <path d="M23 34v-5a6 6 0 0 1 12 0v5z" fill={SUN} {...s} />
+      </>
+    ),
+    kyoiku: (
+      <>
+        <path d="M20 12c-4-3-9-4-14-3v22c5-1 10 0 14 3z" fill={W} {...s} />
+        <path d="M20 12c4-3 9-4 14-3v22c-5-1-10 0-14 3z" fill={SEA} {...s} />
+      </>
+    ),
+    iryo: (
+      <>
+        <rect x="6" y="6" width="28" height="28" rx="8" fill={W} {...s} />
+        <path d="M17 12h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill={SEA} {...s} />
+      </>
+    ),
+    fukushi: (
+      <>
+        <path d="M20 31s-11-6-11-13a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 7-11 13-11 13z" fill={CORAL} {...s} />
+        <path d="M4 32c5 0 8-3 12-3h8" fill="none" {...s} />
+      </>
+    ),
+    bousai: (
+      <>
+        <path d="M20 5l13 5v9c0 8-6 13-13 16-7-3-13-8-13-16v-9z" fill={SUN} {...s} />
+        <path d="M14 20l4 4 8-8" fill="none" {...s} strokeWidth={3} />
+      </>
+    ),
+    machi: (
+      <>
+        <path d="M6 19L20 7l14 12" fill="none" {...s} />
+        <path d="M10 16v18h20V16" fill={W} {...s} />
+        <rect x="17" y="24" width="6" height="10" fill={LEAF} {...s} />
+      </>
+    ),
+    kotsu: (
+      <>
+        <rect x="7" y="7" width="26" height="22" rx="5" fill={SEA} {...s} />
+        <rect x="11" y="11" width="18" height="8" rx="2" fill={W} {...s} />
+        <circle cx="13" cy="33" r="3" fill={W} {...s} />
+        <circle cx="27" cy="33" r="3" fill={W} {...s} />
+      </>
+    ),
+    kankyo: (
+      <>
+        <path d="M8 32C8 16 18 8 33 7c0 15-8 25-22 25z" fill={LEAF} {...s} />
+        <path d="M8 32l14-14" fill="none" {...s} />
+      </>
+    ),
+    sangyo: (
+      <>
+        <rect x="8" y="18" width="24" height="16" fill={W} {...s} />
+        <path d="M6 18l3-10h22l3 10z" fill={CORAL} {...s} />
+        <rect x="16" y="24" width="8" height="10" fill={SUN} {...s} />
+      </>
+    ),
+    gyozai: (
+      <>
+        <path d="M5 14L20 6l15 8z" fill={W} {...s} />
+        <path d="M9 15v14M16 15v14M24 15v14M31 15v14" {...s} />
+        <rect x="5" y="29" width="30" height="5" fill={SEA} {...s} />
+      </>
+    ),
+    jinken: (
+      <>
+        <circle cx="11" cy="14" r="4" fill={W} {...s} />
+        <circle cx="20" cy="11" r="4" fill={W} {...s} />
+        <circle cx="29" cy="14" r="4" fill={W} {...s} />
+        <path d="M4 32a7 7 0 0 1 14 0z" fill={CORAL} {...s} />
+        <path d="M13 30a7 7 0 0 1 14 0z" fill={SUN} {...s} />
+        <path d="M22 32a7 7 0 0 1 14 0z" fill={LEAF} {...s} />
+      </>
+    ),
+    bunka: (
+      <>
+        <path d="M15 28V9l16-4v19" fill="none" {...s} />
+        <circle cx="11" cy="28" r="5" fill={CORAL} {...s} />
+        <circle cx="27" cy="24" r="5" fill={SUN} {...s} />
+      </>
+    ),
+  };
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true" role="presentation">
+      {body[slug] ?? <circle cx="20" cy="20" r="12" fill={SEA} {...s} />}
+    </svg>
+  );
+}

@@ -31,6 +31,12 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
   const [kaiha, setKaiha] = useState('');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('kaiha');
+  const [term, setTerm] = useState<number | null>(null);
+  const termCounts = useMemo(() => {
+    const max = Math.max(...members.map((m) => m.term ?? 0));
+    return Array.from({ length: max }, (_, i) => ({ term: i + 1, n: members.filter((m) => m.term === i + 1).length }));
+  }, [members]);
+  const maxN = Math.max(...termCounts.map((x) => x.n));
 
   // トップの議席図からの「?kaiha=」を反映
   useEffect(() => {
@@ -40,7 +46,9 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
 
   const shown = useMemo(() => {
     const q = query.trim();
-    const list = members.filter((m) => (!kaiha || m.kaiha === kaiha) && (!q || m.name.includes(q) || m.kana.includes(q)));
+    const list = members.filter(
+      (m) => (!kaiha || m.kaiha === kaiha) && (term === null || m.term === term) && (!q || m.name.includes(q) || m.kana.includes(q)),
+    );
     const byKana = (a: CouncilMemberSummary, b: CouncilMemberSummary) => a.kana.localeCompare(b.kana, 'ja');
     return [...list].sort((a, b) => {
       switch (sort) {
@@ -54,10 +62,42 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
           return kaihaOrder.indexOf(a.kaiha) - kaihaOrder.indexOf(b.kaiha) || (b.term ?? 0) - (a.term ?? 0) || byKana(a, b);
       }
     });
-  }, [members, kaiha, query, sort, kaihaOrder]);
+  }, [members, kaiha, query, sort, kaihaOrder, term]);
 
   return (
     <div>
+      <section aria-labelledby="term-hist" className="mb-6 rounded-2xl bg-sea-tint p-4 sm:p-6">
+        <h2 id="term-hist" className="font-bold">当選回数（期数）で見る</h2>
+        <p className="mt-1 text-sm text-ink-sub">棒を押すと、その期数の議員だけを表示します。</p>
+        <div className="mt-4 flex items-end gap-1.5 sm:gap-2" role="group" aria-label="期数で絞り込む">
+          {termCounts.map(({ term: tm, n }) => {
+            const on = term === tm;
+            return (
+              <button
+                key={tm}
+                type="button"
+                aria-pressed={on}
+                disabled={n === 0}
+                onClick={() => setTerm(on ? null : tm)}
+                className="group flex flex-1 flex-col items-center gap-1 disabled:opacity-40"
+              >
+                <span className="text-sm font-bold tabular-nums">{n}</span>
+                <span
+                  className={`w-full rounded-t-md border-2 border-night ${on ? 'bg-sun' : 'bg-sea group-hover:bg-sun-tint'}`}
+                  style={{ height: `${n ? Math.max(8, (n / maxN) * 96) : 2}px` }}
+                />
+                <span className={`text-sm tabular-nums ${on ? 'font-bold' : ''}`}>{tm}期</span>
+              </button>
+            );
+          })}
+        </div>
+        {term !== null && (
+          <button type="button" onClick={() => setTerm(null)} className="mt-3 text-sm font-bold text-key underline underline-offset-4">
+            {term}期の絞り込みをやめる
+          </button>
+        )}
+      </section>
+
       <div className="grid grid-cols-2 gap-3 rounded-2xl bg-leaf-tint p-4 sm:grid-cols-3 sm:gap-4 sm:p-6">
         <label className="col-span-2 block sm:col-span-1">
           <span className="mb-1 block text-sm font-bold">名前・よみがな</span>

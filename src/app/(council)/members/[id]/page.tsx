@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { CitedList } from '@/components/council/CitedText';
 import { KaihaDot, Section, VoteTag, ext } from '@/components/council/ui';
+import { ThemeIcon } from '@/components/council/Illustrations';
+import { themeName } from '@/data/council/themes';
 import { ageAt2027, councilMembers, councilMeta, getMember, voteItems } from '@/data/council';
 import type { MemberVote } from '@/types/council';
 
@@ -152,6 +154,25 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           ))}
         </dl>
         {gq.note && <p className="mt-2 text-sm text-ink-sub">※{gq.note}</p>}
+        {m.themes.length > 0 && (
+          <div className="mt-6">
+            <p className="text-sm font-bold">一般質問でよく取り上げたテーマ</p>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {m.themes.map((th) => (
+                <li key={th.slug}>
+                  <Link
+                    href={`/themes/${th.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-sea-tint py-1 pl-1.5 pr-3 font-bold text-ink hover:outline hover:outline-2 hover:outline-ink"
+                  >
+                    <ThemeIcon slug={th.slug} className="size-7" />
+                    {themeName(th.slug)}
+                    <span className="text-sm font-normal tabular-nums text-ink-sub">{th.count}項目</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <nav aria-label="このページの目次" className="mt-8">
           <p className="text-sm font-bold">このページの内容</p>
