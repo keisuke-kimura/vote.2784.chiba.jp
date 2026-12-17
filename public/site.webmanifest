@@ -1,7 +1,7 @@
 {
-  "name": "船橋市長選挙2025 政策比較プラットフォーム",
-  "short_name": "船橋市長選2025",
-  "description": "候補者の政策を分かりやすく比較できるプラットフォーム",
+  "name": "船橋市議会議員選挙 2027 現職議員の活動まとめ",
+  "short_name": "船橋市議選2027",
+  "description": "現職議員の活動を一次資料から整理したサイト",
   "icons": [
     {
       "src": "/favicon-192x192.png",
@@ -17,5 +17,5 @@
   "theme_color": "#3B82F6",
   "background_color": "#ffffff",
   "display": "standalone",
-  "start_url": "/"
+  "start_url": "/council"
 }

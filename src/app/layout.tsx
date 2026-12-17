@@ -14,40 +14,30 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "船橋市長選挙 2025 - 候補者政策比較サイト",
-  description: "2025年船橋市長選挙の候補者政策をAIで簡単に比較・検索できるサイトです",
+  metadataBase: new URL('https://vote.2784.chiba.jp'),
+  title: '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
+  description: '2027年春の船橋市議会議員選挙に向けて、現職議員の経歴・一般質問・議決での投票・政務活動費を一次資料から整理しています。',
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
     ],
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    title: '船橋市長選挙 2025 - 候補者政策比較プラットフォーム',
-    description: '候補者の政策をAIチャットで簡単に比較。投開票日6月22日。',
-    url: 'https://vote.2784.chiba.jp',
-    siteName: '船橋市長選挙 2025',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: '船橋市長選挙 2025 候補者政策比較プラットフォーム',
-      },
-    ],
+    title: '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
+    description: '現職議員49名の一般質問・議決での賛否・政務活動費を、議会の公開資料から整理しています。',
+    url: 'https://vote.2784.chiba.jp/council',
+    siteName: '船橋市議会議員選挙 2027',
     locale: 'ja_JP',
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
-    title: '船橋市長選挙 2025 - 候補者政策比較プラットフォーム',
-    description: '候補者の政策をAIチャットで簡単に比較。投開票日6月22日。',
-    images: ['/og-image.png'],
+    card: 'summary',
+    title: '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
+    description: '現職議員49名の一般質問・議決での賛否・政務活動費を、議会の公開資料から整理しています。',
   },
 };
 
