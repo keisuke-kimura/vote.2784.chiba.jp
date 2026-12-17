@@ -26,9 +26,10 @@ type Props = {
   themes: { slug: string; name: string }[];
 };
 
-const PER_THEME = 3;
-const FIRST_TOTAL = 12;
-const MORE = 5;
+// 50人近い議員の差が見えるよう、最初から多めに出す（少ないと一致数がほとんど同じになる）
+const MIN_TOTAL = 15;
+const FIRST_TOTAL = 20;
+const MORE = 10;
 
 const isPetition = (b: MatchBill) => b.kind === '陳情' || b.kind === '請願';
 const yesLabel = (b: MatchBill) => (isPetition(b) ? '採択に賛成' : '賛成');
@@ -54,9 +55,14 @@ export default function MatchQuiz({ bills, members, kaihaOrder, kaihaColors, the
     if (picked.length === 0) {
       q = pool([]).slice(0, FIRST_TOTAL).map((b) => b.slug);
     } else {
-      for (const t of picked) {
-        const add = pool([t]).filter((b) => !q.includes(b.slug)).slice(0, PER_THEME);
-        q.push(...add.map((b) => b.slug));
+      // テーマごとに順番に1件ずつ足していき、少なくとも MIN_TOTAL 件（選んだテーマ×5件が多ければそちら）にする
+      const want = Math.max(MIN_TOTAL, picked.length * 5);
+      const lists = picked.map((t) => pool([t]));
+      for (let i = 0; q.length < want && lists.some((l) => l.length > i); i++) {
+        for (const l of lists) {
+          const b = l[i];
+          if (b && !q.includes(b.slug) && q.length < want) q.push(b.slug);
+        }
       }
     }
     setQueue(q);
@@ -119,13 +125,14 @@ export default function MatchQuiz({ bills, members, kaihaOrder, kaihaColors, the
           onClick={start}
           className="mt-6 inline-flex min-h-12 items-center rounded-full bg-key px-8 font-bold text-white shadow-[0_3px_0_#10265c] hover:bg-key-strong"
         >
-          {picked.length === 0 ? 'すべての議案から始める' : `${picked.length}つのテーマで始める`}（{picked.length === 0 ? FIRST_TOTAL : Math.min(pool(picked).length, picked.length * PER_THEME)}問）
+          {picked.length === 0 ? 'すべての議案から始める' : `${picked.length}つのテーマで始める`}（{picked.length === 0 ? FIRST_TOTAL : Math.min(pool(picked).length, Math.max(MIN_TOTAL, picked.length * 5))}問）
         </button>
 
         <div className="mt-8 rounded-2xl bg-surface p-5 text-sm">
           <h3 className="font-bold">はじめに知っておいてほしいこと</h3>
           <ul className="mt-2 list-disc space-y-1.5 pl-5">
             <li>出す議案は、選んだテーマごとに「賛成と反対の差が小さかった（意見が割れた）順」に機械的に選んでいます。このサイトが重要だと判断して選んだものではありません。</li>
+            <li>議員の違いが見えるよう、最初に15〜20問出します。「わからない」で飛ばしてもかまいません。答える数が多いほど、結果の差がはっきりします。</li>
             <li>比べられるのは現職の議員だけです。新人には議会での投票の記録がありません。</li>
             <li>あなたの答えは、この端末の中だけで計算し、どこにも送りません。ページを閉じると消えます。</li>
             <li>一致の数は考えの近さの目安です。どの候補者がよいかを示すものではありません。</li>
@@ -288,7 +295,7 @@ function Result({
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {onMore && (
             <button type="button" onClick={onMore} className="font-bold text-key underline underline-offset-4">
-              ほかの議案にも答える（5問）
+              ほかの議案にも答える（{MORE}問）
             </button>
           )}
           <button type="button" onClick={onEdit} className="font-bold text-key underline underline-offset-4">
