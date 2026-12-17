@@ -92,6 +92,21 @@ body {
   line-height: 1.7;
   letter-spacing: 0.02em;
 }
+.council {
+  /* 日本語を文節の切れ目で改行する（対応ブラウザのみ。非対応でも従来どおり） */
+  word-break: auto-phrase;
+  line-break: strict;
+}
+.council h1,
+.council h2,
+.council h3 {
+  text-wrap: balance;
+}
+.council p,
+.council li,
+.council dd {
+  text-wrap: pretty;
+}
 .council :focus-visible {
   outline: 4px solid #1a1a1a;
   outline-offset: 2px;

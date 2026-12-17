@@ -520,7 +520,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kosodate",
+    "count": 6
+   },
+   {
+    "slug": "kotsu",
+    "count": 6
+   },
+   {
+    "slug": "machi",
+    "count": 5
+   },
+   {
+    "slug": "bunka",
+    "count": 3
+   }
+  ]
  },
  {
   "id": "m02",
@@ -1505,7 +1523,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "sangyo",
+    "count": 12
+   },
+   {
+    "slug": "machi",
+    "count": 9
+   },
+   {
+    "slug": "iryo",
+    "count": 8
+   },
+   {
+    "slug": "fukushi",
+    "count": 7
+   }
+  ]
  },
  {
   "id": "m03",
@@ -2100,7 +2136,25 @@
    "status": "市議選に立候補予定",
    "basis": "立憲民主党の公認候補として掲載",
    "source": "https://cdp-japan.jp/election/744"
-  }
+  },
+  "themes": [
+   {
+    "slug": "fukushi",
+    "count": 4
+   },
+   {
+    "slug": "iryo",
+    "count": 4
+   },
+   {
+    "slug": "bunka",
+    "count": 4
+   },
+   {
+    "slug": "bousai",
+    "count": 3
+   }
+  ]
  },
  {
   "id": "m04",
@@ -2971,7 +3025,25 @@
    "status": "市議選に立候補予定",
    "basis": "立憲民主党の公認候補として掲載",
    "source": "https://cdp-japan.jp/election/744"
-  }
+  },
+  "themes": [
+   {
+    "slug": "jinken",
+    "count": 11
+   },
+   {
+    "slug": "kosodate",
+    "count": 9
+   },
+   {
+    "slug": "iryo",
+    "count": 8
+   },
+   {
+    "slug": "kyoiku",
+    "count": 6
+   }
+  ]
  },
  {
   "id": "m05",
@@ -3847,7 +3919,25 @@
    "status": "市議選に立候補予定",
    "basis": "立憲民主党の公認候補として掲載",
    "source": "https://cdp-japan.jp/election/744"
-  }
+  },
+  "themes": [
+   {
+    "slug": "bousai",
+    "count": 14
+   },
+   {
+    "slug": "gyozai",
+    "count": 8
+   },
+   {
+    "slug": "machi",
+    "count": 6
+   },
+   {
+    "slug": "kotsu",
+    "count": 5
+   }
+  ]
  },
  {
   "id": "m06",
@@ -4706,7 +4796,25 @@
    "status": "市議選に立候補予定",
    "basis": "立憲民主党の公認候補として掲載",
    "source": "https://cdp-japan.jp/election/744"
-  }
+  },
+  "themes": [
+   {
+    "slug": "bousai",
+    "count": 7
+   },
+   {
+    "slug": "kyoiku",
+    "count": 6
+   },
+   {
+    "slug": "iryo",
+    "count": 3
+   },
+   {
+    "slug": "fukushi",
+    "count": 3
+   }
+  ]
  },
  {
   "id": "m07",
@@ -5520,7 +5628,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "machi",
+    "count": 10
+   },
+   {
+    "slug": "bunka",
+    "count": 3
+   },
+   {
+    "slug": "kankyo",
+    "count": 3
+   },
+   {
+    "slug": "kotsu",
+    "count": 3
+   }
+  ]
  },
  {
   "id": "m08",
@@ -6373,7 +6499,25 @@
    "status": "市議選に立候補予定",
    "basis": "立憲民主党の公認候補として掲載",
    "source": "https://cdp-japan.jp/election/744"
-  }
+  },
+  "themes": [
+   {
+    "slug": "machi",
+    "count": 11
+   },
+   {
+    "slug": "bousai",
+    "count": 8
+   },
+   {
+    "slug": "kankyo",
+    "count": 7
+   },
+   {
+    "slug": "iryo",
+    "count": 7
+   }
+  ]
  },
  {
   "id": "m09",
@@ -7226,7 +7370,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "bousai",
+    "count": 9
+   },
+   {
+    "slug": "kotsu",
+    "count": 9
+   },
+   {
+    "slug": "gyozai",
+    "count": 8
+   },
+   {
+    "slug": "kyoiku",
+    "count": 8
+   }
+  ]
  },
  {
   "id": "m10",
@@ -8164,7 +8326,25 @@
    "status": "市議選に立候補予定",
    "basis": "立憲民主党の公認候補として掲載",
    "source": "https://cdp-japan.jp/election/744"
-  }
+  },
+  "themes": [
+   {
+    "slug": "bousai",
+    "count": 10
+   },
+   {
+    "slug": "gyozai",
+    "count": 9
+   },
+   {
+    "slug": "kyoiku",
+    "count": 8
+   },
+   {
+    "slug": "machi",
+    "count": 7
+   }
+  ]
  },
  {
   "id": "m11",
@@ -9516,7 +9696,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "sangyo",
+    "count": 12
+   },
+   {
+    "slug": "bousai",
+    "count": 10
+   },
+   {
+    "slug": "gyozai",
+    "count": 5
+   },
+   {
+    "slug": "kotsu",
+    "count": 4
+   }
+  ]
  },
  {
   "id": "m12",
@@ -10834,7 +11032,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kosodate",
+    "count": 18
+   },
+   {
+    "slug": "iryo",
+    "count": 9
+   },
+   {
+    "slug": "fukushi",
+    "count": 8
+   },
+   {
+    "slug": "bousai",
+    "count": 4
+   }
+  ]
  },
  {
   "id": "m13",
@@ -12106,7 +12322,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "fukushi",
+    "count": 11
+   },
+   {
+    "slug": "iryo",
+    "count": 5
+   },
+   {
+    "slug": "machi",
+    "count": 4
+   },
+   {
+    "slug": "gyozai",
+    "count": 3
+   }
+  ]
  },
  {
   "id": "m14",
@@ -13425,7 +13659,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "machi",
+    "count": 10
+   },
+   {
+    "slug": "bousai",
+    "count": 10
+   },
+   {
+    "slug": "kankyo",
+    "count": 9
+   },
+   {
+    "slug": "iryo",
+    "count": 7
+   }
+  ]
  },
  {
   "id": "m15",
@@ -14758,7 +15010,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "gyozai",
+    "count": 16
+   },
+   {
+    "slug": "kotsu",
+    "count": 10
+   },
+   {
+    "slug": "kankyo",
+    "count": 8
+   },
+   {
+    "slug": "iryo",
+    "count": 5
+   }
+  ]
  },
  {
   "id": "m16",
@@ -16087,7 +16357,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "bunka",
+    "count": 19
+   },
+   {
+    "slug": "jinken",
+    "count": 7
+   },
+   {
+    "slug": "kankyo",
+    "count": 4
+   },
+   {
+    "slug": "iryo",
+    "count": 2
+   }
+  ]
  },
  {
   "id": "m17",
@@ -17451,7 +17739,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kosodate",
+    "count": 12
+   },
+   {
+    "slug": "iryo",
+    "count": 8
+   },
+   {
+    "slug": "fukushi",
+    "count": 7
+   },
+   {
+    "slug": "kyoiku",
+    "count": 7
+   }
+  ]
  },
  {
   "id": "m18",
@@ -18785,7 +19091,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "machi",
+    "count": 6
+   },
+   {
+    "slug": "kotsu",
+    "count": 6
+   },
+   {
+    "slug": "kankyo",
+    "count": 4
+   },
+   {
+    "slug": "bousai",
+    "count": 4
+   }
+  ]
  },
  {
   "id": "m19",
@@ -20088,7 +20412,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kankyo",
+    "count": 7
+   },
+   {
+    "slug": "iryo",
+    "count": 5
+   },
+   {
+    "slug": "fukushi",
+    "count": 5
+   },
+   {
+    "slug": "kotsu",
+    "count": 5
+   }
+  ]
  },
  {
   "id": "m20",
@@ -21401,7 +21743,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "gyozai",
+    "count": 12
+   },
+   {
+    "slug": "iryo",
+    "count": 5
+   },
+   {
+    "slug": "machi",
+    "count": 3
+   },
+   {
+    "slug": "bunka",
+    "count": 3
+   }
+  ]
  },
  {
   "id": "m21",
@@ -22625,7 +22985,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "gyozai",
+    "count": 3
+   },
+   {
+    "slug": "kyoiku",
+    "count": 2
+   },
+   {
+    "slug": "kosodate",
+    "count": 2
+   },
+   {
+    "slug": "bousai",
+    "count": 2
+   }
+  ]
  },
  {
   "id": "m22",
@@ -23911,7 +24289,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "gyozai",
+    "count": 5
+   },
+   {
+    "slug": "machi",
+    "count": 3
+   },
+   {
+    "slug": "kosodate",
+    "count": 3
+   },
+   {
+    "slug": "kotsu",
+    "count": 3
+   }
+  ]
  },
  {
   "id": "m23",
@@ -25172,7 +25568,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kyoiku",
+    "count": 4
+   },
+   {
+    "slug": "kankyo",
+    "count": 4
+   },
+   {
+    "slug": "bousai",
+    "count": 4
+   },
+   {
+    "slug": "machi",
+    "count": 2
+   }
+  ]
  },
  {
   "id": "m24",
@@ -26395,7 +26809,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kankyo",
+    "count": 3
+   },
+   {
+    "slug": "kyoiku",
+    "count": 2
+   },
+   {
+    "slug": "sangyo",
+    "count": 2
+   },
+   {
+    "slug": "kotsu",
+    "count": 2
+   }
+  ]
  },
  {
   "id": "m25",
@@ -27617,7 +28049,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kyoiku",
+    "count": 3
+   },
+   {
+    "slug": "machi",
+    "count": 2
+   },
+   {
+    "slug": "kankyo",
+    "count": 2
+   },
+   {
+    "slug": "gyozai",
+    "count": 2
+   }
+  ]
  },
  {
   "id": "m26",
@@ -28856,7 +29306,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kankyo",
+    "count": 3
+   },
+   {
+    "slug": "kyoiku",
+    "count": 3
+   },
+   {
+    "slug": "machi",
+    "count": 2
+   },
+   {
+    "slug": "kotsu",
+    "count": 2
+   }
+  ]
  },
  {
   "id": "m27",
@@ -30105,7 +30573,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "machi",
+    "count": 9
+   },
+   {
+    "slug": "kotsu",
+    "count": 8
+   },
+   {
+    "slug": "sangyo",
+    "count": 5
+   },
+   {
+    "slug": "kankyo",
+    "count": 4
+   }
+  ]
  },
  {
   "id": "m28",
@@ -31378,7 +31864,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kankyo",
+    "count": 9
+   },
+   {
+    "slug": "kyoiku",
+    "count": 7
+   },
+   {
+    "slug": "jinken",
+    "count": 6
+   },
+   {
+    "slug": "bousai",
+    "count": 5
+   }
+  ]
  },
  {
   "id": "m29",
@@ -32609,7 +33113,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kyoiku",
+    "count": 8
+   },
+   {
+    "slug": "gyozai",
+    "count": 3
+   },
+   {
+    "slug": "bousai",
+    "count": 3
+   },
+   {
+    "slug": "sangyo",
+    "count": 3
+   }
+  ]
  },
  {
   "id": "m30",
@@ -33636,7 +34158,8 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": []
  },
  {
   "id": "m31",
@@ -34863,7 +35386,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "bousai",
+    "count": 5
+   },
+   {
+    "slug": "iryo",
+    "count": 5
+   },
+   {
+    "slug": "kankyo",
+    "count": 3
+   },
+   {
+    "slug": "machi",
+    "count": 1
+   }
+  ]
  },
  {
   "id": "m32",
@@ -36198,7 +36739,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kosodate",
+    "count": 18
+   },
+   {
+    "slug": "kyoiku",
+    "count": 12
+   },
+   {
+    "slug": "bunka",
+    "count": 10
+   },
+   {
+    "slug": "kotsu",
+    "count": 5
+   }
+  ]
  },
  {
   "id": "m33",
@@ -37474,7 +38033,25 @@
    "status": "市議選に立候補予定",
    "basis": "日本共産党の船橋市議予定候補5人の1人として紹介（2026年9月12日の演説会）",
    "source": "https://www.jcp.or.jp/akahata/aik26/2026-09-13/2026091301_01_0.php"
-  }
+  },
+  "themes": [
+   {
+    "slug": "jinken",
+    "count": 12
+   },
+   {
+    "slug": "kotsu",
+    "count": 8
+   },
+   {
+    "slug": "bousai",
+    "count": 5
+   },
+   {
+    "slug": "machi",
+    "count": 5
+   }
+  ]
  },
  {
   "id": "m34",
@@ -38735,7 +39312,25 @@
    "status": "市議選に立候補予定",
    "basis": "日本共産党の船橋市議予定候補5人の1人として紹介（2026年9月12日の演説会）",
    "source": "https://www.jcp.or.jp/akahata/aik26/2026-09-13/2026091301_01_0.php"
-  }
+  },
+  "themes": [
+   {
+    "slug": "machi",
+    "count": 4
+   },
+   {
+    "slug": "fukushi",
+    "count": 4
+   },
+   {
+    "slug": "gyozai",
+    "count": 3
+   },
+   {
+    "slug": "bousai",
+    "count": 3
+   }
+  ]
  },
  {
   "id": "m35",
@@ -40036,7 +40631,25 @@
    "status": "県議選に立候補予定",
    "basis": "日本共産党の千葉県議選（船橋市選挙区）予定候補として決意表明",
    "source": "https://www.jcp.or.jp/akahata/aik26/2026-09-13/2026091301_01_0.php"
-  }
+  },
+  "themes": [
+   {
+    "slug": "machi",
+    "count": 8
+   },
+   {
+    "slug": "fukushi",
+    "count": 7
+   },
+   {
+    "slug": "iryo",
+    "count": 6
+   },
+   {
+    "slug": "kyoiku",
+    "count": 5
+   }
+  ]
  },
  {
   "id": "m36",
@@ -41327,7 +41940,25 @@
    "status": "市議選に立候補予定",
    "basis": "日本共産党の船橋市議予定候補5人の1人として紹介（2026年9月12日の演説会）",
    "source": "https://www.jcp.or.jp/akahata/aik26/2026-09-13/2026091301_01_0.php"
-  }
+  },
+  "themes": [
+   {
+    "slug": "kankyo",
+    "count": 12
+   },
+   {
+    "slug": "kotsu",
+    "count": 7
+   },
+   {
+    "slug": "sangyo",
+    "count": 5
+   },
+   {
+    "slug": "machi",
+    "count": 4
+   }
+  ]
  },
  {
   "id": "m37",
@@ -42595,7 +43226,25 @@
    "status": "市議選に立候補予定",
    "basis": "日本共産党の船橋市議予定候補5人の1人として紹介（2026年9月12日の演説会）",
    "source": "https://www.jcp.or.jp/akahata/aik26/2026-09-13/2026091301_01_0.php"
-  }
+  },
+  "themes": [
+   {
+    "slug": "gyozai",
+    "count": 5
+   },
+   {
+    "slug": "bousai",
+    "count": 5
+   },
+   {
+    "slug": "fukushi",
+    "count": 5
+   },
+   {
+    "slug": "iryo",
+    "count": 4
+   }
+  ]
  },
  {
   "id": "m38",
@@ -43654,7 +44303,17 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "gyozai",
+    "count": 4
+   },
+   {
+    "slug": "fukushi",
+    "count": 2
+   }
+  ]
  },
  {
   "id": "m39",
@@ -44908,7 +45567,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kosodate",
+    "count": 13
+   },
+   {
+    "slug": "kyoiku",
+    "count": 10
+   },
+   {
+    "slug": "jinken",
+    "count": 5
+   },
+   {
+    "slug": "gyozai",
+    "count": 5
+   }
+  ]
  },
  {
   "id": "m40",
@@ -45974,7 +46651,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "fukushi",
+    "count": 3
+   },
+   {
+    "slug": "iryo",
+    "count": 2
+   },
+   {
+    "slug": "kosodate",
+    "count": 1
+   },
+   {
+    "slug": "bousai",
+    "count": 1
+   }
+  ]
  },
  {
   "id": "m41",
@@ -47228,7 +47923,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "gyozai",
+    "count": 11
+   },
+   {
+    "slug": "kankyo",
+    "count": 8
+   },
+   {
+    "slug": "iryo",
+    "count": 6
+   },
+   {
+    "slug": "machi",
+    "count": 6
+   }
+  ]
  },
  {
   "id": "m42",
@@ -48277,7 +48990,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "gyozai",
+    "count": 3
+   },
+   {
+    "slug": "bousai",
+    "count": 2
+   },
+   {
+    "slug": "bunka",
+    "count": 2
+   },
+   {
+    "slug": "kyoiku",
+    "count": 1
+   }
+  ]
  },
  {
   "id": "m43",
@@ -49559,7 +50290,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "kankyo",
+    "count": 4
+   },
+   {
+    "slug": "kotsu",
+    "count": 2
+   },
+   {
+    "slug": "fukushi",
+    "count": 2
+   },
+   {
+    "slug": "gyozai",
+    "count": 2
+   }
+  ]
  },
  {
   "id": "m44",
@@ -51007,7 +51756,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "machi",
+    "count": 15
+   },
+   {
+    "slug": "gyozai",
+    "count": 15
+   },
+   {
+    "slug": "kotsu",
+    "count": 11
+   },
+   {
+    "slug": "kankyo",
+    "count": 9
+   }
+  ]
  },
  {
   "id": "m45",
@@ -51629,7 +52396,13 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "machi",
+    "count": 1
+   }
+  ]
  },
  {
   "id": "m46",
@@ -52961,7 +53734,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "bunka",
+    "count": 15
+   },
+   {
+    "slug": "gyozai",
+    "count": 12
+   },
+   {
+    "slug": "kyoiku",
+    "count": 11
+   },
+   {
+    "slug": "kosodate",
+    "count": 10
+   }
+  ]
  },
  {
   "id": "m47",
@@ -53984,7 +54775,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "gyozai",
+    "count": 17
+   },
+   {
+    "slug": "kosodate",
+    "count": 12
+   },
+   {
+    "slug": "kyoiku",
+    "count": 6
+   },
+   {
+    "slug": "iryo",
+    "count": 5
+   }
+  ]
  },
  {
   "id": "m48",
@@ -55319,7 +56128,25 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "bousai",
+    "count": 5
+   },
+   {
+    "slug": "bunka",
+    "count": 4
+   },
+   {
+    "slug": "kotsu",
+    "count": 3
+   },
+   {
+    "slug": "kankyo",
+    "count": 2
+   }
+  ]
  },
  {
   "id": "m49",
@@ -56231,6 +57058,24 @@
    "status": "不明",
    "basis": "本人・政党による出馬／引退の表明を確認できていない",
    "source": null
-  }
+  },
+  "themes": [
+   {
+    "slug": "machi",
+    "count": 24
+   },
+   {
+    "slug": "kyoiku",
+    "count": 16
+   },
+   {
+    "slug": "gyozai",
+    "count": 15
+   },
+   {
+    "slug": "iryo",
+    "count": 13
+   }
+  ]
  }
 ]

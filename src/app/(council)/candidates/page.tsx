@@ -80,7 +80,7 @@ export default function CandidatesPage() {
                   <dt className="text-ink-sub">所属</dt>
                   <dd>
                     {c.party}
-                    {c.relation && c.relation !== '不明' && `（${c.relation}）`}
+                    {c.relation && c.relation !== '不明' && <span className="block text-sm text-ink-sub">{c.relation}</span>}
                   </dd>
                   {c.age && (
                     <>

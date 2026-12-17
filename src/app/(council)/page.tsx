@@ -3,7 +3,8 @@ import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { ButtonLink, Section, ext } from '@/components/council/ui';
 import Countdown from '@/components/council/Countdown';
-import { CandidatesArt, HeroScene, MembersArt, StepArt, VotesArt } from '@/components/council/Illustrations';
+import { CandidatesArt, HeroScene, MembersArt, StepArt, ThemeIcon, VotesArt } from '@/components/council/Illustrations';
+import { themes } from '@/data/council/themes';
 import { councilMeta, ELECTION_2027, KAIHA_SEAT_COLORS } from '@/data/council';
 import { bills } from '@/data/council/bills';
 import { candidates2027 } from '@/data/council/candidates';
@@ -74,7 +75,7 @@ export default function CouncilTopPage() {
           </p>
           <div className="mt-7 flex items-end justify-between gap-4">
             <Countdown />
-            <HeroScene className="pointer-events-none -mb-2 w-[150px] shrink-0 min-[420px]:w-[190px] lg:hidden" />
+            <HeroScene className="pointer-events-none -mb-2 w-[120px] min-w-0 shrink min-[420px]:w-[180px] lg:hidden" />
           </div>
           <dl className="mt-8 grid max-w-[720px] grid-cols-1 rounded-2xl bg-white px-5 py-2 sm:grid-cols-[10em_1fr] sm:px-6">
             <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line-weak sm:py-3">投票日</dt>
@@ -91,7 +92,8 @@ export default function CouncilTopPage() {
             <dd className="pb-3 border-b border-line-weak sm:py-3">{ELECTION_2027.termEnd}まで</dd>
             <dt className="pt-3 text-sm text-ink-sub sm:py-3">立候補予定者説明会</dt>
             <dd className="pb-3 sm:py-3">
-              {ELECTION_2027.briefing}（船橋市選挙管理委員会）
+              {ELECTION_2027.briefing}
+              <span className="block text-sm text-ink-sub">船橋市選挙管理委員会が開く</span>
               <a href="https://www.city.funabashi.lg.jp/shisei/senkyo/index.html" {...ext} className="link block text-sm">
                 船橋市選挙管理委員会のページ（外部サイト）
               </a>
@@ -130,40 +132,56 @@ export default function CouncilTopPage() {
 
         <Section title="候補者・議員・議案を調べる" accent="coral">
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-2xl bg-sun-tint p-6 sm:p-7">
+            <div className="flex flex-col rounded-2xl bg-sun-tint p-6 sm:p-7">
               <CandidatesArt className="mb-3 h-20 w-auto" />
               <h3 className="text-xl font-bold">立候補予定者</h3>
               <p className="mt-2 text-ink">
                 新人を含め、立候補を表明している{candidates2027.length > 0 ? `${candidates2027.length}人` : '人'}を、政党の発表や本人の発信、報道をもとにまとめています。
               </p>
-              <div className="mt-5">
+              <div className="mt-auto pt-5">
                 <ButtonLink href="/candidates">立候補予定者を見る</ButtonLink>
               </div>
             </div>
-            <div className="rounded-2xl bg-leaf-tint p-6 sm:p-7">
+            <div className="flex flex-col rounded-2xl bg-leaf-tint p-6 sm:p-7">
               <MembersArt className="mb-3 h-20 w-auto" />
               <h3 className="text-xl font-bold">議員一覧</h3>
               <p className="mt-2 text-ink">
                 {councilMeta.current}人の会派・期数・一般質問の回数を一覧にしています。議員ごとのページでは、経歴、本人が掲げる政策、一般質問のテーマ、議決での賛否、政務活動費をまとめています。
               </p>
-              <div className="mt-5">
+              <div className="mt-auto pt-5">
                 <ButtonLink href="/members">議員一覧を見る</ButtonLink>
               </div>
             </div>
-            <div className="rounded-2xl bg-coral-tint p-6 sm:p-7">
+            <div className="flex flex-col rounded-2xl bg-coral-tint p-6 sm:p-7">
               <VotesArt className="mb-3 h-20 w-auto" />
               <h3 className="text-xl font-bold">議案ごとの賛否</h3>
               <p className="mt-2 text-ink">
                 全会一致にならなかった{bills.length}件の議案・陳情・意見書について、どの会派・議員が賛成し、反対したかを確認できます。
               </p>
-              <div className="mt-5">
+              <div className="mt-auto pt-5">
                 <ButtonLink href="/votes">議案ごとの賛否を見る</ButtonLink>
               </div>
             </div>
           </div>
         </Section>
 
-        <Section title="このサイトの考え方" accent="leaf">
+        <Section title="テーマから探す" accent="leaf" note="子育て、防災、まちづくりなど、気になるテーマから議員の質問や議案を探せます。">
+          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+            {themes.map((th) => (
+              <li key={th.slug}>
+                <Link
+                  href={`/themes/${th.slug}`}
+                  className="flex h-full flex-col items-center gap-1.5 rounded-2xl border border-line bg-white px-2 py-3 text-center hover:bg-sun-tint"
+                >
+                  <ThemeIcon slug={th.slug} className="size-10" />
+                  <span className="text-sm font-bold leading-snug text-ink">{th.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section title="このサイトの考え方" accent="sun">
           <ul className="max-w-[44em] list-disc space-y-2 pl-5">
             <li>点数付けやランキングはしていません。回数の多い・少ないだけで、議員の良し悪しは判断できません。</li>
             <li>本人の主張と、議会の記録を分けて載せています。主張の内容は検証していません。</li>

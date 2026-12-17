@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { CitedList } from '@/components/council/CitedText';
 import { KaihaDot, Section, VoteTag, ext } from '@/components/council/ui';
+import { ThemeIcon } from '@/components/council/Illustrations';
+import { themeName } from '@/data/council/themes';
 import { ageAt2027, councilMembers, councilMeta, getMember, voteItems } from '@/data/council';
 import type { MemberVote } from '@/types/council';
 
@@ -86,7 +88,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
                 <>
                   <dt className="border-b border-line py-2 text-ink-sub">生年</dt>
                   <dd className="border-b border-line py-2">
-                    {m.birthYear}年（2027年の選挙時 {age! - 1}〜{age}歳）
+                    {m.birthYear}年<span className="whitespace-nowrap">（2027年の選挙時 {age! - 1}〜{age}歳）</span>
                   </dd>
                 </>
               )}
@@ -140,18 +142,37 @@ export default async function CouncilMemberPage({ params }: PageProps) {
             ['一般質問をした会期', `${gq.count ?? '—'}`, `/ ${gq.sessions ?? councilMeta.sessionsInTerm}会期`],
             ['市長提出議案などへの反対', `${m.votes.againstMayor ?? '—'}`, '件'],
             ['会派と異なる投票', `${m.votes.differs ?? '—'}`, '件'],
-            ['政務活動費の支出率', totalGranted ? `${Math.round((totalSpent / totalGranted) * 100)}` : '—', totalGranted ? '%（令和5〜7年度）' : ''],
+            ['政務活動費の支出率（令和5〜7年度）', totalGranted ? `${Math.round((totalSpent / totalGranted) * 100)}` : '—', totalGranted ? '%' : ''],
           ].map(([label, value, unit], i) => (
-            <div key={label} className={`rounded-2xl px-4 py-3 ${['bg-sea-tint', 'bg-coral-tint', 'bg-leaf-tint', 'bg-sun-tint'][i]}`}>
+            <div key={label} className={`flex flex-col rounded-2xl px-4 py-3 ${['bg-sea-tint', 'bg-coral-tint', 'bg-leaf-tint', 'bg-sun-tint'][i]}`}>
               <dt className="text-sm text-ink-sub">{label}</dt>
-              <dd className="mt-1">
+              <dd className="mt-auto pt-1">
                 <span className="text-[28px] font-bold tabular-nums leading-none">{value}</span>
-                <span className="ml-1 text-sm text-ink-sub">{unit}</span>
+                <span className="ml-1 whitespace-nowrap text-sm text-ink-sub">{unit}</span>
               </dd>
             </div>
           ))}
         </dl>
         {gq.note && <p className="mt-2 text-sm text-ink-sub">※{gq.note}</p>}
+        {m.themes.length > 0 && (
+          <div className="mt-6">
+            <p className="text-sm font-bold">一般質問でよく取り上げたテーマ</p>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {m.themes.map((th) => (
+                <li key={th.slug}>
+                  <Link
+                    href={`/themes/${th.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-sea-tint py-1 pl-1.5 pr-3 font-bold text-ink hover:outline hover:outline-2 hover:outline-ink"
+                  >
+                    <ThemeIcon slug={th.slug} className="size-7" />
+                    {themeName(th.slug)}
+                    <span className="text-sm font-normal tabular-nums text-ink-sub">{th.count}項目</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <nav aria-label="このページの目次" className="mt-8">
           <p className="text-sm font-bold">このページの内容</p>

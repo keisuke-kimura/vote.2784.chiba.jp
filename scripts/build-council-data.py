@@ -133,6 +133,28 @@ def sections_head(text):
 
 
 # ---------- 本体 ----------
+# 政策テーマ（一般質問の項目・議案の件名・立候補予定者の政策を、キーワードで機械的に振り分ける）。
+# 1つの項目が複数のテーマに入ることがある。振り分けは目安で、サイトにもそう書く
+THEMES = [
+    ("kosodate", "子育て・保育", ["子育て", "保育", "児童", "こども", "子ども", "子供", "放課後", "出産", "妊娠", "妊婦", "ヤングケアラー", "ケアリーバー", "虐待", "乳幼児", "幼稚園", "結婚", "母子", "親子", "祖父母手帳", "入学準備", "小1の壁", "プレーパーク", "ベビーカー", "搾乳", "ランドセル"]),
+    ("kyoiku", "教育", ["教育", "学校", "教員", "教師", "不登校", "給食", "いじめ", "部活", "図書館", "奨学", "特別支援", "中学", "小学", "高校", "学び", "学習", "PTA", "英語", "学力", "教科書", "卒業", "小規模校", "修学", "インターンシップ", "就学", "GIGA", "青少年"]),
+    ("iryo", "医療・健康", ["医療", "病院", "健康", "感染", "ワクチン", "がん", "救急", "保健", "AED", "検診", "健診", "熱中症", "予防接種", "医師", "看護", "栄養", "眼病", "糖尿病", "アレルギー", "骨粗しょう症", "骨密度", "診療", "衛生", "化学物質", "香害", "産後", "フレイル", "狂犬病", "暑さ", "猛暑", "酷暑", "生活習慣病", "ドック", "禁煙", "POTS"]),
+    ("fukushi", "福祉・高齢者・障害", ["福祉", "高齢", "介護", "障害", "障がい", "障碍", "生活保護", "認知症", "地域包括", "孤立", "孤独", "ひきこもり", "引きこもり", "貧困", "困窮", "2025年問題", "年金", "シルバー", "バリアフリー", "盲導犬", "発達支援", "成年後見", "重層的支援", "難聴", "合理的配慮", "移動支援", "おひとりさま", "ケア", "居住支援", "生活支援", "暮らしを支える", "療育", "買い物", "手話", "老人", "敬老"]),
+    ("bousai", "防災・防犯・安全", ["防災", "災害", "避難", "震災", "地震", "浸水", "水害", "治水", "防犯", "犯罪", "詐欺", "消防", "安全", "シェルター", "闇バイト", "危機管理", "減災", "雨水", "冠水", "急傾斜", "水路", "監視カメラ", "痴漢", "護身", "初動", "Live119", "被災", "ブロック塀", "倒木", "消費者保護"]),
+    ("machi", "まちづくり・住まい", ["まちづくり", "街づくり", "都市計画", "区画整理", "再開発", "住宅", "空き家", "空家", "公園", "景観", "土地", "駅前", "上流地区", "団地", "公共施設", "建て替え", "建替", "住まい", "マンション", "居住", "私道", "市有地", "跡地", "社宅", "官舎", "宿舎", "霊園", "墓", "無電柱", "街区", "庁舎", "地籍", "建築", "休憩所", "トイレ", "賃貸", "空き地", "近居同居"]),
+    ("kotsu", "交通・道路", ["交通", "道路", "バス", "鉄道", "踏切", "自転車", "渋滞", "歩道", "湾岸道路", "通学路", "モビリティ", "新京成", "東葉", "駐輪", "駐車", "信号", "免許返納", "ゾーン30", "原付", "エスカレーター", "点字ブロック", "駅", "エレベーター"]),
+    ("kankyo", "環境・ごみ", ["環境", "ごみ", "ゴミ", "リサイクル", "脱炭素", "温暖化", "気候", "緑", "自然", "動物", "騒音", "水質", "三番瀬", "清掃", "下水", "海老川", "エネルギー", "太陽光", "不法投棄", "カーボン", "エコ", "資源", "ビオトープ", "食品ロス", "ペットボトル", "犬の飼育", "多頭飼育", "鳥獣", "浄化槽", "街路樹", "カミキリ", "燃料", "天然ガス", "薪", "530", "葛飾川", "石油", "河川", "金杉川", "北谷津川", "外来種", "イノシシ", "太陽電池", "廃棄物", "ペット"]),
+    ("sangyo", "産業・経済・雇用", ["産業", "経済", "商店", "中小企業", "創業", "起業", "農業", "農地", "漁業", "雇用", "労働", "観光", "インボイス", "物価", "事業者", "就労", "賃金", "地場", "市場", "移動販売", "燃油", "業者", "企業", "地域通貨", "米不足", "商工", "2024年問題", "キャリア", "みどりの食料", "事業継続", "営業", "コワーキング", "民泊", "旅館業", "コメ"]),
+    ("gyozai", "行財政・市政運営", ["財政", "予算", "行政改革", "行政サービス", "市役所", "職員", "DX", "デジタル", "AI", "手続", "窓口", "広報", "入札", "契約", "民間提案", "ネーミングライツ", "市政", "条例", "パブリック", "投票", "選挙", "議会", "税", "マイナンバー", "情報公開", "表彰", "財源", "歳入", "基金", "交付金", "事業評価", "内部統制", "組織", "補助金", "地方自治", "政令指定", "市長", "証明書", "公文書", "LINE", "情報メール", "ガバメントクラウド", "Wi-Fi", "ビッグデータ", "郵便", "市民サービス", "接遇", "実施計画", "説明会", "情報提供", "地域手当", "都市ブランド", "シビックプライド", "新紙幣", "アクリル板", "法人の経営", "工事", "指定管理", "PPP", "オープンデータ", "カスハラ", "物品の購入", "看板"]),
+    ("jinken", "人権・多様性・平和", ["人権", "差別", "ジェンダー", "男女", "LGBT", "性的", "多様性", "平和", "外国人", "多文化", "共生", "宗教", "ハラスメント", "女性", "戦争", "憲法", "自衛隊", "基地", "演習場", "生理", "共同親権", "核兵器"]),
+    ("bunka", "文化・スポーツ・地域活動", ["文化", "芸術", "スポーツ", "音楽", "祭", "町会", "自治会", "市民活動", "ボランティア", "コミュニティ", "公民館", "国際交流", "生涯学習", "ジェッツ", "博物館", "史跡", "市民まつり", "民謡", "美術館", "プラネタリウム", "デフリンピック", "オリンピック", "歴史", "市民協働", "市民団体", "地域力", "交流", "体育", "ミュージック", "メグスパ", "海外派遣"]),
+]
+
+
+def classify(text):
+    return [slug for slug, _, kws in THEMES if any(k in text for k in kws)]
+
+
 def main():
     members = rows("members/members.csv")
     by_id = {m["id"]: m for m in members}
@@ -342,13 +364,50 @@ def main():
             })
         candidates.sort(key=lambda c: c["kana"])
 
+    # 政策テーマごとの集計
+    theme_items = {slug: [] for slug, _, _ in THEMES}
+    member_theme = defaultdict(Counter)
+    for mid, qs in gq.items():
+        for q in qs:
+            if q["cancelled"]:
+                continue
+            for topic in q["topics"]:
+                for slug in classify(topic):
+                    theme_items[slug].append({"m": mid, "d": q["date"], "s": q["session"], "t": topic, "u": q["source"]})
+                    member_theme[mid][slug] += 1
+    theme_bills = {slug: [] for slug, _, _ in THEMES}
+    for b in bills:
+        for slug in classify(b["title"]):
+            theme_bills[slug].append(b["slug"])
+    theme_cands = {slug: [] for slug, _, _ in THEMES}
+    for c in candidates:
+        for slug in {s for pol in c["policies"] for s in classify(pol)}:
+            theme_cands[slug].append(c["name"])
+    themes_out = []
+    for slug, name, kws in THEMES:
+        its = sorted(theme_items[slug], key=lambda x: x["d"], reverse=True)
+        themes_out.append({
+            "slug": slug, "name": name, "keywords": kws,
+            "items": its,
+            "members": [{"id": mid, "count": n} for mid, n in Counter(i["m"] for i in its).most_common()],
+            "bills": theme_bills[slug],
+            "candidates": theme_cands[slug],
+        })
+    all_topics = [t for qs in gq.values() for q in qs if not q["cancelled"] for t in q["topics"]]
+    unclassified = sum(1 for tp in all_topics if not classify(tp))
+    for om in out_members:
+        om["themes"] = [{"slug": s, "count": n} for s, n in member_theme[om["id"]].most_common(4)]
+    meta["themeTopicsTotal"] = len(all_topics)
+    meta["themeUnclassified"] = unclassified
+
     OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "themes.json").write_text(json.dumps(themes_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "candidates.json").write_text(json.dumps(candidates, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "members.json").write_text(json.dumps(out_members, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "vote-items.json").write_text(json.dumps(vote_items, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "bills.json").write_text(json.dumps(bills, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"candidates={len(candidates)} members={len(out_members)} vote_items={len(vote_items)} bills={len(bills)} photos={sum(1 for m in out_members if m['photo'])}")
+    print(f"themes={len(themes_out)} unclassified={unclassified}/{len(all_topics)} candidates={len(candidates)} members={len(out_members)} vote_items={len(vote_items)} bills={len(bills)} photos={sum(1 for m in out_members if m['photo'])}")
 
 
 if __name__ == "__main__":

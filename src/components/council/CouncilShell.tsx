@@ -3,7 +3,7 @@ import { councilMeta, KAIHA_SEAT_COLORS } from '@/data/council';
 import Logo from './Logo';
 
 export type Crumb = { label: string; href?: string };
-type NavKey = 'top' | 'candidates' | 'members' | 'votes' | 'about';
+type NavKey = 'top' | 'candidates' | 'members' | 'themes' | 'votes' | 'about';
 
 type Props = {
   current?: NavKey;
@@ -14,7 +14,8 @@ type Props = {
 const NAV: { key: NavKey; label: string; href: string }[] = [
   { key: 'candidates', label: '立候補予定者', href: '/candidates' },
   { key: 'members', label: '議員一覧', href: '/members' },
-  { key: 'votes', label: '議案ごとの賛否', href: '/votes' },
+  { key: 'themes', label: 'テーマ', href: '/themes' },
+  { key: 'votes', label: '議案の賛否', href: '/votes' },
   { key: 'about', label: 'このサイトについて', href: '/about' },
 ];
 
@@ -40,14 +41,15 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
           <Link href="/" aria-label="船橋市議会議員選挙 2027 トップ" className="inline-block rounded-lg py-1 hover:opacity-80">
             <Logo />
           </Link>
-          <nav aria-label="サイト内">
-            <ul className="-mx-2 flex flex-wrap gap-x-0.5 gap-y-1 text-[14px] sm:gap-x-1 sm:text-[15px] md:mx-0">
+          <nav aria-label="サイト内" className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0">
+            <ul className="-mx-2 flex w-max gap-x-0.5 text-[15px] sm:gap-x-1 md:mx-0 md:w-auto">
               {NAV.map((n) => (
-                <li key={n.key}>
+                // スマホでは「このサイトについて」はフッターから。メニューを1行に収める
+                <li key={n.key} className={n.key === 'about' ? 'hidden sm:block' : undefined}>
                   <Link
                     href={n.href}
                     aria-current={current === n.key ? 'page' : undefined}
-                    className={`inline-block rounded-full px-2 py-1 font-bold sm:px-3 hover:bg-sun-tint ${
+                    className={`inline-block whitespace-nowrap rounded-full px-2 py-1 font-bold min-[400px]:px-2.5 sm:px-3 hover:bg-sun-tint ${
                       current === n.key ? 'bg-sun text-ink hover:bg-sun' : 'text-ink'
                     }`}
                   >
