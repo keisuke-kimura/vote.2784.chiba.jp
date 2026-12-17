@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import MemberList from '@/components/council/MemberList';
+import { themes } from '@/data/council/themes';
 import { PageHeader } from '@/components/council/ui';
 import { councilMembers, councilMeta, toSummary } from '@/data/council';
 
@@ -31,6 +32,11 @@ export default function CouncilMembersPage() {
           members={councilMembers.map(toSummary)}
           kaihaOrder={councilMeta.kaiha.map((k) => k.name)}
           sessionsInTerm={councilMeta.sessionsInTerm}
+          themeOptions={themes.map((t) => ({
+            slug: t.slug,
+            name: t.name,
+            counts: Object.fromEntries(t.members.map((x) => [x.id, x.count])),
+          }))}
         />
       </div>
     </CouncilShell>

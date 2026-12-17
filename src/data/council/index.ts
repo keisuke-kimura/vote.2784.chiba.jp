@@ -2,6 +2,7 @@
 import membersJson from './members.json';
 import voteItemsJson from './vote-items.json';
 import metaJson from './meta.json';
+import { themeName } from './themes';
 import type { CouncilMember, CouncilMemberSummary, CouncilMeta, VoteItem } from '@/types/council';
 
 export const councilMembers = membersJson as CouncilMember[];
@@ -37,6 +38,7 @@ export function toSummary(m: CouncilMember): CouncilMemberSummary {
     questionCount: m.generalQuestions.count,
     differs: m.votes.differs,
     status2027: m.status2027.status,
+    themes: m.themes.slice(0, 3).map((t) => ({ ...t, name: themeName(t.slug) })),
   };
 }
 

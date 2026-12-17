@@ -144,6 +144,7 @@ export type CouncilMemberSummary = Pick<
   questionCount: number | null;
   differs: number | null;
   status2027: Status2027['status'];
+  themes: { slug: string; name: string; count: number }[]; // 一般質問でよく取り上げたテーマ（上位3つ）
 };
 
 export interface CouncilMeta {
