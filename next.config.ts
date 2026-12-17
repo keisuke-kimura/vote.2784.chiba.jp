@@ -1,9 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // トップは2027年市議選のページへ。2025年市長選のトップは /mayor-2025 に移した
+  // 2027年市議選のページをトップに置き、2025年市長選は /archive/mayor-2025 にまとめた。
+  // 以前のURLは新しい場所へ転送する
   async redirects() {
-    return [{ source: "/", destination: "/council", permanent: false }];
+    return [
+      { source: "/council", destination: "/", permanent: true },
+      { source: "/council/:path*", destination: "/:path*", permanent: true },
+      { source: "/mayor-2025", destination: "/archive/mayor-2025", permanent: true },
+      { source: "/candidates/:id", destination: "/archive/mayor-2025/candidates/:id", permanent: true },
+      { source: "/early-voting", destination: "/archive/mayor-2025/early-voting", permanent: true },
+      { source: "/history", destination: "/archive/mayor-2025/history", permanent: true },
+    ];
   },
 };
 

@@ -24,7 +24,7 @@ export default function CouncilVotesPage() {
   const kinds = KINDS.filter((k) => list.some((b) => b.kind === k.name));
   const total = bills.length;
   return (
-    <CouncilShell current="votes" breadcrumbs={[{ label: 'トップ', href: '/council' }, { label: '議案ごとの賛否' }]}>
+    <CouncilShell current="votes" breadcrumbs={[{ label: 'トップ', href: '/' }, { label: '議案ごとの賛否' }]}>
       <PageHeader
         title="議案ごとの賛否"
         lead={

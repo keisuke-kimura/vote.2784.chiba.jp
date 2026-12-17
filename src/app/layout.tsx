@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
     description: '現職議員49名の一般質問・議決での賛否・政務活動費を、議会の公開資料から整理しています。',
-    url: 'https://vote.2784.chiba.jp/council',
+    url: 'https://vote.2784.chiba.jp/',
     siteName: '船橋市議会議員選挙 2027',
     locale: 'ja_JP',
     type: 'website',

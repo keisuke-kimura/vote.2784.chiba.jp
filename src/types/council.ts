@@ -48,7 +48,7 @@ export interface VoteItem {
   result: string;
   unanimous: boolean;
   source: string;
-  slug: string; // /council/votes/[slug]
+  slug: string; // /votes/[slug]
 }
 
 /** 議案ごとの賛否ページ用（全会一致で可決・採択された案件を除く） */

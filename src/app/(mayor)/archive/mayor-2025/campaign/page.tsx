@@ -67,7 +67,7 @@ export default function Home() {
               <a href="#debate" className="text-sm font-semibold text-gray-700 hover:text-blue-600 transition-colors px-3 py-2 rounded-lg hover:bg-blue-50">討論会</a>
               <a href="#features" className="text-sm font-semibold text-gray-700 hover:text-blue-600 transition-colors px-3 py-2 rounded-lg hover:bg-blue-50">機能</a>
               <a href="#candidates" className="text-sm font-semibold text-gray-700 hover:text-blue-600 transition-colors px-3 py-2 rounded-lg hover:bg-blue-50">候補者</a>
-              <Link href="/history" className="text-sm font-semibold text-gray-700 hover:text-blue-600 transition-colors px-3 py-2 rounded-lg hover:bg-blue-50">過去の選挙</Link>
+              <Link href="/archive/mayor-2025/history" className="text-sm font-semibold text-gray-700 hover:text-blue-600 transition-colors px-3 py-2 rounded-lg hover:bg-blue-50">過去の選挙</Link>
               <button
                 onClick={() => setComparisonOpen(true)}
                 className="text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors cursor-pointer shadow-sm hover:shadow-md"
@@ -75,7 +75,7 @@ export default function Home() {
                 政策比較
               </button>
               <Link 
-                href="/early-voting"
+                href="/archive/mayor-2025/early-voting"
                 className="text-sm font-semibold bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors shadow-sm hover:shadow-md inline-block"
               >
                 期日前投票
@@ -223,7 +223,7 @@ export default function Home() {
 
               {/* Early Voting Button */}
               <Link
-                href="/early-voting"
+                href="/archive/mayor-2025/early-voting"
                 className="group relative bg-white hover:bg-gray-50 text-gray-800 p-6 rounded-2xl transition-all shadow-lg hover:shadow-2xl transform hover:-translate-y-1 block border-2 border-gray-100 overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-100 to-pink-100 rounded-full -mr-16 -mt-16 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -285,7 +285,7 @@ export default function Home() {
                 各候補者の経歴、実績、ビジョンを詳しく掲載。投票の判断材料を豊富に提供します。
               </p>
             </div>
-            <Link href="/history" className="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100">
+            <Link href="/archive/mayor-2025/history" className="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100">
               <div className="w-14 h-14 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mb-6">
                 <BarChart3 className="w-7 h-7 text-white" />
               </div>
@@ -317,7 +317,7 @@ export default function Home() {
             {candidates.map((candidate) => (
               <Link 
                 key={candidate.id} 
-                href={`/candidates/${candidate.id}`}
+                href={`/archive/mayor-2025/candidates/${candidate.id}`}
                 className="group block"
               >
                 <div className="bg-white rounded-3xl shadow-md hover:shadow-2xl transition-all duration-300 p-8 border border-gray-100 cursor-pointer">
@@ -569,7 +569,7 @@ export default function Home() {
           {/* 詳細ボタン */}
           <div className="text-center">
             <Link
-              href="/history"
+              href="/archive/mayor-2025/history"
               className="inline-flex items-center gap-2 bg-gradient-to-br from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-3 rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
             >
               <BarChart3 className="w-5 h-5" />

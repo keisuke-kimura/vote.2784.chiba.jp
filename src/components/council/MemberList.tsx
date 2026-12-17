@@ -121,7 +121,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
                       )}
                       <div>
                         <span className="block text-xs text-ink-sub">{m.kana}</span>
-                        <Link href={`/council/members/${m.id}`} className="link text-base font-bold">
+                        <Link href={`/members/${m.id}`} className="link text-base font-bold">
                           {m.name}
                         </Link>
                         {m.role && <span className="ml-2 text-xs text-ink-sub">{m.role}</span>}
@@ -147,7 +147,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
                   {m.photo && <Image src={m.photo} alt="" width={48} height={60} className="h-[60px] w-12 shrink-0 object-cover" />}
                   <div className="min-w-0">
                     <span className="block text-xs text-ink-sub">{m.kana}</span>
-                    <Link href={`/council/members/${m.id}`} className="link text-lg font-bold">
+                    <Link href={`/members/${m.id}`} className="link text-lg font-bold">
                       {m.name}
                     </Link>
                     <p className="text-sm text-ink-sub">

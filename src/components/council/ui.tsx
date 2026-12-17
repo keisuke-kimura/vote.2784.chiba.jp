@@ -1,4 +1,4 @@
-// /council 共通の小さな部品（デジタル庁デザインシステムの考え方に合わせ、装飾より構造で見せる）
+// 市議選ページ共通の小さな部品（デジタル庁デザインシステムの考え方に合わせ、装飾より構造で見せる）
 import Link from 'next/link';
 import { CONTAINER } from './CouncilShell';
 
