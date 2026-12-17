@@ -32,7 +32,8 @@ export default function ThemesPage() {
                 <ThemeIcon slug={t.slug} className="size-11" />
                 <span className="text-lg font-bold leading-snug text-ink">{t.name}</span>
                 <span className="mt-auto text-sm text-ink-sub">
-                  質問 {t.items.length}項目・議員 {t.members.length}人
+                  <span className="block whitespace-nowrap">質問 {t.items.length}項目</span>
+                  <span className="block whitespace-nowrap">議員 {t.members.length}人</span>
                 </span>
               </Link>
             </li>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { CouncilMemberSummary } from '@/types/council';
 import { KaihaDot } from './ui';
+import FilterPanel from './FilterPanel';
 
 type SortKey = 'kaiha' | 'kana' | 'termDesc' | 'questionsDesc';
 
@@ -68,7 +69,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
     <div>
       <section aria-labelledby="term-hist" className="mb-6 rounded-2xl bg-sea-tint p-4 sm:p-6">
         <h2 id="term-hist" className="font-bold">当選回数（期数）で見る</h2>
-        <p className="mt-1 text-sm text-ink-sub">棒を押すと、その期数の議員だけを表示します。</p>
+        <p className="mt-1 text-sm text-ink-sub">棒を押すと、その期数の議員だけを表示します。棒の下の数字が期数、上の数字が人数です。</p>
         <div className="mt-4 flex items-end gap-1.5 sm:gap-2" role="group" aria-label="期数で絞り込む">
           {termCounts.map(({ term: tm, n }) => {
             const on = term === tm;
@@ -86,7 +87,10 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
                   className={`w-full rounded-t-md border-2 border-night ${on ? 'bg-sun' : 'bg-sea group-hover:bg-sun-tint'}`}
                   style={{ height: `${n ? Math.max(8, (n / maxN) * 96) : 2}px` }}
                 />
-                <span className={`text-sm tabular-nums ${on ? 'font-bold' : ''}`}>{tm}期</span>
+                <span className={`whitespace-nowrap text-xs tabular-nums sm:text-sm ${on ? 'font-bold' : ''}`}>
+                  {tm}
+                  <span className="hidden sm:inline">期</span>
+                </span>
               </button>
             );
           })}
@@ -98,8 +102,17 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
         )}
       </section>
 
-      <div className="grid grid-cols-2 gap-3 rounded-2xl bg-leaf-tint p-4 sm:grid-cols-3 sm:gap-4 sm:p-6">
-        <label className="col-span-2 block sm:col-span-1">
+      <FilterPanel
+        label="名前・会派で探す"
+        tint="bg-leaf-tint"
+        active={[query && `「${query}」`, kaiha, sort !== 'kaiha' && SORTS.find((s) => s.key === sort)?.label].filter((x): x is string => !!x)}
+        onClear={() => {
+          setQuery('');
+          setKaiha('');
+          setSort('kaiha');
+        }}
+      >
+        <label className="block">
           <span className="mb-1 block text-sm font-bold">名前・よみがな</span>
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="例：たきぐち" className={FIELD} />
         </label>
@@ -124,7 +137,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm }: Prop
             ))}
           </select>
         </label>
-      </div>
+      </FilterPanel>
 
       <p className="mt-6 mb-2 font-bold" aria-live="polite">
         {shown.length}人

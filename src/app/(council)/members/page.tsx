@@ -17,7 +17,7 @@ export default function CouncilMembersPage() {
         lead={
           <>
             <p>
-              定数{councilMeta.seats}、いまの議員は{councilMeta.current}人です（{councilMeta.updatedAt}時点）。
+              定数{councilMeta.seats}、いまの議員は{councilMeta.current}人です<span className="whitespace-nowrap">（{councilMeta.updatedAt}時点）</span>。
             </p>
             <p className="mt-2 text-sm">
               「一般質問」は、今任期の定例会{councilMeta.sessionsInTerm}会期のうち一般質問をした会期の数です。議長・副議長は在任中に一般質問をしないため、少なくなります。

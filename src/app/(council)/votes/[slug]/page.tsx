@@ -81,26 +81,30 @@ export default async function BillPage({ params }: Params) {
       breadcrumbs={[{ label: 'トップ', href: '/' }, { label: '議案ごとの賛否', href: '/votes' }, { label: `${b.kind}${b.no}` }]}
     >
       <div className={`${CONTAINER} pt-6 pb-8`}>
-        <p className="text-ink-sub">
-          {b.session}、{b.kind}
-          {b.no}、{b.date.replaceAll('-', '/')}議決
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-sub">
+          <span className="rounded-full bg-sea-tint px-3 text-sm font-bold leading-7 text-ink">
+            {b.kind}
+            {b.no}
+          </span>
+          <span className="whitespace-nowrap">{b.session}</span>
+          <span className="whitespace-nowrap">{b.date.replaceAll('-', '/')} 議決</span>
         </p>
         <h1 className="mt-1 max-w-[30em] text-[26px] font-bold leading-[1.5] break-words sm:text-[32px]">{b.title}</h1>
         {b.submitter && <p className="mt-3 max-w-[46em] text-ink-sub break-words">{b.submitter.replace(/:/g, '：')}</p>}
 
         <div className="mt-8 max-w-[720px]">
           <dl className="grid grid-cols-3 gap-2 sm:gap-3">
-            <div className="rounded-2xl bg-sun-tint px-4 py-3">
+            <div className="flex flex-col rounded-2xl bg-sun-tint px-4 py-3">
               <dt className="text-sm text-ink-sub">結果</dt>
-              <dd className="text-[28px] font-bold leading-tight">{b.result}</dd>
+              <dd className="mt-auto text-[28px] font-bold leading-tight">{b.result}</dd>
             </div>
-            <div className="rounded-2xl bg-key-tint px-4 py-3">
+            <div className="flex flex-col rounded-2xl bg-key-tint px-4 py-3">
               <dt className="text-sm text-ink-sub">{isPetition ? '採択に賛成' : '賛成'}</dt>
-              <dd className="text-[28px] font-bold leading-tight tabular-nums text-yes">{b.yesCount}</dd>
+              <dd className="mt-auto text-[28px] font-bold leading-tight tabular-nums text-yes">{b.yesCount}</dd>
             </div>
-            <div className="rounded-2xl bg-coral-tint px-4 py-3">
+            <div className="flex flex-col rounded-2xl bg-coral-tint px-4 py-3">
               <dt className="text-sm text-ink-sub">{isPetition ? '採択に反対' : '反対'}</dt>
-              <dd className="text-[28px] font-bold leading-tight tabular-nums text-no">{b.noCount}</dd>
+              <dd className="mt-auto text-[28px] font-bold leading-tight tabular-nums text-no">{b.noCount}</dd>
             </div>
           </dl>
           <VoteRatio yes={b.yesCount} no={b.noCount} className="mt-4 h-3 rounded-full" />

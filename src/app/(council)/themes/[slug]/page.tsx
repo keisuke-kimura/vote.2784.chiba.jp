@@ -70,16 +70,16 @@ export default async function ThemePage({ params }: Params) {
       <PageHeader title={t.name}>
         <div className="mt-5 flex flex-wrap items-center gap-4">
           <ThemeIcon slug={t.slug} className="size-16" />
-          <dl className="flex flex-wrap gap-2">
+          <dl className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:grid-cols-4">
             {[
               ['一般質問', `${items.length}項目`, 'bg-sea-tint'],
               ['質問した議員', `${members.length}人`, 'bg-leaf-tint'],
               ['関わる議案', `${bills.length}件`, 'bg-coral-tint'],
               ['掲げる立候補予定者', `${cands.length}人`, 'bg-sun-tint'],
             ].map(([k, v, c]) => (
-              <div key={k} className={`rounded-2xl px-4 py-2 ${c}`}>
+              <div key={k} className={`flex flex-col rounded-2xl px-4 py-2 ${c}`}>
                 <dt className="text-sm text-ink-sub">{k}</dt>
-                <dd className="text-xl font-bold tabular-nums">{v}</dd>
+                <dd className="mt-auto text-xl font-bold tabular-nums">{v}</dd>
               </div>
             ))}
           </dl>
@@ -89,7 +89,7 @@ export default async function ThemePage({ params }: Params) {
       <div className={CONTAINER}>
         <Section
           accent="sea"
-          title="このテーマで一般質問をした議員"
+          title="質問した議員"
           note="会派ごとに並べ、今任期にこのテーマに入る項目を質問した数を添えています。数の多さで良し悪しは判断できません。"
         >
           {members.length === 0 ? (
@@ -113,7 +113,7 @@ export default async function ThemePage({ params }: Params) {
         </Section>
 
         {cands.length > 0 && (
-          <Section accent="sun" title="このテーマを掲げる立候補予定者" note="本人や政党が発表した政策に、このテーマの言葉が入っている人です。">
+          <Section accent="sun" title="掲げる立候補予定者" note="本人や政党が発表した政策に、このテーマの言葉が入っている人です。">
             <ul className="flex flex-wrap gap-2">
               {cands.map((c) => (
                 <li key={c.name}>

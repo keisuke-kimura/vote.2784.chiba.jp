@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { BillSummary } from '@/types/council';
 import { VoteRatio } from './ui';
+import FilterPanel from './FilterPanel';
 
 type Props = {
   bills: BillSummary[]; // 新しい順
@@ -55,8 +56,19 @@ export default function BillList({ bills, sessions, kinds }: Props) {
 
   return (
     <div>
-      <div className="grid grid-cols-2 gap-3 rounded-2xl bg-coral-tint p-4 sm:gap-4 sm:p-6 lg:grid-cols-4">
-        <label className="col-span-2 block lg:col-span-1">
+      <FilterPanel
+        label="件名・種類で探す"
+        tint="bg-coral-tint"
+        active={[q && `「${q}」`, kind, session, result === 'passed' ? '可決・採択など' : result === 'rejected' ? '否決・不採択' : ''].filter((x): x is string => !!x)}
+        onClear={() => {
+          setQ('');
+          setKind('');
+          setSession('');
+          setResult('');
+          setLimit(PAGE);
+        }}
+      >
+        <label className="block">
           <span className="mb-1 block text-sm font-bold">件名</span>
           <input value={q} onChange={(e) => update(setQ)(e.target.value)} placeholder="例：補正予算" className={FIELD} />
         </label>
@@ -71,7 +83,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
             ))}
           </select>
         </label>
-        <label className="col-span-2 block sm:col-span-1">
+        <label className="block">
           <span className="mb-1 block text-sm font-bold">会期</span>
           <select value={session} onChange={(e) => update(setSession)(e.target.value)} className={FIELD}>
             <option value="">すべての会期</option>
@@ -90,7 +102,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
             <option value="rejected">否決・不採択</option>
           </select>
         </label>
-      </div>
+      </FilterPanel>
 
       <p className="mt-6 mb-2 font-bold" aria-live="polite">
         {filtered.length}件

@@ -88,7 +88,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
                 <>
                   <dt className="border-b border-line py-2 text-ink-sub">生年</dt>
                   <dd className="border-b border-line py-2">
-                    {m.birthYear}年（2027年の選挙時 {age! - 1}〜{age}歳）
+                    {m.birthYear}年<span className="whitespace-nowrap">（2027年の選挙時 {age! - 1}〜{age}歳）</span>
                   </dd>
                 </>
               )}
@@ -142,13 +142,13 @@ export default async function CouncilMemberPage({ params }: PageProps) {
             ['一般質問をした会期', `${gq.count ?? '—'}`, `/ ${gq.sessions ?? councilMeta.sessionsInTerm}会期`],
             ['市長提出議案などへの反対', `${m.votes.againstMayor ?? '—'}`, '件'],
             ['会派と異なる投票', `${m.votes.differs ?? '—'}`, '件'],
-            ['政務活動費の支出率', totalGranted ? `${Math.round((totalSpent / totalGranted) * 100)}` : '—', totalGranted ? '%（令和5〜7年度）' : ''],
+            ['政務活動費の支出率（令和5〜7年度）', totalGranted ? `${Math.round((totalSpent / totalGranted) * 100)}` : '—', totalGranted ? '%' : ''],
           ].map(([label, value, unit], i) => (
-            <div key={label} className={`rounded-2xl px-4 py-3 ${['bg-sea-tint', 'bg-coral-tint', 'bg-leaf-tint', 'bg-sun-tint'][i]}`}>
+            <div key={label} className={`flex flex-col rounded-2xl px-4 py-3 ${['bg-sea-tint', 'bg-coral-tint', 'bg-leaf-tint', 'bg-sun-tint'][i]}`}>
               <dt className="text-sm text-ink-sub">{label}</dt>
-              <dd className="mt-1">
+              <dd className="mt-auto pt-1">
                 <span className="text-[28px] font-bold tabular-nums leading-none">{value}</span>
-                <span className="ml-1 text-sm text-ink-sub">{unit}</span>
+                <span className="ml-1 whitespace-nowrap text-sm text-ink-sub">{unit}</span>
               </dd>
             </div>
           ))}

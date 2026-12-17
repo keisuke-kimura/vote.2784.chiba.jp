@@ -14,13 +14,14 @@ export default function Countdown() {
   }, []);
   if (days === null || days < 0) return null;
   return (
-    <p className="inline-flex items-baseline gap-2 rounded-full bg-white px-5 py-2 text-ink shadow-[0_3px_0_#10265c]">
+    <p className="inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap rounded-full bg-white px-4 py-2 text-ink shadow-[0_3px_0_#10265c] sm:gap-2 sm:px-5">
       {days === 0 ? (
         <span className="text-xl font-bold">きょうが投票日です</span>
       ) : (
         <>
-          <span className="text-base font-bold">投票日まで あと</span>
-          <span className="text-4xl font-bold tabular-nums leading-none">{days}</span>
+          <span className="text-sm font-bold sm:text-base">投票日まで</span>
+          <span className="text-sm font-bold sm:text-base">あと</span>
+          <span className="text-3xl font-bold tabular-nums leading-none sm:text-4xl">{days}</span>
           <span className="text-base font-bold">日</span>
         </>
       )}
