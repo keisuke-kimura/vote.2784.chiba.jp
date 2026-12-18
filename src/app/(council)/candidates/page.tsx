@@ -5,10 +5,12 @@ import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { PageHeader, Section, ext } from '@/components/council/ui';
 import { candidates2027 } from '@/data/council/candidates';
 import { ELECTION_2027 } from '@/data/council';
+import JsonLd from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = seo(
-  '立候補予定者 - 船橋市議会議員選挙 2027',
-  '2027年の船橋市議会議員選挙に立候補を表明している人を、本人・政党の発表や報道をもとにまとめています。',
+  '立候補予定者（候補者）一覧 - 船橋市議選 2027',
+  '2027年の船橋市議会議員選挙（船橋市議選）に立候補を表明している人の一覧です。新人・現職の別、所属、本人が掲げる政策を、本人・政党の発表や報道をもとに出典つきでまとめています。',
 );
 
 const KINDS = ['新人', '現職', '元職'] as const;
@@ -29,6 +31,27 @@ export default function CandidatesPage() {
 
   return (
     <CouncilShell current="candidates" breadcrumbs={[{ label: 'トップ', href: '/' }, { label: '立候補予定者' }]}>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: '2027年 船橋市議会議員選挙の立候補予定者',
+          description: '政党の発表、本人のサイトやSNS、報道で立候補の表明が確認できた人。五十音順。',
+          numberOfItems: list.length,
+          itemListOrder: 'https://schema.org/ItemListOrderAscending',
+          itemListElement: list.map((c, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': 'Person',
+              name: c.name,
+              ...(c.memberId ? { url: `${SITE_URL}/members/${c.memberId}` } : {}),
+              ...(c.party ? { affiliation: { '@type': 'Organization', name: c.party } } : {}),
+              ...(c.links.length ? { sameAs: c.links } : {}),
+            },
+          })),
+        }}
+      />
       <PageHeader
         title="立候補予定者"
         lead={
@@ -38,6 +61,9 @@ export default function CandidatesPage() {
             </p>
             <p className="mt-2">
               並びは五十音順です。政策は本人が掲げているものを短くまとめたもので、このサイトでは内容を検証していません。
+            </p>
+            <p className="mt-3 rounded-xl bg-notice px-4 py-3 text-[15px]">
+              <strong>いまの一覧は、立候補者全体の一部です。</strong>前回は73人が立候補しました。公認・予定候補を早く発表した政党の人が多く載っていますが、これはサイトが選んだ結果ではなく、発表の時期の違いによるものです。表明が確認でき次第、政党・会派を問わず追加します。
             </p>
           </>
         }
@@ -102,6 +128,20 @@ export default function CandidatesPage() {
                     </>
                   )}
                 </dl>
+                {c.policies.length === 0 && (
+                  <p className="mt-4 rounded-xl bg-surface px-4 py-3 text-sm text-ink-sub">
+                    2027年に向けた政策の発表は、まだ確認できていません。
+                    {c.memberId && (
+                      <>
+                        これまでの主張は
+                        <Link href={`/members/${c.memberId}#policies`} className="link">
+                          議員ページ
+                        </Link>
+                        にあります。
+                      </>
+                    )}
+                  </p>
+                )}
                 {c.policies.length > 0 && (
                   <div className="mt-4 rounded-xl bg-sun-tint px-4 py-3">
                     <p className="text-sm font-bold">本人が掲げる政策</p>

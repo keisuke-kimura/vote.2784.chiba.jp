@@ -45,8 +45,6 @@ export default async function CouncilMemberPage({ params }: PageProps) {
   const p = m.profile;
   const gq = m.generalQuestions;
   const asked = gq.list.filter((q) => !q.cancelled);
-  const totalGranted = m.expenses.reduce((s, e) => s + (e.granted ?? 0), 0);
-  const totalSpent = m.expenses.reduce((s, e) => s + (e.spent ?? 0), 0);
   const age = ageAt2027(m.birthYear);
   const officialSite = m.website;
   const links = p.links.filter((l) => l.url !== officialSite);
@@ -55,8 +53,8 @@ export default async function CouncilMemberPage({ params }: PageProps) {
   const hasActivities = p.activities.length > 0 || p.news.length > 0;
 
   const toc: [string, string][] = [
-    ['career', '経歴・選挙'],
     ['policies', '本人が掲げる政策'],
+    ['career', '経歴・選挙'],
     ['questions', '一般質問'],
     ['votes', '議決での投票'],
     ['expenses', '政務活動費'],
@@ -155,23 +153,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           </p>
         </div>
 
-        <dl className="mt-8 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
-          {[
-            ['一般質問をした会期', `${gq.count ?? '—'}`, `/ ${gq.sessions ?? councilMeta.sessionsInTerm}会期`],
-            ['市長提出議案などへの反対', `${m.votes.againstMayor ?? '—'}`, '件'],
-            ['会派と異なる投票', `${m.votes.differs ?? '—'}`, '件'],
-            ['政務活動費の支出率（令和5〜7年度）', totalGranted ? `${Math.round((totalSpent / totalGranted) * 100)}` : '—', totalGranted ? '%' : ''],
-          ].map(([label, value, unit], i) => (
-            <div key={label} className={`flex flex-col rounded-2xl px-4 py-3 ${['bg-sea-tint', 'bg-coral-tint', 'bg-leaf-tint', 'bg-sun-tint'][i]}`}>
-              <dt className="text-sm text-ink-sub">{label}</dt>
-              <dd className="mt-auto pt-1">
-                <span className="text-[28px] font-bold tabular-nums leading-none">{value}</span>
-                <span className="ml-1 whitespace-nowrap text-sm text-ink-sub">{unit}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        {gq.note && <p className="mt-2 text-sm text-ink-sub">※{gq.note}</p>}
+        {gq.note && <p className="mt-6 text-sm text-ink-sub">※{gq.note}</p>}
         {m.themes.length > 0 && (
           <div className="mt-6">
             <p className="text-sm font-bold">一般質問でよく取り上げたテーマ</p>
@@ -207,6 +189,14 @@ export default async function CouncilMemberPage({ params }: PageProps) {
       </div>
 
       <div className={CONTAINER}>
+        <Section accent="sun"
+          id="policies"
+          title="本人が掲げる政策"
+          note="議員本人のサイトや選挙公報などでの主張をまとめたものです。実績や効果をこのサイトで確かめたものではありません。"
+        >
+          <CitedList items={p.policies} sources={p.sources} empty="本人のサイトや選挙公報などから整理できる政策の情報は、まだありません。" />
+        </Section>
+
         <Section accent="sea" id="career" title="経歴・選挙">
           {m.election && (
             <div className="mb-5 max-w-[46em]">
@@ -223,14 +213,6 @@ export default async function CouncilMemberPage({ params }: PageProps) {
             </div>
           )}
           <CitedList items={p.career} sources={p.sources} />
-        </Section>
-
-        <Section accent="sun"
-          id="policies"
-          title="本人が掲げる政策"
-          note="議員本人のサイトや選挙公報などでの主張をまとめたものです。実績や効果をこのサイトで確かめたものではありません。"
-        >
-          <CitedList items={p.policies} sources={p.sources} empty="本人のサイトや選挙公報などから整理できる政策の情報は、まだありません。" />
         </Section>
 
         <Section accent="coral"
