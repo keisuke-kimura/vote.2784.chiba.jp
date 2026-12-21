@@ -60,6 +60,119 @@ export function HeroScene({ className = '' }: { className?: string }) {
   );
 }
 
+/** トップ：前回の立候補者と同じ73人の中から、1人を選ぶ。人の色は会派・政党とは関係ない */
+const CROWD_ROWS = [8, 10, 11, 12, 12, 11, 9]; // 合計73（2023年の立候補者数）
+const CROWD_COLORS = [SEA, W, LEAF, CORAL, W, NAVY, SEA, '#7a5cc4', W, LEAF, CORAL];
+export function HeroCrowd({ className = '' }: { className?: string }) {
+  const people: { x: number; y: number; c: string; pick: boolean }[] = [];
+  let n = 0;
+  CROWD_ROWS.forEach((count, r) => {
+    const y = 74 + r * 31;
+    const x0 = 180 - ((count - 1) * 29) / 2;
+    for (let i = 0; i < count; i++) {
+      people.push({ x: x0 + i * 29 + (r % 2 ? 3 : -3), y, c: CROWD_COLORS[(n * 7 + r * 3) % CROWD_COLORS.length], pick: r === 3 && i === 8 });
+      n++;
+    }
+  });
+  const pick = people.find((p) => p.pick)!;
+  return (
+    <svg viewBox="0 0 480 330" className={className} aria-hidden="true" role="presentation">
+      {/* 選んだ1人から投票箱へ */}
+      <path d={`M${pick.x + 20} ${pick.y - 26}C${pick.x + 70} ${pick.y - 90} 380 90 404 176`} fill="none" stroke={NAVY} strokeWidth={3} strokeDasharray="2 9" strokeLinecap="round" />
+      {people.map((p, i) =>
+        p.pick ? null : (
+          <g key={i}>
+            <path d={`M${p.x - 11} ${p.y + 12}a11 11 0 0 1 22 0z`} fill={p.c} stroke={NAVY} strokeWidth={2.5} strokeLinejoin="round" />
+            <circle cx={p.x} cy={p.y - 6} r={7.5} fill={W} stroke={NAVY} strokeWidth={2.5} />
+          </g>
+        ),
+      )}
+      {/* 選んだ1人 */}
+      <g transform={`translate(${pick.x} ${pick.y})`}>
+        <circle cx="0" cy="0" r="27" fill={W} {...S} />
+        <path d="M-12 14a12 12 0 0 1 24 0z" fill={CORAL} stroke={NAVY} strokeWidth={2.5} strokeLinejoin="round" />
+        <circle cx="0" cy="-5" r="8" fill={W} stroke={NAVY} strokeWidth={2.5} />
+        <circle cx="0" cy="0" r="34" fill="none" stroke={CORAL} strokeWidth={4} strokeDasharray="10 7" strokeLinecap="round" />
+      </g>
+      {/* 吹き出しのラベル */}
+      <g transform="translate(6 6)">
+        <rect x="0" y="0" width="186" height="40" rx="20" fill={NAVY} />
+        <text x="93" y="26" textAnchor="middle" fontSize="16" fontWeight="700" fill={W}>
+          前回の立候補者 73人
+        </text>
+      </g>
+      <g transform={`translate(${pick.x - 84} ${pick.y + 40})`}>
+        <rect x="0" y="0" width="168" height="38" rx="19" fill={W} {...S} />
+        <path d="M75 2.5L84 -9l9 11.5" fill={W} {...S} />
+        <text x="84" y="25" textAnchor="middle" fontSize="16" fontWeight="700" fill={NAVY}>
+          投票できるのは1人
+        </text>
+      </g>
+      {/* 投票用紙と投票箱 */}
+      <g transform="translate(372 110) rotate(12)">
+        <rect x="0" y="0" width="34" height="48" rx="3" fill={W} {...S} strokeWidth={2.5} />
+        <path d="M8 12h18M8 21h18M8 30h10" stroke={NAVY} strokeWidth={2.5} strokeLinecap="round" />
+        <circle cx="24" cy="36" r="5" fill={CORAL} />
+      </g>
+      <g transform="translate(372 196)">
+        <path d="M0 18l10-14h80l10 14z" fill={W} {...S} />
+        <rect x="0" y="18" width="100" height="84" rx="6" fill={W} {...S} />
+        <rect x="34" y="8" width="32" height="5" rx="2.5" fill={NAVY} />
+        <rect x="14" y="30" width="72" height="6" rx="3" fill={SUN} />
+        <text x="50" y="74" textAnchor="middle" fontSize="24" fontWeight="700" fill={NAVY}>
+          投票
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+/** トップの下端：船橋の街なみ、電車、海（三番瀬）と船 */
+export function HeroTown({ className = '' }: { className?: string }) {
+  const blds = [
+    [0, 60, 50], [54, 34, 70], [92, 48, 46], [146, 30, 84], [180, 56, 58], [240, 38, 40], [300, 44, 76], [348, 32, 52],
+    [384, 60, 64], [450, 36, 90], [490, 50, 50], [700, 42, 60], [746, 32, 96], [782, 58, 52], [844, 40, 74], [888, 54, 44],
+    [946, 36, 82], [986, 48, 56], [1038, 30, 70], [1072, 56, 48], [1132, 40, 86], [1176, 40, 54],
+  ];
+  const fills = ['#fff3c4', W, '#ffe7a0'];
+  return (
+    <svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" className={className} aria-hidden="true" role="presentation">
+      <g {...S} strokeWidth={2.5}>
+        {blds.map(([x, w, h], i) => (
+          <rect key={i} x={x} y={104 - h} width={w} height={h + 4} rx="3" fill={fills[i % 3]} />
+        ))}
+      </g>
+      <g fill={NAVY} opacity="0.85">
+        {blds.map(([x, w, h], i) =>
+          Array.from({ length: Math.floor((h - 14) / 16) }, (_, r) => (
+            <rect key={`${i}-${r}`} x={x + 8} y={104 - h + 10 + r * 16} width={w - 16} height="5" rx="2" />
+          )),
+        )}
+      </g>
+      {/* 高架を走る電車 */}
+      <rect x="0" y="98" width="1200" height="8" fill={NAVY} />
+      <g transform="translate(530 62)">
+        {[0, 1, 2].map((k) => (
+          <g key={k} transform={`translate(${k * 54} 0)`}>
+            <rect x="0" y="0" width="50" height="34" rx="6" fill={W} {...S} strokeWidth={2.5} />
+            <rect x="0" y="20" width="50" height="6" fill={LEAF} />
+            <rect x="8" y="7" width="12" height="9" rx="2" fill={SEA} />
+            <rect x="28" y="7" width="12" height="9" rx="2" fill={SEA} />
+          </g>
+        ))}
+      </g>
+      {/* 海 */}
+      <path d="M0 116c25-10 50-10 75 0s50 10 75 0 50-10 75 0 50 10 75 0 50-10 75 0 50 10 75 0 50-10 75 0 50 10 75 0 50-10 75 0 50 10 75 0 50-10 75 0 50 10 75 0 50-10 75 0 50 10 75 0 50-10 75 0 50 10 75 0v34H0z" fill={SEA} {...S} />
+      <path d="M90 136c10-6 20-6 30 0M420 140c10-6 20-6 30 0M760 134c10-6 20-6 30 0M1060 140c10-6 20-6 30 0" fill="none" stroke={W} strokeWidth={3} strokeLinecap="round" />
+      <g transform="translate(250 104)">
+        <path d="M0 22h66l-10 18H10z" fill={CORAL} {...S} strokeWidth={2.5} />
+        <rect x="18" y="6" width="28" height="16" rx="3" fill={W} {...S} strokeWidth={2.5} />
+        <rect x="24" y="-4" width="8" height="10" fill={NAVY} />
+      </g>
+    </svg>
+  );
+}
+
 /** 立候補予定者：メガホンを持つ人 */
 export function CandidatesArt({ className = '' }: { className?: string }) {
   return (
