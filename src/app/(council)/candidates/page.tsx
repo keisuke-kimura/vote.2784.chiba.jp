@@ -3,7 +3,7 @@ import { seo } from '@/lib/seo';
 import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { PageHeader, Section, ext } from '@/components/council/ui';
-import { candidates2027 } from '@/data/council/candidates';
+import { candidatePath, candidates2027, host } from '@/data/council/candidates';
 import { ELECTION_2027 } from '@/data/council';
 import JsonLd from '@/components/JsonLd';
 import { SITE_URL } from '@/lib/seo';
@@ -16,13 +16,6 @@ export const metadata: Metadata = seo(
 const KINDS = ['新人', '現職', '元職'] as const;
 const KIND_TINT: Record<string, string> = { 新人: 'bg-sun', 現職: 'bg-sea-tint', 元職: 'bg-leaf-tint' };
 
-function host(url: string) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return url;
-  }
-}
 
 export default function CandidatesPage() {
   const list = candidates2027;
@@ -45,7 +38,7 @@ export default function CandidatesPage() {
             item: {
               '@type': 'Person',
               name: c.name,
-              ...(c.memberId ? { url: `${SITE_URL}/members/${c.memberId}` } : {}),
+              url: `${SITE_URL}${candidatePath(c)}`,
               ...(c.party ? { affiliation: { '@type': 'Organization', name: c.party } } : {}),
               ...(c.links.length ? { sameAs: c.links } : {}),
             },
@@ -91,13 +84,9 @@ export default function CandidatesPage() {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <span className="block text-xs text-ink-sub">{c.kana}</span>
-                    {c.memberId ? (
-                      <Link href={`/members/${c.memberId}`} className="link text-xl font-bold">
-                        {c.name}
-                      </Link>
-                    ) : (
-                      <span className="text-xl font-bold">{c.name}</span>
-                    )}
+                    <Link href={candidatePath(c)} className="link text-xl font-bold">
+                      {c.name}
+                    </Link>
                   </div>
                   <span className={`shrink-0 rounded-full px-3 text-sm font-bold leading-7 text-ink ${KIND_TINT[c.kind] ?? 'bg-surface'}`}>
                     {c.kind}
@@ -152,6 +141,11 @@ export default function CandidatesPage() {
                     </ul>
                   </div>
                 )}
+                <p className="mt-4">
+                  <Link href={candidatePath(c)} className="link font-bold">
+                    {c.memberId ? `${c.name}さんの議員ページ（議会での記録つき）` : `${c.name}さんのページ`}
+                  </Link>
+                </p>
                 <div className="mt-auto pt-4 text-sm">
                   {c.links.length > 0 && (
                     <p className="flex flex-wrap gap-x-4 gap-y-1">

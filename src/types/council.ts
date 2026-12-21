@@ -164,7 +164,9 @@ export interface CouncilMeta {
 
 /** 2027年の立候補予定者（本人・政党の発表や報道で確認できた人だけ） */
 export type Candidate2027 = {
+  id: string; // 新人は n01 形式、現職は議員ID（m01 形式）
   name: string;
+  alias: string; // 「平野ひろ子」のような別の表記
   kana: string;
   kind: string; // 現職 / 新人 / 元職
   memberId: string | null;

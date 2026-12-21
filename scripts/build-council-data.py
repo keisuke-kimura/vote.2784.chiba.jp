@@ -375,8 +375,15 @@ def main():
         known = lambda s: "" if (s or "").strip().startswith("不明") else (s or "").strip()
         split = lambda s, sep: [x.strip() for x in (s or "").split(sep) if known(x)]
         for r in rows("candidates/candidates-2027.csv"):
+            alias = re.search(r"（(.*?)）$", r["氏名"].strip())
+            cid = r["候補者ID"].strip() or r["現職ID"].strip()
+            if not cid:
+                raise SystemExit(f"candidates-2027.csv: {r['氏名']} に候補者ID（新人は n01 形式）も現職IDもありません")
             candidates.append({
+                # 新人は n01 形式の候補者ID、現職は議員ID。URL に使うので、一度振ったら変えない
+                "id": cid,
                 "name": re.sub(r"（.*?）$", "", r["氏名"].strip()),
+                "alias": alias.group(1) if alias else "",
                 "kana": r["よみ"].strip(),
                 "kind": r["区分"].strip(),
                 "memberId": r["現職ID"].strip() or None,

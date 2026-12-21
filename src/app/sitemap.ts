@@ -4,7 +4,7 @@ import { councilMembers, councilMeta } from '@/data/council';
 import { bills } from '@/data/council/bills';
 import { themes } from '@/data/council/themes';
 import { areas } from '@/data/council/areas';
-import { candidates2027 } from '@/data/council/candidates';
+import { candidateForMember, candidates2027, candidatesWithPage } from '@/data/council/candidates';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const updated = new Date(councilMeta.updatedAt);
@@ -28,7 +28,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/guide', 0.8),
     page('/match', 0.7),
     page('/about', 0.5),
-    ...councilMembers.map((m) => page(`/members/${m.id}`, 0.8)),
+    ...candidatesWithPage.map((c) => page(`/candidates/${c.id}`, 0.8, new Date(c.checkedAt))),
+    ...councilMembers.map((m) => {
+      // 立候補予定者の欄がある議員ページは、その確認日のほうが新しければそちらを使う
+      const c = candidateForMember(m.id);
+      const d = c ? new Date(c.checkedAt) : updated;
+      return page(`/members/${m.id}`, 0.8, d > updated ? d : updated);
+    }),
     ...themes.map((t) => page(`/themes/${t.slug}`, 0.6)),
     ...areas.map((a) => page(`/areas/${a.slug}`, 0.6)),
     ...bills.map((b) => page(`/votes/${b.slug}`, 0.5, new Date(b.date))),

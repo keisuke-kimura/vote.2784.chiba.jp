@@ -12,6 +12,8 @@ import { themeName } from '@/data/council/themes';
 import { ageAt2027, councilMembers, councilMeta, getMember, voteItems } from '@/data/council';
 import type { MemberVote } from '@/types/council';
 import { VOTE_GROUP_LABEL, voteBreakdown, voteGroup } from '@/data/council/bills';
+import { candidateForMember } from '@/data/council/candidates';
+import { CandidacyBox } from '@/components/council/Candidacy';
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -53,6 +55,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
   const againstMayor = m.votes.list.filter((v) => v.vote === '反対' && voteGroup(voteItems[v.item]) === 'mayor');
   const breakdown = voteBreakdown(m.id);
   const hasActivities = p.activities.length > 0 || p.news.length > 0;
+  const candidacy = candidateForMember(m.id);
 
   const toc: [string, string][] = [
     ['policies', '本人が掲げる政策'],
@@ -140,20 +143,26 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           </div>
         </div>
 
-        <div className="mt-6 max-w-[720px] rounded-2xl bg-sun-tint px-5 py-4">
-          <p className="font-bold">2027年の選挙：{m.status2027.status === '不明' ? '立候補の公表は確認できていません' : m.status2027.status}</p>
-          <p className="mt-1 text-sm text-ink-sub">
-            {m.status2027.basis}
-            {m.status2027.source && (
-              <>
-                {' '}
-                <a href={m.status2027.source} {...ext} className="link">
-                  出典
-                </a>
-              </>
-            )}
-          </p>
-        </div>
+        {candidacy ? (
+          <div className="mt-6">
+            <CandidacyBox c={candidacy} />
+          </div>
+        ) : (
+          <div className="mt-6 max-w-[720px] rounded-2xl bg-sun-tint px-5 py-4">
+            <p className="font-bold">2027年の選挙：{m.status2027.status === '不明' ? '立候補の公表は確認できていません' : m.status2027.status}</p>
+            <p className="mt-1 text-sm text-ink-sub">
+              {m.status2027.basis}
+              {m.status2027.source && (
+                <>
+                  {' '}
+                  <a href={m.status2027.source} {...ext} className="link">
+                    出典
+                  </a>
+                </>
+              )}
+            </p>
+          </div>
+        )}
 
         {gq.note && <p className="mt-6 text-sm text-ink-sub">※{gq.note}</p>}
         {m.themes.length > 0 && (
