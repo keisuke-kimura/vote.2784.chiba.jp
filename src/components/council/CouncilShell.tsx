@@ -43,7 +43,7 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
           }}
         />
       )}
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white px-3 py-2 z-50">
+      <a href="#main" className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-2 bg-white px-3 py-2 z-50">
         本文へ移動
       </a>
       {/* いまの議会の50議席を会派の色で並べた帯。サイト全体の目印 */}
