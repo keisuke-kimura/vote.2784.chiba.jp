@@ -36,6 +36,7 @@ export function toSummary(m: CouncilMember): CouncilMemberSummary {
     role: m.role,
     photo: m.photo,
     questionCount: m.generalQuestions.count,
+    questionSessions: m.generalQuestions.sessions,
     differs: m.votes.differs,
     status2027: m.status2027.status,
     themes: m.themes.slice(0, 3).map((t) => ({ ...t, name: themeName(t.slug) })),

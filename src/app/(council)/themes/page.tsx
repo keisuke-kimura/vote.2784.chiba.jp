@@ -42,7 +42,7 @@ export default function ThemesPage() {
         </ul>
 
         <Section accent="leaf" title="テーマの分け方" className="mt-8">
-          <ul className="max-w-[46em] list-disc space-y-2 pl-5">
+          <ul className="list-disc space-y-2 pl-5">
             <li>
               今任期の一般質問の項目（{councilMeta.themeTopicsTotal}項目）を、言葉（キーワード）で機械的に振り分けています。{classified}項目がどれかのテーマに入り、1つの項目が複数のテーマに入ることもあります。目安として見てください。
             </li>

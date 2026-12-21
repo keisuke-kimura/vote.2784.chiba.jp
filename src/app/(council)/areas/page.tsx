@@ -66,7 +66,7 @@ export default function AreasPage() {
         </Section>
 
         <Section accent="leaf" title="この地域分けについて">
-          <ul className="max-w-[46em] list-disc space-y-2 pl-5">
+          <ul className="list-disc space-y-2 pl-5">
             <li>
               <strong>市議選は市全体で1つの選挙区です。</strong>議員に担当の地域はなく、どの地域の有権者もすべての候補者に投票できます。
             </li>

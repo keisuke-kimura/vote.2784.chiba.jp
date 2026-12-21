@@ -91,7 +91,7 @@ export default async function BillPage({ params }: Params) {
           <span className="whitespace-nowrap">{b.date.replaceAll('-', '/')} 議決</span>
         </p>
         <h1 className="mt-1 max-w-[30em] text-[26px] font-bold leading-[1.5] break-words sm:text-[32px]">{b.title}</h1>
-        {b.submitter && <p className="mt-3 max-w-[46em] text-ink-sub break-words">{b.submitter.replace(/:/g, '：')}</p>}
+        {b.submitter && <p className="mt-3 text-ink-sub break-words">{b.submitter.replace(/:/g, '：')}</p>}
 
         {b.summary && b.summarySource && (
           <section aria-labelledby="summary-h" className="mt-6 max-w-[720px] rounded-2xl border-2 border-sea bg-white px-5 py-4">
@@ -243,7 +243,7 @@ export default async function BillPage({ params }: Params) {
               </li>
             )}
           </ul>
-          <p className="mt-3 max-w-[46em] text-sm text-ink-sub">
+          <p className="mt-3 text-sm text-ink-sub">
             {b.pdf
               ? '議員ごとの賛否は、PDF の表をプログラムで読み取ったものです。議決結果ページの会派ごとの記載とすべて照らし合わせていますが、正確な情報は原典で確認してください。'
               : '議員ごとの賛否の PDF はまだ公開されていません。議員ごとの賛否は、議決結果ページにある会派ごとの態度、会派と違う投票をした議員の注記、退席・欠席の記載から割り出したものです。PDF が公開されたら照らし合わせます。'}

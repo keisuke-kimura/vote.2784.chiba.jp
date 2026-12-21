@@ -164,7 +164,7 @@ export default function GuidePage() {
             <Stat label="面積" value="85.62" unit="km²" note="東西約14km・南北約15km" tint="bg-leaf-tint" />
             <Stat label="中核市" value="2003" unit="年から" note="保健所など県の仕事の一部を市が担う" tint="bg-coral-tint" />
           </dl>
-          <ul className="mt-5 max-w-[48em] list-disc space-y-2 pl-5">
+          <ul className="mt-5 list-disc space-y-2 pl-5">
             <li>南は東京湾に面しています。市内にはJR・京成・東武・東京メトロ・北総・東葉高速の駅があります。</li>
             <li>
               市は全域を南部・西部・中部・東部・北部の5つの地域に分けています。地域ごとの様子は
@@ -201,7 +201,7 @@ export default function GuidePage() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 max-w-[48em]">福祉・子育てに使う民生費が半分近くを占めます。議会そのものにかかる費用（議会費）は約10億円で、一般会計の0.4%ほどです。</p>
+          <p className="mt-4">福祉・子育てに使う民生費が半分近くを占めます。議会そのものにかかる費用（議会費）は約10億円で、一般会計の0.4%ほどです。</p>
           <p className="mt-3 text-sm text-ink-sub">
             出典：<Src href={SRC.budget}>船橋市 令和8年度 当初予算</Src>（構成比は<Src href={SRC.overview}>船橋市の概要</Src>）
           </p>
@@ -268,7 +268,7 @@ export default function GuidePage() {
           <div className="mt-3">
             <BillFlow />
           </div>
-          <ul className="mt-6 max-w-[48em] list-disc space-y-2 pl-5">
+          <ul className="mt-6 list-disc space-y-2 pl-5">
             <li>
               委員会は7つあります：{COMMITTEES.join('・')}。予算と決算は、議長を除く全員が入る予算決算委員会で審査します。
             </li>
@@ -298,7 +298,7 @@ export default function GuidePage() {
               </li>
             ))}
           </ul>
-          <ul className="mt-4 max-w-[48em] list-disc space-y-2 pl-5">
+          <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>3人以上の会派は、議会の運営を話し合う会派代表者会議に代表を出せます。</li>
             <li>議決では、同じ会派の議員はたいてい同じ側に投票します。会派と違う投票をした例は、各議員のページで見られます。</li>
           </ul>
@@ -318,7 +318,7 @@ export default function GuidePage() {
               <dd className="mt-1">議員1人以上の紹介（署名か記名押印）が必要です。</dd>
             </div>
           </dl>
-          <ul className="mt-4 max-w-[48em] list-disc space-y-2 pl-5">
+          <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>船橋市議会では、どちらも委員会で審査し、本会議で採択するかどうかを決めます。</li>
             <li>書面で、市議会事務局に持っていくか郵送します。定例会の開会日の5日前の午後5時までに受け付けたものが、その定例会で審議されます。</li>
             <li>出した人の住所・氏名は、議会の資料に載ります。</li>
@@ -355,7 +355,7 @@ export default function GuidePage() {
             ))}
           </dl>
           <p className="mt-2 text-xs text-ink-sub">棒の右端は50%です。</p>
-          <ul className="mt-5 max-w-[48em] list-disc space-y-2 pl-5">
+          <ul className="mt-5 list-disc space-y-2 pl-5">
             <li>投票できるのは、満18歳以上で、引き続き3か月以上船橋市に住んでいる人です。立候補できるのは満25歳以上です。</li>
             <li>投票用紙には候補者1人の名前を書きます。票の多い順に50人が当選します。</li>
             <li>投票時間は午前7時から午後8時までです。告示日の翌日から投票日の前日までは、期日前投票ができます（2023年は市内8か所）。</li>
@@ -380,7 +380,7 @@ export default function GuidePage() {
             <Stat label="期末手当（2025年度）" value="4.65" unit="か月分" note="報酬の1.2倍を基礎に計算" tint="bg-surface" />
             <Stat label="政務活動費（月額）" value="8" unit="万円" note="議員1人あたり。調査研究などに使う" tint="bg-sun-tint" />
           </dl>
-          <ul className="mt-4 max-w-[48em] list-disc space-y-2 pl-5">
+          <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>報酬の額は2007年4月から変わっていません。</li>
             <li>
               政務活動費の使いみちは収支報告書で公開されています。議員ごとの支出は、
@@ -396,7 +396,7 @@ export default function GuidePage() {
         </Section>
 
         <Section id="faq" accent="sun" title="よくある質問">
-          <div className="max-w-[48em] divide-y divide-line border-y border-line">
+          <div className="divide-y divide-line border-y border-line">
             {FAQ.map((f) => (
               <details key={f.q} className="group py-1">
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 font-bold">

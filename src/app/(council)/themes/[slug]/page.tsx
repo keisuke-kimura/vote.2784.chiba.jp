@@ -114,7 +114,7 @@ export default async function ThemePage({ params }: Params) {
         </Section>
 
         {cands.length > 0 && (
-          <Section accent="sun" title="掲げる立候補予定者" note="本人や政党が発表した政策に、このテーマの言葉が入っている人です。">
+          <Section accent="sun" title="掲げる立候補予定者" note={`本人や政党が発表した政策に、このテーマの言葉が入っている人です。載っているのは表明を確認できた${candidates2027.length}人の中からだけで、発表の早い政党に偏っています。`}>
             <ul className="flex flex-wrap gap-2">
               {cands.map((c) => (
                 <li key={c.name}>

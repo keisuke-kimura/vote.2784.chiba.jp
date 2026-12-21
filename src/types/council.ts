@@ -144,6 +144,7 @@ export type CouncilMemberSummary = Pick<
 > & {
   kana: string;
   questionCount: number | null;
+  questionSessions: number | null;
   differs: number | null;
   status2027: Status2027['status'];
   themes: { slug: string; name: string; count: number }[]; // 一般質問でよく取り上げたテーマ（上位3つ）
@@ -155,6 +156,8 @@ export interface CouncilMeta {
   current: number;
   kaiha: { name: string; count: number }[];
   sessionsInTerm: number;
+  unanimousCount: number; // 今任期で全会一致だった議決の件数
+  votesThrough: string; // 議決データの最新の議決日
   themeTopicsTotal: number;
   themeUnclassified: number;
 }

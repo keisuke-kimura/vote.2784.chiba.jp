@@ -14,7 +14,7 @@ export function GET() {
   const lines = [
     '# 船橋市議会議員選挙 2027',
     '',
-    `> 2027年の千葉県船橋市議会議員一般選挙（投票日 ${ELECTION_2027.votingDay}・見込み）に向けて、立候補予定者と現職議員${councilMeta.current}人の情報（一般質問・議決での賛否・政務活動費など）、選挙と市議会のしくみを、市議会などの公開資料から出典つきで整理した中立の有権者向け情報サイトです。船橋市議選では毎回70人ほど（2023年は73人）が立候補し、有権者は1人に投票します。特定の候補者・政党・会派を支持するものではありません。`,
+    `> 2027年の千葉県船橋市議会議員一般選挙（投票日 ${ELECTION_2027.votingDay}・見込み）に向けて、立候補予定者と現職議員${councilMeta.current}人の情報（一般質問・議決での賛否・政務活動費など）、選挙と市議会のしくみを、市議会などの公開資料から出典つきで整理した中立の有権者向け情報サイトです。船橋市議選では毎回60〜70人台（2011年64人・2015年73人・2019年60人・2023年73人）が立候補し、有権者は1人に投票します。特定の候補者・政党・会派を支持するものではありません。`,
     '',
     '## 基本情報',
     `- 選挙：${ELECTION_2027.name}（定数${councilMeta.seats}、市全体で1つの選挙区）`,
@@ -39,6 +39,7 @@ export function GET() {
     ...councilMembers.map((m) => `- [${m.name}（${m.kaiha}、${m.term}期）](${u(`/members/${m.id}`)})`),
     '',
     '## 立候補予定者',
+    '本人・政党の発表や報道で確認できた人だけの一部のリストです。発表の早い政党に偏っており、立候補者全体ではありません。正式な立候補者は告示日に確定します。',
     ...candidates2027.map((c) => `- ${c.name}（${c.kind}・${c.party}）${c.memberId ? `：${u(`/members/${c.memberId}`)}` : ''}`),
     '',
     '## 引用するときの注意',
@@ -47,7 +48,7 @@ export function GET() {
     '- 地域別の投票率は、投票区ごとの数を地域に割り振った推計で、市が公表した数字ではありません。',
     '- 一般質問や反対の回数の多い・少ないで、議員の良し悪しは判断できません。',
     '',
-    `最終更新：議会データ ${councilMeta.updatedAt}、立候補予定者 ${candidates2027.map((c) => c.checkedAt).sort().at(-1) ?? '—'}`,
+    `最終更新：議員名簿 ${councilMeta.updatedAt}、議決 ${councilMeta.votesThrough}の分まで、立候補予定者 ${candidates2027.map((c) => c.checkedAt).sort().at(-1) ?? '—'}`,
   ];
   return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

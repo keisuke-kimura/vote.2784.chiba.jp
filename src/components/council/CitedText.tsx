@@ -49,7 +49,7 @@ export function CitedList({
 }) {
   if (items.length === 0) return <p className="text-ink-sub">{empty}</p>;
   return (
-    <ul className="max-w-[46em] list-disc space-y-2 pl-5 marker:text-ink-muted">
+    <ul className="list-disc space-y-2 pl-5 marker:text-ink-muted">
       {items.map((it, i) => (
         <li key={i} className={`break-words ${it.depth > 0 ? 'ml-5 list-[circle]' : ''}`}>
           <CitedText text={it.text} sources={sources} />
