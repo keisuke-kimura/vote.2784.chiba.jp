@@ -103,14 +103,64 @@
    ]
   },
   "votes": {
-   "target": 148,
-   "against": 47,
-   "againstMayor": 1,
+   "target": 175,
+   "against": 57,
+   "againstMayor": 2,
    "againstMotion": 6,
-   "againstPetition": 40,
+   "againstPetition": 49,
    "differs": 1,
    "absent": 3,
    "list": [
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 354,
      "vote": "反対",
@@ -708,14 +758,64 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 100,
-   "againstMayor": 6,
+   "target": 398,
+   "against": 109,
+   "againstMayor": 7,
    "againstMotion": 14,
-   "againstPetition": 80,
-   "differs": 26,
+   "againstPetition": 88,
+   "differs": 27,
    "absent": 9,
    "list": [
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "賛成",
+     "differs": true
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 354,
      "vote": "賛成",
@@ -1639,7 +1739,7 @@
    ]
   },
   "votes": {
-   "target": 371,
+   "target": 398,
    "against": 62,
    "againstMayor": 1,
    "againstMotion": 11,
@@ -2340,14 +2440,64 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 82,
-   "againstMayor": 8,
+   "target": 398,
+   "against": 91,
+   "againstMayor": 9,
    "againstMotion": 7,
-   "againstPetition": 67,
-   "differs": 33,
+   "againstPetition": 75,
+   "differs": 34,
    "absent": 2,
    "list": [
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "賛成",
+     "differs": true
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 354,
      "vote": "賛成",
@@ -3223,14 +3373,59 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 109,
-   "againstMayor": 4,
+   "target": 398,
+   "against": 118,
+   "againstMayor": 5,
    "againstMotion": 15,
-   "againstPetition": 90,
+   "againstPetition": 98,
    "differs": 3,
-   "absent": 5,
+   "absent": 6,
    "list": [
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 354,
      "vote": "反対",
@@ -4088,14 +4283,59 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 104,
+   "target": 398,
+   "against": 113,
    "againstMayor": 3,
    "againstMotion": 13,
-   "againstPetition": 88,
+   "againstPetition": 97,
    "differs": 1,
-   "absent": 6,
+   "absent": 7,
    "list": [
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 354,
      "vote": "反対",
@@ -4939,14 +5179,59 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 100,
-   "againstMayor": 2,
+   "target": 398,
+   "against": 109,
+   "againstMayor": 3,
    "againstMotion": 15,
-   "againstPetition": 83,
+   "againstPetition": 91,
    "differs": 14,
-   "absent": 3,
+   "absent": 4,
    "list": [
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 352,
      "vote": "反対",
@@ -5810,14 +6095,64 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 86,
-   "againstMayor": 5,
+   "target": 398,
+   "against": 96,
+   "againstMayor": 6,
    "againstMotion": 6,
-   "againstPetition": 75,
+   "againstPetition": 84,
    "differs": 16,
    "absent": 6,
    "list": [
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 354,
      "vote": "賛成",
@@ -6708,14 +7043,64 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 103,
-   "againstMayor": 3,
+   "target": 398,
+   "against": 113,
+   "againstMayor": 4,
    "againstMotion": 12,
-   "againstPetition": 88,
+   "againstPetition": 97,
    "differs": 7,
    "absent": 5,
    "list": [
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 352,
      "vote": "反対",
@@ -7589,14 +7974,64 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 112,
+   "target": 398,
+   "against": 121,
    "againstMayor": 1,
    "againstMotion": 20,
-   "againstPetition": 91,
-   "differs": 11,
-   "absent": 11,
+   "againstPetition": 100,
+   "differs": 12,
+   "absent": 12,
    "list": [
+    {
+     "item": 372,
+     "vote": "賛成",
+     "differs": true
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -8523,14 +8958,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 201,
+   "target": 398,
+   "against": 216,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 135,
+   "againstMotion": 69,
+   "againstPetition": 147,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -9888,14 +10398,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 201,
+   "target": 398,
+   "against": 216,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 135,
+   "againstMotion": 69,
+   "againstPetition": 147,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -11211,14 +11796,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 190,
+   "target": 398,
+   "against": 205,
    "againstMayor": 0,
-   "againstMotion": 62,
-   "againstPetition": 128,
+   "againstMotion": 65,
+   "againstPetition": 140,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -12509,14 +13169,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 201,
+   "target": 398,
+   "against": 216,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 135,
+   "againstMotion": 69,
+   "againstPetition": 147,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -13851,14 +14586,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 201,
+   "target": 398,
+   "against": 216,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 135,
+   "againstMotion": 69,
+   "againstPetition": 147,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -15198,14 +16008,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 201,
+   "target": 398,
+   "against": 216,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 135,
+   "againstMotion": 69,
+   "againstPetition": 147,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -16564,14 +17449,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 201,
+   "target": 398,
+   "against": 216,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 135,
+   "againstMotion": 69,
+   "againstPetition": 147,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -17907,14 +18867,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 201,
+   "target": 398,
+   "against": 216,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 135,
+   "againstMotion": 69,
+   "againstPetition": 147,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -19255,14 +20290,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 201,
+   "target": 398,
+   "against": 216,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 135,
+   "againstMotion": 69,
+   "againstPetition": 147,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -20559,14 +21669,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 199,
+   "target": 398,
+   "against": 219,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 133,
+   "againstMotion": 71,
+   "againstPetition": 148,
    "differs": 0,
    "absent": 2,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -21865,14 +23075,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 197,
+   "target": 398,
+   "against": 217,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 131,
+   "againstMotion": 71,
+   "againstPetition": 146,
    "differs": 0,
-   "absent": 6,
+   "absent": 7,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -23157,14 +24467,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 197,
+   "target": 398,
+   "against": 217,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 131,
+   "againstMotion": 71,
+   "againstPetition": 146,
    "differs": 0,
-   "absent": 6,
+   "absent": 7,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -24438,14 +25848,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 200,
+   "target": 398,
+   "against": 220,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 134,
+   "againstMotion": 71,
+   "againstPetition": 149,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -25682,14 +27192,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 200,
+   "target": 398,
+   "against": 220,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 134,
+   "againstMotion": 71,
+   "againstPetition": 149,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -26905,14 +28515,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 200,
+   "target": 398,
+   "against": 220,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 134,
+   "againstMotion": 71,
+   "againstPetition": 149,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -28145,14 +29855,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 200,
+   "target": 398,
+   "against": 220,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 134,
+   "againstMotion": 71,
+   "againstPetition": 149,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -29430,14 +31240,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 200,
+   "target": 398,
+   "against": 220,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 134,
+   "againstMotion": 71,
+   "againstPetition": 149,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -30761,14 +32671,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 193,
+   "target": 398,
+   "against": 213,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 127,
+   "againstMotion": 71,
+   "againstPetition": 142,
    "differs": 0,
    "absent": 1,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -31995,14 +34005,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 193,
+   "target": 398,
+   "against": 213,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 127,
+   "againstMotion": 71,
+   "againstPetition": 142,
    "differs": 0,
    "absent": 1,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -33160,7 +35270,7 @@
    "list": []
   },
   "votes": {
-   "target": 371,
+   "target": 398,
    "against": 176,
    "againstMayor": 0,
    "againstMotion": 59,
@@ -34252,14 +36362,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 193,
+   "target": 398,
+   "against": 213,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 127,
+   "againstMotion": 71,
+   "againstPetition": 142,
    "differs": 0,
    "absent": 1,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -35595,14 +37805,114 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 194,
+   "target": 398,
+   "against": 214,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 128,
+   "againstMotion": 71,
+   "againstPetition": 143,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 381,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 382,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 385,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 386,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -36920,14 +39230,74 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 193,
-   "againstMayor": 152,
+   "target": 398,
+   "against": 205,
+   "againstMayor": 158,
    "againstMotion": 2,
-   "againstPetition": 39,
+   "againstPetition": 45,
    "differs": 0,
    "absent": 1,
    "list": [
+    {
+     "item": 371,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 373,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 374,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 376,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 377,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 343,
      "vote": "反対",
@@ -38189,14 +40559,74 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 190,
-   "againstMayor": 149,
+   "target": 398,
+   "against": 202,
+   "againstMayor": 155,
    "againstMotion": 2,
-   "againstPetition": 39,
+   "againstPetition": 45,
    "differs": 0,
    "absent": 4,
    "list": [
+    {
+     "item": 371,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 373,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 374,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 376,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 377,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 343,
      "vote": "反対",
@@ -39478,14 +41908,74 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 193,
-   "againstMayor": 152,
+   "target": 398,
+   "against": 205,
+   "againstMayor": 158,
    "againstMotion": 2,
-   "againstPetition": 39,
+   "againstPetition": 45,
    "differs": 0,
    "absent": 1,
    "list": [
+    {
+     "item": 371,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 373,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 374,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 376,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 377,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 343,
      "vote": "反対",
@@ -40817,14 +43307,74 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 190,
-   "againstMayor": 149,
+   "target": 398,
+   "against": 202,
+   "againstMayor": 155,
    "againstMotion": 2,
-   "againstPetition": 39,
+   "againstPetition": 45,
    "differs": 0,
    "absent": 4,
    "list": [
+    {
+     "item": 371,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 373,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 374,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 376,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 377,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 343,
      "vote": "反対",
@@ -42100,14 +44650,74 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 190,
-   "againstMayor": 149,
+   "target": 398,
+   "against": 202,
+   "againstMayor": 155,
    "againstMotion": 2,
-   "againstPetition": 39,
+   "againstPetition": 45,
    "differs": 0,
    "absent": 4,
    "list": [
+    {
+     "item": 371,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 373,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 374,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 376,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 377,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 343,
      "vote": "反対",
@@ -43320,14 +45930,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 166,
+   "target": 398,
+   "against": 181,
    "againstMayor": 0,
-   "againstMotion": 47,
-   "againstPetition": 119,
+   "againstMotion": 50,
+   "againstPetition": 131,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -44495,14 +47180,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 143,
+   "target": 398,
+   "against": 157,
    "againstMayor": 3,
-   "againstMotion": 30,
-   "againstPetition": 110,
-   "differs": 31,
+   "againstMotion": 32,
+   "againstPetition": 122,
+   "differs": 32,
    "absent": 2,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "賛成",
+     "differs": true
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "賛成",
@@ -45660,14 +48420,94 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 157,
+   "target": 398,
+   "against": 173,
    "againstMayor": 0,
-   "againstMotion": 46,
-   "againstPetition": 111,
-   "differs": 3,
+   "againstMotion": 49,
+   "againstPetition": 124,
+   "differs": 4,
    "absent": 4,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": true
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -46826,14 +49666,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 166,
+   "target": 398,
+   "against": 180,
    "againstMayor": 1,
-   "againstMotion": 42,
-   "againstPetition": 123,
-   "differs": 7,
+   "againstMotion": 44,
+   "againstPetition": 135,
+   "differs": 8,
    "absent": 4,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "賛成",
+     "differs": true
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "賛成",
@@ -48016,14 +50931,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 158,
+   "target": 398,
+   "against": 173,
    "againstMayor": 0,
-   "againstMotion": 44,
-   "againstPetition": 114,
+   "againstMotion": 47,
+   "againstPetition": 126,
    "differs": 2,
    "absent": 4,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -49111,14 +52101,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 202,
+   "target": 398,
+   "against": 217,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 136,
+   "againstMotion": 69,
+   "againstPetition": 148,
    "differs": 0,
    "absent": 1,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -50522,14 +53587,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 204,
+   "target": 398,
+   "against": 219,
    "againstMayor": 1,
-   "againstMotion": 66,
-   "againstPetition": 137,
+   "againstMotion": 69,
+   "againstPetition": 149,
    "differs": 1,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -51815,14 +54955,89 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 77,
+   "target": 398,
+   "against": 91,
    "againstMayor": 0,
-   "againstMotion": 28,
-   "againstPetition": 49,
-   "differs": 0,
+   "againstMotion": 31,
+   "againstPetition": 60,
+   "differs": 1,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "賛成",
+     "differs": true
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -52585,14 +55800,94 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 195,
-   "againstMayor": 63,
+   "target": 398,
+   "against": 211,
+   "againstMayor": 68,
    "againstMotion": 16,
-   "againstPetition": 116,
+   "againstPetition": 127,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 371,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 374,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 375,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 376,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 377,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 343,
      "vote": "反対",
@@ -53939,14 +57234,54 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 129,
-   "againstMayor": 51,
+   "target": 398,
+   "against": 137,
+   "againstMayor": 52,
    "againstMotion": 4,
-   "againstPetition": 74,
+   "againstPetition": 81,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 343,
      "vote": "反対",
@@ -54911,14 +58246,94 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 205,
+   "target": 398,
+   "against": 221,
    "againstMayor": 0,
-   "againstMotion": 66,
-   "againstPetition": 139,
+   "againstMotion": 69,
+   "againstPetition": 152,
    "differs": 0,
    "absent": 0,
    "list": [
+    {
+     "item": 378,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 380,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 384,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 389,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 390,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 391,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 392,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 393,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 394,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 396,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 370,
      "vote": "反対",
@@ -56355,14 +59770,49 @@
    ]
   },
   "votes": {
-   "target": 371,
-   "against": 61,
-   "againstMayor": 9,
-   "againstMotion": 3,
-   "againstPetition": 49,
+   "target": 398,
+   "against": 68,
+   "againstMayor": 10,
+   "againstMotion": 4,
+   "againstPetition": 54,
    "differs": 29,
    "absent": 1,
    "list": [
+    {
+     "item": 372,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 379,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 383,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 387,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 388,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 395,
+     "vote": "反対",
+     "differs": false
+    },
+    {
+     "item": 397,
+     "vote": "反対",
+     "differs": false
+    },
     {
      "item": 358,
      "vote": "反対",
