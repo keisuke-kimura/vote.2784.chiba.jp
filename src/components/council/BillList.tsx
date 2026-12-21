@@ -127,7 +127,7 @@ export default function BillList({ bills, sessions, kinds }: Props) {
                 <Link href={`/votes/${b.slug}`} className="link text-[17px] font-bold break-words">
                   {b.title}
                 </Link>
-                {b.summary && <p className="mt-1 line-clamp-2 max-w-[44em] text-sm text-ink-sub">{b.summary}</p>}
+                {b.summary && <p className="mt-1 line-clamp-2 text-sm text-ink-sub">{b.summary}</p>}
                 {b.noKaiha.length > 0 && (
                   <p className="mt-1 text-sm text-ink-sub break-words">反対：{b.noKaiha.map(shortKaiha).join('、')}</p>
                 )}

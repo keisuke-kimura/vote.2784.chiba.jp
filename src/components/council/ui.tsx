@@ -12,7 +12,7 @@ export function PageHeader({ title, lead, children }: { title: string; lead?: Re
         <span className="h-1.5 w-6 rounded-full bg-sea" />
         <span className="h-1.5 w-3 rounded-full bg-coral" />
       </span>
-      {lead && <div className="mt-3 max-w-[42em] text-base text-ink-sub">{lead}</div>}
+      {lead && <div className="mt-3 text-base text-ink-sub">{lead}</div>}
       {children}
     </div>
   );
@@ -48,7 +48,7 @@ export function Section({
         <span className={`h-7 w-2 shrink-0 rounded-full ${ACCENT_BAR[accent]}`} aria-hidden="true" />
         {title}
       </h2>
-      {note && <div className="mt-2 max-w-[48em] text-sm text-ink-sub">{note}</div>}
+      {note && <div className="mt-2 text-sm text-ink-sub">{note}</div>}
       <div className="mt-5">{children}</div>
     </section>
   );

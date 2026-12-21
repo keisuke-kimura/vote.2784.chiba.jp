@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { CATEGORY_LABEL, selectQuestions, type MatchCategory } from '@/lib/match-select';
 
 export type MatchMember = { id: string; name: string; kaiha: string };
 export type MatchBill = {
@@ -13,6 +14,8 @@ export type MatchBill = {
   summary: string | null;
   result: string;
   gap: number; // 賛成と反対の差。小さいほど割れた議案
+  cat: MatchCategory; // 市長提出の議案 / 市の請願・陳情 / 国への意見書
+  nt: string; // 年度などを除いた件名（似た件名を続けて出さないため）
   themes: string[];
   v: string; // 現職議員の投票（members の順。y / n / -）
   k: Record<string, 'y' | 'n' | 's'>; // 会派の態度（s は会派内で割れた）
@@ -34,7 +37,8 @@ const MORE = 10;
 const isPetition = (b: MatchBill) => b.kind === '陳情' || b.kind === '請願';
 const yesLabel = (b: MatchBill) => (isPetition(b) ? '採択に賛成' : '賛成');
 const noLabel = (b: MatchBill) => (isPetition(b) ? '採択に反対' : '反対');
-const byDivided = (a: MatchBill, b: MatchBill) => a.gap - b.gap || b.date.localeCompare(a.date);
+/** テーマ選びに出す「国への意見書」（国への意見書・国に向けた陳情をまとめて選ぶ） */
+const KUNI = 'kuni';
 
 export default function MatchQuiz({ bills, members, kaihaOrder, kaihaColors, themes }: Props) {
   const [step, setStep] = useState<'pick' | 'quiz' | 'result'>('pick');
@@ -46,25 +50,16 @@ export default function MatchQuiz({ bills, members, kaihaOrder, kaihaColors, the
   const bySlug = useMemo(() => new Map(bills.map((b) => [b.slug, b])), [bills]);
   const themeName = useMemo(() => new Map(themes.map((t) => [t.slug, t.name])), [themes]);
 
-  /** 機械的なルールで議案を選ぶ：選んだテーマごとに、賛否の差が小さかった順 */
+  /** 選んだテーマに当てはまる議案（選ばなければすべて） */
   const pool = (themeList: string[]) =>
-    bills.filter((b) => themeList.length === 0 || b.themes.some((t) => themeList.includes(t))).sort(byDivided);
+    themeList.length === 0
+      ? bills
+      : bills.filter((b) => b.themes.some((t) => themeList.includes(t)) || (themeList.includes(KUNI) && b.cat === 'national'));
+  const firstCount = (themeList: string[]) =>
+    Math.min(pool(themeList).length, themeList.length === 0 ? FIRST_TOTAL : Math.max(MIN_TOTAL, themeList.length * 5));
 
   const start = () => {
-    let q: string[] = [];
-    if (picked.length === 0) {
-      q = pool([]).slice(0, FIRST_TOTAL).map((b) => b.slug);
-    } else {
-      // テーマごとに順番に1件ずつ足していき、少なくとも MIN_TOTAL 件（選んだテーマ×5件が多ければそちら）にする
-      const want = Math.max(MIN_TOTAL, picked.length * 5);
-      const lists = picked.map((t) => pool([t]));
-      for (let i = 0; q.length < want && lists.some((l) => l.length > i); i++) {
-        for (const l of lists) {
-          const b = l[i];
-          if (b && !q.includes(b.slug) && q.length < want) q.push(b.slug);
-        }
-      }
-    }
+    const q = selectQuestions(pool(picked), firstCount(picked)).map((b) => b.slug);
     setQueue(q);
     setPos(0);
     setAnswers({});
@@ -73,10 +68,8 @@ export default function MatchQuiz({ bills, members, kaihaOrder, kaihaColors, the
   };
 
   const more = () => {
-    const add = pool(picked)
-      .filter((b) => !queue.includes(b.slug))
-      .slice(0, MORE)
-      .map((b) => b.slug);
+    const asked = queue.map((s) => bySlug.get(s)!);
+    const add = selectQuestions(pool(picked), MORE, asked).map((b) => b.slug);
     if (add.length === 0) return;
     setQueue([...queue, ...add]);
     setPos(queue.length);
@@ -101,7 +94,7 @@ export default function MatchQuiz({ bills, members, kaihaOrder, kaihaColors, the
         <h2 className="text-xl font-bold">1. 気になるテーマを選んでください</h2>
         <p className="mt-1 text-sm text-ink-sub">いくつでも選べます。選ばなければ、すべての議案から出します。</p>
         <ul className="mt-4 flex flex-wrap gap-2">
-          {themes.map((t) => {
+          {[...themes, { slug: KUNI, name: CATEGORY_LABEL.national }].map((t) => {
             const on = picked.includes(t.slug);
             return (
               <li key={t.slug}>
@@ -125,13 +118,14 @@ export default function MatchQuiz({ bills, members, kaihaOrder, kaihaColors, the
           onClick={start}
           className="mt-6 inline-flex min-h-12 items-center rounded-full bg-key px-8 font-bold text-white shadow-[0_3px_0_#10265c] hover:bg-key-strong"
         >
-          {picked.length === 0 ? 'すべての議案から始める' : `${picked.length}つのテーマで始める`}（{picked.length === 0 ? FIRST_TOTAL : Math.min(pool(picked).length, Math.max(MIN_TOTAL, picked.length * 5))}問）
+          {picked.length === 0 ? 'すべての議案から始める' : `${picked.length}つのテーマで始める`}（{firstCount(picked)}問）
         </button>
 
         <div className="mt-8 rounded-2xl bg-surface p-5 text-sm">
           <h3 className="font-bold">はじめに知っておいてほしいこと</h3>
           <ul className="mt-2 list-disc space-y-1.5 pl-5">
-            <li>出す議案は、選んだテーマごとに「賛成と反対の差が小さかった（意見が割れた）順」に機械的に選んでいます。このサイトが重要だと判断して選んだものではありません。</li>
+            <li>出す議案は機械的なルールで選んでいます。「市長提出の議案」「市の暮らしの請願・陳情」「国への意見書」を4：4：2の割合で混ぜ、それぞれの中で「賛成と反対の差が小さかった（意見が割れた）順」に出します。年度違いの同じ議案や、似た件名の議案は続けて出しません。このサイトが重要だと判断して選んだものではありません。</li>
+            <li>「国への意見書」は、国に意見を伝えるための議決です。国の政策の問題で比べたいときは、テーマで「国への意見書」を選んでください。</li>
             <li>議員の違いが見えるよう、最初に15〜20問出します。「わからない」で飛ばしてもかまいません。答える数が多いほど、結果の差がはっきりします。</li>
             <li>比べられるのは現職の議員だけです。新人には議会での投票の記録がありません。</li>
             <li>あなたの答えは、この端末の中だけで計算し、どこにも送りません。ページを閉じると消えます。</li>

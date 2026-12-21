@@ -65,7 +65,7 @@ export default async function AreaPage({ params }: Params) {
               ))}
             </ul>
             <h2 className="mt-6 text-lg font-bold">町名</h2>
-            <p className="mt-2 max-w-[46em] leading-[1.9]">{a.towns.join('、')}</p>
+            <p className="mt-2 leading-[1.9]">{a.towns.join('、')}</p>
           </div>
           <AreaMap current={a.slug} className="mx-auto w-full max-w-[220px] sm:max-w-[300px]" />
         </div>

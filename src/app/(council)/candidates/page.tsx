@@ -178,7 +178,7 @@ export default function CandidatesPage() {
         )}
 
         <Section accent="leaf" title="このページについて" className="mt-8">
-          <ul className="max-w-[46em] list-disc space-y-2 pl-5">
+          <ul className="list-disc space-y-2 pl-5">
             <li>載せる基準は、政党の公認・推薦・予定候補の発表、本人のサイトやSNSでの表明、報道のいずれかで、船橋市議選への立候補が確認できることです。うわさや「検討中」の段階の人は載せていません。</li>
             <li>現職の議員で、まだ表明が確認できていない人は載せていません。現職の一覧は<Link href="/members" className="link">議員一覧</Link>にあります。</li>
             <li>載っていない予定者や、内容の誤りに気づいたら知らせてください。告示後は、選挙管理委員会が発表する立候補者の一覧に置き換えます。</li>

@@ -57,7 +57,7 @@ function SeatChart() {
             </li>
           )}
         </ul>
-        <p className="mt-4 max-w-[42em] text-sm text-ink-sub">
+        <p className="mt-4 text-sm text-ink-sub">
           会派は議会の中のグループで、政党と一致しないことがあります。欠員1は、2025年の市長選挙に議員が立候補して失職したことによるものです。
         </p>
       </figcaption>
@@ -105,7 +105,7 @@ export default function CouncilTopPage() {
                 </span>
               </h1>
               <p className="mt-6 max-w-[34em] text-lg leading-[1.8] text-ink">
-                船橋市議選では、70人ほどの立候補者の中から1人を選んで投票します（前回2023年は73人）。だれに入れるかを考える材料を、公開資料から出典つきで集めました。
+                船橋市議選では、60〜70人台の立候補者の中から1人を選んで投票します（前回2023年は73人）。だれに入れるかを考える材料を、公開資料から出典つきで集めました。
               </p>
               <div className="mt-6 inline-block rotate-[-3deg]">
                 <Countdown />
@@ -188,7 +188,7 @@ export default function CouncilTopPage() {
               <CandidatesArt className="mb-3 h-20 w-auto" />
               <h3 className="text-xl font-bold">立候補予定者</h3>
               <p className="mt-2 text-ink">
-                新人を含め、立候補を表明している{candidates2027.length > 0 ? `${candidates2027.length}人` : '人'}を、政党の発表や本人の発信、報道をもとにまとめています。
+                新人を含め、立候補を表明している{candidates2027.length > 0 ? `${candidates2027.length}人` : '人'}を、政党の発表や本人の発信、報道をもとにまとめています。発表の時期は政党によって違うため、今載っているのは一部で、政党にも偏りがあります。
               </p>
               <div className="mt-auto pt-5">
                 <ButtonLink href="/candidates">立候補予定者を見る</ButtonLink>
@@ -253,8 +253,8 @@ export default function CouncilTopPage() {
         </Section>
 
         <Section title="このサイトの考え方" accent="sun">
-          <ul className="max-w-[44em] list-disc space-y-2 pl-5">
-            <li>点数付けやランキングはしていません。回数の多い・少ないだけで、議員の良し悪しは判断できません。</li>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>総合点やおすすめ順は出していません。並べ替えは、見る人が自分で選んだときだけです。回数の多い・少ないだけで、議員の良し悪しは判断できません。</li>
             <li>本人の主張と、議会の記録を分けて載せています。主張の内容は検証していません。</li>
             <li>すべての項目に出典を付けています。立候補者の一覧は、告示のあとに載せる予定です。</li>
           </ul>

@@ -11,6 +11,7 @@ import { ThemeIcon } from '@/components/council/Illustrations';
 import { themeName } from '@/data/council/themes';
 import { ageAt2027, councilMembers, councilMeta, getMember, voteItems } from '@/data/council';
 import type { MemberVote } from '@/types/council';
+import { VOTE_GROUP_LABEL, voteBreakdown, voteGroup } from '@/data/council/bills';
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -49,7 +50,8 @@ export default async function CouncilMemberPage({ params }: PageProps) {
   const officialSite = m.website;
   const links = p.links.filter((l) => l.url !== officialSite);
   const differing = m.votes.list.filter((v) => v.differs);
-  const againstMayor = m.votes.list.filter((v) => v.vote === '反対' && ['議案', '認定', '諮問'].includes(voteItems[v.item].kind));
+  const againstMayor = m.votes.list.filter((v) => v.vote === '反対' && voteGroup(voteItems[v.item]) === 'mayor');
+  const breakdown = voteBreakdown(m.id);
   const hasActivities = p.activities.length > 0 || p.news.length > 0;
 
   const toc: [string, string][] = [
@@ -199,7 +201,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
 
         <Section accent="sea" id="career" title="経歴・選挙">
           {m.election && (
-            <div className="mb-5 max-w-[46em]">
+            <div className="mb-5">
               <p className="font-bold">{m.election.label}</p>
               <p>
                 {[m.election.party, m.election.status].filter(Boolean).join('、')}
@@ -273,19 +275,41 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           title="議決での投票"
           note="今任期（2023年5月〜2026年12月18日）の、全会一致で可決・採択されなかった議決が対象です。2026年12月18日の議決分は、議員ごとの賛否の PDF が未公開のため、議決結果ページの記載から割り出しています。請願・陳情への「反対」は、採択に反対したという意味です。"
         >
-          <dl className="grid max-w-[720px] grid-cols-[1fr_auto] border-t border-line text-[15px]">
-            {[
-              ['対象の議決', m.votes.target],
-              ['市長提出議案・認定・諮問に反対', m.votes.againstMayor],
-              ['議員提出議案に反対', m.votes.againstMotion],
-              ['請願・陳情の採択に反対', m.votes.againstPetition],
-            ].map(([label, v]) => (
-              <div key={label as string} className="contents">
-                <dt className="border-b border-line py-2">{label}</dt>
-                <dd className="border-b border-line py-2 text-right font-bold tabular-nums">{v ?? '—'}件</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="mb-3 max-w-[720px] text-[15px]">
+            賛成・反対の両方を並べています。全会一致の議決（{councilMeta.unanimousCount}件）は含まないため、どの議員も「反対」が実際より目立って見えることに注意してください。
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-[760px] border-collapse text-[15px]">
+              <thead>
+                <tr className="border-y border-ink">
+                  <th scope="col" className={TH}>区分</th>
+                  <th scope="col" className={`${TH} text-right`}>対象</th>
+                  <th scope="col" className={`${TH} text-right`}>賛成</th>
+                  <th scope="col" className={`${TH} text-right`}>反対</th>
+                  <th scope="col" className={`${TH} text-right`}>
+                    その他
+                    <span className="block text-xs font-normal text-ink-sub">欠席・退席など</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {breakdown.map((r) => (
+                  <tr key={r.group} className="border-b border-line">
+                    <th scope="row" className={`${TD} text-left font-normal`}>{VOTE_GROUP_LABEL[r.group]}</th>
+                    <td className={`${TD} whitespace-nowrap text-right tabular-nums`}>{r.total}件</td>
+                    <td className={`${TD} whitespace-nowrap text-right font-bold tabular-nums`}>{r.yes}件</td>
+                    <td className={`${TD} whitespace-nowrap text-right font-bold tabular-nums`}>{r.no}件</td>
+                    <td className={`${TD} whitespace-nowrap text-right tabular-nums`}>{r.other}件</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {breakdown.some((r) => r.group === 'withdraw') && (
+            <p className="mt-2 text-sm text-ink-sub">
+              「議案の撤回の承認」は、市長が出した議案を取り下げることを認めるかの議決です。議案の中身への賛否ではありません。
+            </p>
+          )}
           <VoteList title={`会派と異なる投票（${differing.length}件）`} list={differing} empty="会派と異なる投票はありません。" open />
           <VoteList title={`市長提出議案・認定・諮問への反対（${againstMayor.length}件）`} list={againstMayor} empty="反対した議案などはありません。" />
         </Section>
@@ -343,7 +367,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
         )}
 
         <Section accent="sea" id="sources" title="出典" note={`取得日：${councilMeta.updatedAt}`}>
-          <ol className="max-w-[52em] space-y-1.5 text-sm">
+          <ol className="space-y-1.5 text-sm">
             {p.sources.map((s) => (
               <li key={s.n} id={`source-${s.n}`} className="break-all">
                 [{s.n}]{' '}

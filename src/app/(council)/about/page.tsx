@@ -55,8 +55,8 @@ export default function AboutPage() {
         }
       />
       <div className={CONTAINER}>
-        <Section accent="sea" title="データの出どころ" note={`${councilMeta.updatedAt}時点の情報です。`}>
-          <dl className="max-w-[52em] border-t border-line">
+        <Section accent="sea" title="データの出どころ" note={`議員名簿などは${councilMeta.updatedAt}時点、議決での賛否は${councilMeta.votesThrough}の議決分までです。立候補予定者の確認日は各人の欄にあります。`}>
+          <dl className="border-t border-line">
             {SOURCES.map((s) => (
               <div key={s.title} className="grid gap-1 border-b border-line py-4 md:grid-cols-[14em_1fr] md:gap-6">
                 <dt className="font-bold">{s.title}</dt>
@@ -74,7 +74,7 @@ export default function AboutPage() {
         </Section>
 
         <Section accent="sun" title="AIの使い方">
-          <ul className="max-w-[46em] list-disc space-y-2 pl-5">
+          <ul className="list-disc space-y-2 pl-5">
             <li>資料の収集、表への書き起こし、プロフィールの文章の整理にAIを使っています。</li>
             <li>文章の一行ごとに出典を付け、元の調査メモにない数字が混ざっていないかをプログラムで確かめています。</li>
             <li>それでも誤りが残っている可能性があります。判断に使うときは、出典の原典を確認してください。</li>
@@ -82,12 +82,36 @@ export default function AboutPage() {
         </Section>
 
         <Section accent="coral" title="載せていないもの・注意点">
-          <ul className="max-w-[46em] list-disc space-y-2 pl-5">
-            <li>点数付けやランキングはしていません。回数の多い・少ないだけでは、議員の良し悪しは判断できません。</li>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>総合点やおすすめ順は出していません。並べ替えは、見る人が自分で選んだときだけです。回数の多い・少ないだけでは、議員の良し悪しは判断できません。</li>
             <li>議長・副議長は在任中に一般質問をしないため、一般質問の回数が少なくなります。</li>
             <li>議決のデータは、令和8年第4回定例会の2026年12月18日の議決分までです。12月18日の分は、議員ごとの賛否の PDF がまだ公開されていないため、議決結果ページの会派ごとの態度・注記・退席・欠席の記載から割り出しています。PDF が公開されたら照らし合わせます。</li>
             <li>議員の顔写真は、利用の許可を得るまで載せていません。</li>
             <li>立候補者の一覧は、告示のあとに載せる予定です。</li>
+          </ul>
+        </Section>
+
+        <Section accent="sea" title="アクセス解析">
+          <ul className="list-disc space-y-2 pl-5">
+            <li>
+              どのページがどれくらい見られているかを知るために、Google が提供する「Google アナリティクス」を使っています。
+              Cookie を使って閲覧の情報を集めますが、名前やメールアドレスなど個人を特定する情報は集めていません。
+            </li>
+            <li>
+              集めた情報は Google のプライバシーポリシーに沿って扱われます。くわしくは
+              <a href="https://policies.google.com/technologies/partner-sites?hl=ja" {...ext} className="link">
+                Google のサービスを使うサイトやアプリから収集した情報の Google による使用
+              </a>
+              をご覧ください。
+            </li>
+            <li>
+              計測されたくない場合は、
+              <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" {...ext} className="link">
+                Google アナリティクス オプトアウト アドオン
+              </a>
+              を使うか、ブラウザで Cookie を無効にしてください。
+            </li>
+            <li>「議案で比べる」の答えは、お使いの端末の中だけで計算しています。答えの内容をこのサイトに送ったり、保存したりはしていません。</li>
           </ul>
         </Section>
       </div>

@@ -363,6 +363,8 @@ def main():
         "current": len(members),
         "kaiha": [{"name": k, "count": v} for k, v in kaiha_counts.most_common()],
         "sessionsInTerm": 12,
+        "unanimousCount": sum(1 for r in items if r["全会一致か"] == "全会一致"),
+        "votesThrough": max(r["議決日"] for r in items),  # 議決データの最新の議決日
     }
 
     # 2027年の立候補予定者（本人・政党の発表や報道で確認できた人だけ）。五十音順

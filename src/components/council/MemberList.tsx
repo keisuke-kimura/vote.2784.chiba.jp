@@ -16,7 +16,7 @@ const SORTS: { key: SortKey; label: string }[] = [
   { key: 'kaiha', label: '会派順' },
   { key: 'kana', label: '名前順（五十音）' },
   { key: 'termDesc', label: '期数が多い順' },
-  { key: 'questionsDesc', label: '一般質問が多い順' },
+  { key: 'questionsDesc', label: '一般質問をした割合が高い順' },
   { key: 'themeDesc', label: '選んだテーマの質問が多い順' },
 ];
 
@@ -50,6 +50,9 @@ type Props = {
   sessionsInTerm: number;
   themeOptions: ThemeOption[];
 };
+
+/** 在任中の会期のうち一般質問をした割合（補欠選挙で途中から議員になった人を不利にしないため） */
+const rate = (m: CouncilMemberSummary) => (m.questionCount != null && m.questionSessions ? m.questionCount / m.questionSessions : -1);
 
 const FIELD = 'h-12 w-full rounded-lg border border-ink-muted bg-white px-3 text-base';
 
@@ -91,7 +94,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm, themeO
         case 'themeDesc':
           return (themeSel?.counts[b.id] ?? 0) - (themeSel?.counts[a.id] ?? 0) || byKana(a, b);
         case 'questionsDesc':
-          return (b.questionCount ?? -1) - (a.questionCount ?? -1) || byKana(a, b);
+          return rate(b) - rate(a) || (b.questionCount ?? -1) - (a.questionCount ?? -1) || byKana(a, b);
         default:
           return kaihaOrder.indexOf(a.kaiha) - kaihaOrder.indexOf(b.kaiha) || (b.term ?? 0) - (a.term ?? 0) || byKana(a, b);
       }
@@ -241,7 +244,12 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm, themeO
                     </span>
                   </td>
                   <td className="py-3 pr-3 text-right tabular-nums">{m.term}期</td>
-                  <td className="py-3 pr-3 text-right tabular-nums">{m.questionCount ?? '—'}回</td>
+                  <td className="py-3 pr-3 text-right tabular-nums">
+                    {m.questionCount ?? '—'}回
+                    {m.questionSessions !== sessionsInTerm && (
+                      <span className="block text-xs text-ink-sub">在任{m.questionSessions}会期中</span>
+                    )}
+                  </td>
                   <td className="py-3 pr-3">
                     <Themes m={m} sel={themeSel} />
                   </td>
@@ -267,7 +275,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm, themeO
                         {m.kaiha}・{m.term}期
                       </span>
                       <span className="mt-2 flex flex-wrap gap-1.5 text-xs">
-                        <span className="rounded-full bg-sea-tint px-2.5 leading-6">一般質問 {m.questionCount ?? '—'}回</span>
+                        <span className="rounded-full bg-sea-tint px-2.5 leading-6">一般質問 {m.questionCount ?? '—'}回{m.questionSessions !== sessionsInTerm && `（在任${m.questionSessions}会期中）`}</span>
                         {m.status2027 !== '不明' && (
                           <span className="rounded-full bg-sun-tint px-2.5 leading-6">2027年：{status(m.status2027)}</span>
                         )}

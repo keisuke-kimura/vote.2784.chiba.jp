@@ -43,7 +43,7 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
           }}
         />
       )}
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white px-3 py-2 z-50">
+      <a href="#main" className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-2 bg-white px-3 py-2 z-50">
         本文へ移動
       </a>
       {/* いまの議会の50議席を会派の色で並べた帯。サイト全体の目印 */}
@@ -108,7 +108,7 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
         <div className={`${CONTAINER} py-12 text-sm text-white/85 space-y-3`}>
           <p className="text-lg font-bold text-white">船橋市議会議員選挙 2027</p>
           <p className="max-w-[40em]">
-            船橋市議会と船橋市選挙管理委員会の公開資料、議員本人・政党の発信をもとに、AIを使って整理しています（{councilMeta.updatedAt}時点）。内容は各ページの出典で確認してください。誤りに気づいたら知らせてください。
+            船橋市議会と船橋市選挙管理委員会の公開資料、議員本人・政党の発信をもとに、AIを使って整理しています（議員名簿は{councilMeta.updatedAt}時点、議決は{councilMeta.votesThrough}の分まで）。内容は各ページの出典で確認してください。誤りに気づいたら知らせてください。
           </p>
           <p>特定の候補者・政党・会派を支持するものではありません。</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1 pt-2">
