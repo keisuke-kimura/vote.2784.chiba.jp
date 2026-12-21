@@ -8,7 +8,7 @@ import { ThemeIcon } from '@/components/council/Illustrations';
 import { getTheme, themes } from '@/data/council/themes';
 import { councilMembers, councilMeta } from '@/data/council';
 import { getBill } from '@/data/council/bills';
-import { candidates2027 } from '@/data/council/candidates';
+import { candidatePath, candidates2027 } from '@/data/council/candidates';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -118,7 +118,7 @@ export default async function ThemePage({ params }: Params) {
             <ul className="flex flex-wrap gap-2">
               {cands.map((c) => (
                 <li key={c.name}>
-                  <Link href="/candidates" className="inline-flex items-center gap-2 rounded-full bg-sun-tint px-3 leading-9 hover:underline">
+                  <Link href={candidatePath(c)} className="inline-flex items-center gap-2 rounded-full bg-sun-tint px-3 leading-9 hover:underline">
                     <span className="font-bold">{c.name}</span>
                     <span className="text-sm text-ink-sub">
                       {c.kind}・{c.party}

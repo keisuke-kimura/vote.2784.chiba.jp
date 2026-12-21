@@ -1,6 +1,8 @@
 [
  {
+  "id": "m04",
   "name": "池沢みちよ",
+  "alias": "",
   "kana": "いけざわ みちよ",
   "kind": "現職",
   "memberId": "m04",
@@ -17,7 +19,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "m37",
   "name": "岩井友子",
+  "alias": "",
   "kana": "いわい ともこ",
   "kind": "現職",
   "memberId": "m37",
@@ -39,7 +43,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "m08",
   "name": "浦田秀夫",
+  "alias": "",
   "kana": "うらた ひでお",
   "kind": "現職",
   "memberId": "m08",
@@ -62,7 +68,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "m03",
   "name": "岡田とおる",
+  "alias": "",
   "kana": "おかだ とおる",
   "kind": "現職",
   "memberId": "m03",
@@ -81,7 +89,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "m36",
   "name": "金沢和子",
+  "alias": "",
   "kana": "かなざわ かずこ",
   "kind": "現職",
   "memberId": "m36",
@@ -105,7 +115,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "m33",
   "name": "かなみつ理恵",
+  "alias": "",
   "kana": "かなみつ りえ",
   "kind": "現職",
   "memberId": "m33",
@@ -128,7 +140,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "m34",
   "name": "神子そよ子",
+  "alias": "",
   "kana": "かみこ そよこ",
   "kind": "現職",
   "memberId": "m34",
@@ -152,7 +166,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "m10",
   "name": "斉藤誠",
+  "alias": "",
   "kana": "さいとう まこと",
   "kind": "現職",
   "memberId": "m10",
@@ -171,7 +187,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "m05",
   "name": "高橋けんたろう",
+  "alias": "",
   "kana": "たかはし けんたろう",
   "kind": "現職",
   "memberId": "m05",
@@ -194,7 +212,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "n01",
   "name": "玉ほりりえ",
+  "alias": "",
   "kana": "たまほり りえ",
   "kind": "新人",
   "memberId": null,
@@ -219,7 +239,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "n02",
   "name": "萩原一樹",
+  "alias": "",
   "kana": "はぎわら かずき",
   "kind": "新人",
   "memberId": null,
@@ -239,7 +261,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "n03",
   "name": "平野宏子",
+  "alias": "平野ひろ子",
   "kana": "ひらの ひろこ",
   "kind": "新人",
   "memberId": null,
@@ -257,7 +281,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "m06",
   "name": "三橋さぶろう",
+  "alias": "",
   "kana": "みつはし さぶろう",
   "kind": "現職",
   "memberId": "m06",
@@ -280,7 +306,9 @@
   "checkedAt": "2026-12-18"
  },
  {
+  "id": "n04",
   "name": "渡部泰央",
+  "alias": "わたなべやすお",
   "kana": "わたなべ やすお",
   "kind": "新人",
   "memberId": null,

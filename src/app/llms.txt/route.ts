@@ -1,6 +1,6 @@
 import { SITE_URL } from '@/lib/seo';
 import { councilMembers, councilMeta, ELECTION_2027 } from '@/data/council';
-import { candidates2027 } from '@/data/council/candidates';
+import { candidatePath, candidates2027 } from '@/data/council/candidates';
 import { themes } from '@/data/council/themes';
 import { areas } from '@/data/council/areas';
 import { bills } from '@/data/council/bills';
@@ -40,7 +40,7 @@ export function GET() {
     '',
     '## 立候補予定者',
     '本人・政党の発表や報道で確認できた人だけの一部のリストです。発表の早い政党に偏っており、立候補者全体ではありません。正式な立候補者は告示日に確定します。',
-    ...candidates2027.map((c) => `- ${c.name}（${c.kind}・${c.party}）${c.memberId ? `：${u(`/members/${c.memberId}`)}` : ''}`),
+    ...candidates2027.map((c) => `- ${c.name}（${c.kind}・${c.party}）：${u(candidatePath(c))}`),
     '',
     '## 引用するときの注意',
     '- 数字や記述は各ページに出典（市議会・市選挙管理委員会などの公開資料）へのリンクがあります。引用するときは出典もあわせて確認してください。',
