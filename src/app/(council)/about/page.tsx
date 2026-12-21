@@ -25,7 +25,7 @@ const SOURCES: { title: string; body: React.ReactNode; href: string; hrefLabel: 
   },
   {
     title: '議決での賛否',
-    body: `各会期の「議決結果」ページと「各議員の賛否」PDFから、全会一致にならなかった${bills.length}件の賛否を整理しています。PDF はプログラムで読み取り、議決結果ページの会派ごとの記載とすべて照らし合わせました。`,
+    body: `各会期の「議決結果」ページと「各議員の賛否」PDFから、全会一致で可決・採択されなかった${bills.length}件の賛否を整理しています。PDF はプログラムで読み取り、議決結果ページの会派ごとの記載とすべて照らし合わせました。`,
     href: 'https://www.city.funabashi.lg.jp/assembly/012/p013787.html',
     hrefLabel: '船橋市議会 定例会及び臨時会',
   },

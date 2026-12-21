@@ -14,7 +14,7 @@ export function GET() {
   const lines = [
     '# 船橋市議会議員選挙 2027',
     '',
-    `> 2027年の千葉県船橋市議会議員一般選挙（投票日 ${ELECTION_2027.votingDay}・見込み）に向けて、現職議員${councilMeta.current}人の一般質問・議決での賛否・政務活動費と、立候補予定者を、市議会などの公開資料から整理した中立の有権者向け情報サイトです。特定の候補者・政党・会派を支持するものではありません。`,
+    `> 2027年の千葉県船橋市議会議員一般選挙（投票日 ${ELECTION_2027.votingDay}・見込み）に向けて、立候補予定者と現職議員${councilMeta.current}人の情報（一般質問・議決での賛否・政務活動費など）、選挙と市議会のしくみを、市議会などの公開資料から出典つきで整理した中立の有権者向け情報サイトです。船橋市議選では毎回70人ほど（2023年は73人）が立候補し、有権者は1人に投票します。特定の候補者・政党・会派を支持するものではありません。`,
     '',
     '## 基本情報',
     `- 選挙：${ELECTION_2027.name}（定数${councilMeta.seats}、市全体で1つの選挙区）`,
@@ -22,12 +22,12 @@ export function GET() {
     `- 告示日：${ELECTION_2027.noticeDay}。${ELECTION_2027.noticeDayNote}`,
     `- いまの議員の任期：${ELECTION_2027.termEnd}まで`,
     `- いまの議員：${councilMeta.current}人（欠員${councilMeta.seats - councilMeta.current}）。会派：${kaiha}（${councilMeta.updatedAt}時点）`,
-    `- 立候補予定者：${candidates2027.length}人（本人・政党の発表や報道で確認できた人。正式な立候補者は告示日に確定）`,
+    `- 立候補予定者：${candidates2027.length}人（本人・政党の発表や報道で確認できた人だけで、立候補者全体の一部。発表の早い政党に偏っている。正式な立候補者は告示日に確定）`,
     '',
     '## 主なページ',
     `- [立候補予定者](${u('/candidates')})：2027年の市議選に立候補を表明している人と出典`,
     `- [議員一覧](${u('/members')})：現職${councilMeta.current}人の会派・期数・一般質問の回数・よく取り上げたテーマ`,
-    `- [議案ごとの賛否](${u('/votes')})：全会一致にならなかった議案・陳情・意見書${bills.length}件の要旨と、会派・議員ごとの賛否`,
+    `- [議案ごとの賛否](${u('/votes')})：全会一致で可決・採択されなかった議案・陳情・意見書${bills.length}件の要旨と、会派・議員ごとの賛否`,
     `- [テーマから探す](${u('/themes')})：${themes.map((t) => t.name).join('、')}`,
     `- [地域から探す](${u('/areas')})：${areas.map((a) => a.name).join('・')}の地名が出てくる一般質問と、2023年の地域別投票率（推計）`,
     `- [船橋と市議会のしくみ](${u('/guide')})：船橋市の人口・予算、市長と市議会の役割、議会の1年、会派、陳情・請願、市議選のしくみ、議員の報酬、よくある質問`,
@@ -47,7 +47,7 @@ export function GET() {
     '- 地域別の投票率は、投票区ごとの数を地域に割り振った推計で、市が公表した数字ではありません。',
     '- 一般質問や反対の回数の多い・少ないで、議員の良し悪しは判断できません。',
     '',
-    `最終更新：${councilMeta.updatedAt}`,
+    `最終更新：議会データ ${councilMeta.updatedAt}、立候補予定者 ${candidates2027.map((c) => c.checkedAt).sort().at(-1) ?? '—'}`,
   ];
   return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

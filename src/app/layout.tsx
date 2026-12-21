@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vote.2784.chiba.jp'),
-  title: '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
-  description: '2027年春の船橋市議会議員選挙に向けて、現職議員の経歴・一般質問・議決での投票・政務活動費を一次資料から整理しています。',
+  title: '船橋市議選2027 候補者・議員の情報まとめ - 船橋市議会議員選挙 2027',
+  description: '2027年4月の船橋市議会議員選挙（船橋市議選）の立候補予定者と現職議員の情報を、公開資料から出典つきでまとめた中立の情報サイトです。',
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    title: '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
-    description: '現職議員49名の一般質問・議決での賛否・政務活動費を、議会の公開資料から整理しています。',
+    title: '船橋市議選2027 候補者・議員の情報まとめ',
+    description: '2027年の船橋市議会議員選挙の立候補予定者と現職議員の情報を、公開資料から出典つきでまとめた中立の情報サイトです。',
     url: './',
     siteName: '船橋市議会議員選挙 2027',
     locale: 'ja_JP',
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     images: ['/og-council.png'],
-    title: '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
-    description: '現職議員49名の一般質問・議決での賛否・政務活動費を、議会の公開資料から整理しています。',
+    title: '船橋市議選2027 候補者・議員の情報まとめ',
+    description: '2027年の船橋市議会議員選挙の立候補予定者と現職議員の情報を、公開資料から出典つきでまとめた中立の情報サイトです。',
   },
 };
 

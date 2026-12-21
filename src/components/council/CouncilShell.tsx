@@ -14,11 +14,13 @@ type Props = {
 };
 
 const NAV: { key: NavKey; label: string; href: string }[] = [
+  { key: 'guide', label: 'はじめての人へ', href: '/guide' },
   { key: 'candidates', label: '立候補予定者', href: '/candidates' },
   { key: 'members', label: '議員一覧', href: '/members' },
+  { key: 'match', label: '議案で比べる', href: '/match' },
   { key: 'themes', label: 'テーマ', href: '/themes' },
-  { key: 'areas', label: '地域', href: '/areas' },
   { key: 'votes', label: '議案の賛否', href: '/votes' },
+  { key: 'areas', label: '地域', href: '/areas' },
   { key: 'about', label: 'このサイトについて', href: '/about' },
 ];
 
@@ -54,15 +56,15 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
         ))}
       </div>
       <header className="border-b border-line">
-        <div className={`${CONTAINER} flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between md:py-4`}>
-          <Link href="/" aria-label="船橋市議会議員選挙 2027 トップ" className="inline-block rounded-lg py-1 hover:opacity-80">
+        <div className={`${CONTAINER} flex flex-col gap-2 py-3 lg:flex-row lg:items-center lg:justify-between lg:py-4`}>
+          <Link href="/" aria-label="船橋市議会議員選挙 2027 トップ" className="inline-block shrink-0 whitespace-nowrap rounded-lg py-1 hover:opacity-80">
             <Logo />
           </Link>
-          <nav aria-label="サイト内" className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0">
-            <ul className="-mx-2 flex w-max gap-x-0.5 text-[15px] sm:gap-x-1 md:mx-0 md:w-auto">
+          <nav aria-label="サイト内" className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0">
+            <ul className="-mx-2 flex w-max gap-x-0.5 text-[15px] sm:gap-x-1 lg:mx-0 lg:w-auto">
               {NAV.map((n) => (
-                // スマホでは「地域」「このサイトについて」はトップ・フッターから。メニューを1行に収める
-                <li key={n.key} className={n.key === 'about' || n.key === 'areas' ? 'hidden sm:block' : undefined}>
+                // 「地域」「このサイトについて」は広い画面だけ。それ以外はトップ・フッターから（スマホのメニューは横にスクロールできる）
+                <li key={n.key} className={n.key === 'about' || n.key === 'areas' ? 'hidden xl:block' : undefined}>
                   <Link
                     href={n.href}
                     aria-current={current === n.key ? 'page' : undefined}

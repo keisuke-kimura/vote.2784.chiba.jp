@@ -14,8 +14,8 @@ import { bills } from '@/data/council/bills';
 import { candidates2027 } from '@/data/council/candidates';
 
 export const metadata: Metadata = seo(
-  '船橋市議会議員選挙 2027 - 現職議員の活動まとめ',
-  '2027年春の船橋市議会議員選挙に向けて、現職議員の経歴・一般質問・議決での投票・政務活動費を一次資料から整理しています。',
+  '船橋市議選2027 候補者・議員の情報まとめ - 船橋市議会議員選挙 2027',
+  '2027年4月の船橋市議会議員選挙（船橋市議選）の立候補予定者と現職議員の情報を、公開資料から出典つきでまとめた中立の情報サイトです。議案ごとの賛否、選挙と市議会のしくみも分かります。',
 );
 
 function SeatChart() {
@@ -77,7 +77,7 @@ export default function CouncilTopPage() {
               name: SITE_NAME,
               url: SITE_URL,
               inLanguage: 'ja',
-              description: '2027年の船橋市議会議員選挙に向けて、現職議員の一般質問・議決での賛否・政務活動費と立候補予定者を、公開資料から整理した中立の有権者向け情報サイト。',
+              description: '2027年の船橋市議会議員選挙（船橋市議選）に向けて、立候補予定者と現職議員の情報、議案ごとの賛否、選挙と市議会のしくみを、公開資料から出典つきで整理した中立の有権者向け情報サイト。',
             },
             {
               '@type': 'Event',
@@ -101,8 +101,22 @@ export default function CouncilTopPage() {
             <span className="inline-block whitespace-nowrap">2027</span>
           </h1>
           <p className="mt-5 max-w-[34em] text-lg leading-[1.8] text-ink">
-            いまの議員{councilMeta.current}人が、この4年間の議会で何をしてきたか。一般質問、議決での賛否、政務活動費を、議会の公開資料から整理しました。
+            船橋市議選では、70人ほどの立候補者の中から1人を選んで投票します（前回2023年は73人）。だれに入れるかを考える材料を、公開資料から出典つきで集めました。
           </p>
+          <ul className="mt-6 grid max-w-[720px] gap-2 sm:grid-cols-3 lg:max-w-[580px] xl:max-w-[620px]">
+            {[
+              { href: '/guide', title: 'はじめての人へ', body: '市議会は何をしているの？選挙のしくみは？' },
+              { href: '/match', title: '議案で比べる', body: '実際の議案に答えて、考えの近い会派・議員を見る' },
+              { href: '/candidates', title: '立候補予定者', body: '表明している人と、本人が掲げる政策' },
+            ].map((x) => (
+              <li key={x.href}>
+                <Link href={x.href} className="flex h-full flex-col rounded-2xl border-2 border-night bg-white px-4 py-3 hover:bg-sun-tint">
+                  <span className="text-lg font-bold text-key underline underline-offset-4">{x.title}</span>
+                  <span className="mt-0.5 text-sm text-ink-sub">{x.body}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
           <div className="mt-7 flex items-end justify-between gap-4">
             <Countdown />
             <HeroScene className="pointer-events-none -mb-2 w-[120px] min-w-0 shrink min-[420px]:w-[180px] lg:hidden" />
@@ -186,7 +200,7 @@ export default function CouncilTopPage() {
               <VotesArt className="mb-3 h-20 w-auto" />
               <h3 className="text-xl font-bold">議案ごとの賛否</h3>
               <p className="mt-2 text-ink">
-                全会一致にならなかった{bills.length}件の議案・陳情・意見書について、どの会派・議員が賛成し、反対したかを確認できます。
+                全会一致で可決・採択されなかった{bills.length}件の議案・陳情・意見書について、どの会派・議員が賛成し、反対したかを確認できます。
               </p>
               <div className="mt-auto pt-5">
                 <ButtonLink href="/votes">議案ごとの賛否を見る</ButtonLink>
@@ -229,27 +243,6 @@ export default function CouncilTopPage() {
             </ul>
           </div>
         </Section>
-
-        <Link
-          href="/match"
-          className="mt-6 flex flex-col gap-1 rounded-2xl border-2 border-night bg-sea-tint px-5 py-4 hover:bg-sea sm:flex-row sm:items-center sm:justify-between"
-        >
-          <span>
-            <span className="block text-lg font-bold">議案で比べる</span>
-            <span className="block text-sm text-ink-sub">実際に採決された議案に賛成・反対で答えると、各会派・議員の投票とどれだけ同じだったかが分かります。</span>
-          </span>
-          <span className="shrink-0 font-bold text-key underline underline-offset-4">試す</span>
-        </Link>
-        <Link
-          href="/guide"
-          className="my-6 flex flex-col gap-1 rounded-2xl border-2 border-night bg-sun-tint px-5 py-4 hover:bg-sun sm:flex-row sm:items-center sm:justify-between"
-        >
-          <span>
-            <span className="block text-lg font-bold">はじめての人へ：船橋と市議会のしくみ</span>
-            <span className="block text-sm text-ink-sub">船橋の人口や予算、市長と議会の役割、議会の1年、市議選のしくみをまとめました。</span>
-          </span>
-          <span className="shrink-0 font-bold text-key underline underline-offset-4">読む</span>
-        </Link>
 
         <Section title="このサイトの考え方" accent="sun">
           <ul className="max-w-[44em] list-disc space-y-2 pl-5">

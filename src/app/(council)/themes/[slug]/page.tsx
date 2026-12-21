@@ -156,7 +156,7 @@ export default async function ThemePage({ params }: Params) {
           )}
         </Section>
 
-        <Section accent="leaf" title="関わる議案の賛否" note="全会一致にならなかった議案・陳情のうち、件名にこのテーマの言葉が入るものです。">
+        <Section accent="leaf" title="関わる議案の賛否" note="全会一致で可決・採択されなかった議案・陳情のうち、件名にこのテーマの言葉が入るものです。">
           {bills.length === 0 ? (
             <p>このテーマに入る議案はありません。</p>
           ) : (

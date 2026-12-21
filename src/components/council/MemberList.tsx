@@ -54,7 +54,7 @@ type Props = {
 const FIELD = 'h-12 w-full rounded-lg border border-ink-muted bg-white px-3 text-base';
 
 function status(s: CouncilMemberSummary['status2027']) {
-  return s === '不明' ? '—' : s.replace('に立候補予定', '');
+  return s === '不明' ? '未確認' : s.replace('に立候補予定', '');
 }
 
 export default function MemberList({ members, kaihaOrder, sessionsInTerm, themeOptions }: Props) {
