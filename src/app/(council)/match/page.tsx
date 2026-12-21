@@ -7,6 +7,7 @@ import { councilMembers, councilMeta } from '@/data/council';
 import { bills } from '@/data/council/bills';
 import { themes } from '@/data/council/themes';
 import { KAIHA_SEAT_COLORS } from '@/data/council';
+import { dedupeSameTitle, matchCategory, normalizeTitle } from '@/lib/match-select';
 
 export const metadata: Metadata = seo(
   '議案で比べる - 船橋市議会議員選挙 2027',
@@ -22,7 +23,8 @@ export default function MatchPage() {
   const billThemes = new Map<string, string[]>();
   for (const t of themes) for (const s of t.bills) billThemes.set(s, [...(billThemes.get(s) ?? []), t.slug]);
 
-  const data: MatchBill[] = bills.map((b) => {
+  // 撤回の承認は議案の中身への賛否ではないので出さない。年度違いなど同じ件名の議案は1問にまとめる
+  const all: MatchBill[] = bills.filter((b) => b.result !== '撤回承認').map((b) => {
     // 現職議員の投票を、members の並びに合わせた1文字ずつの列にする（y=賛成 n=反対 -=採決に加わらず・当時は議員でない）
     const v = Array<string>(members.length).fill('-');
     const kaiha: Record<string, { y: number; n: number }> = {};
@@ -43,12 +45,15 @@ export default function MatchPage() {
       summary: b.summary,
       result: b.result,
       gap: Math.abs(b.yesCount - b.noCount),
+      cat: matchCategory(b.kind, b.title),
+      nt: normalizeTitle(b.title),
       themes: billThemes.get(b.slug) ?? [],
       v: v.join(''),
       // 会派の態度：全員が同じ側なら y / n、割れていれば s
       k: Object.fromEntries(Object.entries(kaiha).map(([k, c]) => [k, c.n === 0 ? 'y' : c.y === 0 ? 'n' : 's'])),
     };
   });
+  const data = dedupeSameTitle(all);
 
   return (
     <CouncilShell current="match" breadcrumbs={[{ label: 'トップ', href: '/' }, { label: '議案で比べる' }]}>
