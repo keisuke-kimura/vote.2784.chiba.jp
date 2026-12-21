@@ -5,7 +5,7 @@ import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { ButtonLink, Section, ext } from '@/components/council/ui';
 import Countdown from '@/components/council/Countdown';
-import { CandidatesArt, HeroScene, MembersArt, StepArt, ThemeIcon, VotesArt } from '@/components/council/Illustrations';
+import { CandidatesArt, HeroCrowd, HeroTown, MembersArt, StepArt, ThemeIcon, VotesArt } from '@/components/council/Illustrations';
 import { themes } from '@/data/council/themes';
 import { AREA_TINT, areas } from '@/data/council/areas';
 import AreaMap from '@/components/council/AreaMap';
@@ -93,35 +93,43 @@ export default function CouncilTopPage() {
         }}
       />
       <div className="bg-sun">
-        <div className={`${CONTAINER} relative pt-10 pb-12 sm:pt-14 sm:pb-16`}>
-          <HeroScene className="pointer-events-none absolute right-6 top-10 hidden w-[340px] lg:block xl:w-[400px]" />
-          {/* Safari は文節での改行に対応していないため、改行してよい位置を明示する */}
-          <h1 className="text-[30px] min-[380px]:text-[34px] sm:text-[52px] font-bold leading-[1.25] text-ink">
-            <span className="inline-block whitespace-nowrap">船橋市議会議員選挙</span>{' '}
-            <span className="inline-block whitespace-nowrap">2027</span>
-          </h1>
-          <p className="mt-5 max-w-[34em] text-lg leading-[1.8] text-ink">
-            船橋市議選では、70人ほどの立候補者の中から1人を選んで投票します（前回2023年は73人）。だれに入れるかを考える材料を、公開資料から出典つきで集めました。
-          </p>
-          <ul className="mt-6 grid max-w-[720px] gap-2 sm:grid-cols-3 lg:max-w-[580px] xl:max-w-[620px]">
+        <div className={`${CONTAINER} pt-10 sm:pt-14`}>
+          <div className="grid items-center gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] xl:grid-cols-[minmax(0,1fr)_520px]">
+            <div>
+              {/* Safari は文節での改行に対応していないため、改行してよい位置を明示する */}
+              <h1 className="text-[34px] min-[380px]:text-[38px] sm:text-[60px] font-bold leading-[1.15] tracking-[-0.01em] text-ink">
+                <span className="inline-block whitespace-nowrap">船橋市議会</span>
+                <span className="inline-block whitespace-nowrap">議員選挙</span>
+                <span className="mt-1 block text-[64px] min-[380px]:text-[72px] sm:text-[112px] leading-none tracking-[-0.03em] [-webkit-text-stroke:3px_#10265c] text-white [paint-order:stroke_fill] [text-shadow:5px_5px_0_#10265c]">
+                  2027
+                </span>
+              </h1>
+              <p className="mt-6 max-w-[34em] text-lg leading-[1.8] text-ink">
+                船橋市議選では、70人ほどの立候補者の中から1人を選んで投票します（前回2023年は73人）。だれに入れるかを考える材料を、公開資料から出典つきで集めました。
+              </p>
+              <div className="mt-6 inline-block rotate-[-3deg]">
+                <Countdown />
+              </div>
+            </div>
+            <div className="relative mx-auto w-full max-w-[560px]">
+              <HeroCrowd className="w-full" />
+            </div>
+          </div>
+          <ul className="relative z-10 mt-8 grid gap-3 sm:grid-cols-3">
             {[
-              { href: '/guide', title: 'はじめての人へ', body: '市議会は何をしているの？選挙のしくみは？' },
-              { href: '/match', title: '議案で比べる', body: '実際の議案に答えて、考えの近い会派・議員を見る' },
-              { href: '/candidates', title: '立候補予定者', body: '表明している人と、本人が掲げる政策' },
+              { href: '/guide', title: 'はじめての人へ', body: '市議会は何をしているの？選挙のしくみは？', tint: 'bg-sea-tint' },
+              { href: '/match', title: '議案で比べる', body: '実際の議案に答えて、考えの近い会派・議員を見る', tint: 'bg-coral-tint' },
+              { href: '/candidates', title: '立候補予定者', body: '表明している人と、本人が掲げる政策', tint: 'bg-leaf-tint' },
             ].map((x) => (
               <li key={x.href}>
-                <Link href={x.href} className="flex h-full flex-col rounded-2xl border-2 border-night bg-white px-4 py-3 hover:bg-sun-tint">
-                  <span className="text-lg font-bold text-key underline underline-offset-4">{x.title}</span>
-                  <span className="mt-0.5 text-sm text-ink-sub">{x.body}</span>
+                <Link href={x.href} className={`group flex h-full flex-col rounded-2xl border-[3px] border-night ${x.tint} px-5 py-4 shadow-[0_4px_0_#10265c] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[0_1px_0_#10265c]`}>
+                  <span className="text-xl font-bold text-key underline underline-offset-4">{x.title}</span>
+                  <span className="mt-1 text-sm text-ink-sub">{x.body}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-7 flex items-end justify-between gap-4">
-            <Countdown />
-            <HeroScene className="pointer-events-none -mb-2 w-[120px] min-w-0 shrink min-[420px]:w-[180px] lg:hidden" />
-          </div>
-          <dl className="mt-8 grid max-w-[720px] grid-cols-1 rounded-2xl bg-white px-5 py-2 sm:grid-cols-[10em_1fr] sm:px-6">
+          <dl className="mt-8 grid max-w-[720px] border-[3px] border-night grid-cols-1 rounded-2xl bg-white px-5 py-2 sm:grid-cols-[10em_1fr] sm:px-6">
             <dt className="pt-3 text-sm text-ink-sub sm:border-b sm:border-line-weak sm:py-3">投票日</dt>
             <dd className="pb-3 border-b border-line-weak sm:py-3">
               <span className="text-2xl font-bold">{ELECTION_2027.votingDay}</span>
@@ -144,8 +152,8 @@ export default function CouncilTopPage() {
             </dd>
           </dl>
         </div>
+        <HeroTown className="mt-10 block h-[96px] w-full sm:h-[150px]" />
       </div>
-      <div className="h-3 bg-sea" aria-hidden="true" />
 
       <div className={CONTAINER}>
         <Section title="投票日までの流れ" accent="sun" className="pt-12">
