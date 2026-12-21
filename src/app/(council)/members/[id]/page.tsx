@@ -271,7 +271,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
         <Section accent="leaf"
           id="votes"
           title="議決での投票"
-          note="今任期（2023年5月〜2026年11月24日）の、全会一致で可決・採択されなかった議決が対象です。開会中の令和8年第4回定例会は、11月24日の議決分だけ反映しています。請願・陳情への「反対」は、採択に反対したという意味です。"
+          note="今任期（2023年5月〜2026年12月18日）の、全会一致で可決・採択されなかった議決が対象です。2026年12月18日の議決分は、議員ごとの賛否の PDF が未公開のため、議決結果ページの記載から割り出しています。請願・陳情への「反対」は、採択に反対したという意味です。"
         >
           <dl className="grid max-w-[720px] grid-cols-[1fr_auto] border-t border-line text-[15px]">
             {[
