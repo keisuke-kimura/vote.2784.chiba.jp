@@ -364,6 +364,7 @@ def main():
         "kaiha": [{"name": k, "count": v} for k, v in kaiha_counts.most_common()],
         "sessionsInTerm": 12,
         "unanimousCount": sum(1 for r in items if r["全会一致か"] == "全会一致"),
+        "statusCheckedAt": "2026-12-18",  # 現職の2027年の出馬・引退の表明を最後に調べた日（candidates/README.md）
         "votesThrough": max(r["議決日"] for r in items),  # 議決データの最新の議決日
     }
 

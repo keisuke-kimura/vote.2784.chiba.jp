@@ -22,7 +22,7 @@ export default function CouncilMembersPage() {
               定数{councilMeta.seats}、いまの議員は{councilMeta.current}人です（{councilMeta.updatedAt}時点）。
             </p>
             <p className="mt-2 text-sm">
-              「一般質問」は、今任期の定例会{councilMeta.sessionsInTerm}会期のうち一般質問をした会期の数です（2025年の補欠選挙で議員になった人は、在任中の会期のうちの数）。議長・副議長は在任中に一般質問をしないため、少なくなります。「2027年の選挙」は、本人や政党が立候補を公表している場合だけ載せています。
+              「一般質問」は、今任期の定例会{councilMeta.sessionsInTerm}会期のうち一般質問をした会期の数です（2025年の補欠選挙で議員になった人は、在任中の会期のうちの数）。議長・副議長は在任中に一般質問をしないため、少なくなります。「2027年の選挙」の「表明なし」は、{councilMeta.statusCheckedAt}に調べた時点で、立候補するともしないとも、本人や政党の表明が見つからなかったという意味です。立候補しないという意味ではありません。XなどのSNSは十分に調べられていないため、見落としがあるかもしれません。
             </p>
           </>
         }
@@ -32,6 +32,7 @@ export default function CouncilMembersPage() {
           members={councilMembers.map(toSummary)}
           kaihaOrder={councilMeta.kaiha.map((k) => k.name)}
           sessionsInTerm={councilMeta.sessionsInTerm}
+          statusCheckedAt={councilMeta.statusCheckedAt}
           themeOptions={themes.map((t) => ({
             slug: t.slug,
             name: t.name,

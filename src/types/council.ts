@@ -157,6 +157,7 @@ export interface CouncilMeta {
   kaiha: { name: string; count: number }[];
   sessionsInTerm: number;
   unanimousCount: number; // 今任期で全会一致だった議決の件数
+  statusCheckedAt: string; // 現職の2027年の出馬・引退の表明を最後に調べた日
   votesThrough: string; // 議決データの最新の議決日
   themeTopicsTotal: number;
   themeUnclassified: number;

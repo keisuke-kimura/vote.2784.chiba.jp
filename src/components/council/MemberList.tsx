@@ -48,6 +48,7 @@ type Props = {
   members: CouncilMemberSummary[];
   kaihaOrder: string[];
   sessionsInTerm: number;
+  statusCheckedAt: string;
   themeOptions: ThemeOption[];
 };
 
@@ -57,10 +58,10 @@ const rate = (m: CouncilMemberSummary) => (m.questionCount != null && m.question
 const FIELD = 'h-12 w-full rounded-lg border border-ink-muted bg-white px-3 text-base';
 
 function status(s: CouncilMemberSummary['status2027']) {
-  return s === '不明' ? '未確認' : s.replace('に立候補予定', '');
+  return s === '不明' ? '表明なし' : s.replace('に立候補予定', '');
 }
 
-export default function MemberList({ members, kaihaOrder, sessionsInTerm, themeOptions }: Props) {
+export default function MemberList({ members, kaihaOrder, sessionsInTerm, statusCheckedAt, themeOptions }: Props) {
   const [theme, setTheme] = useState('');
   const themeSel = themeOptions.find((t) => t.slug === theme);
   const [kaiha, setKaiha] = useState('');
@@ -217,7 +218,10 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm, themeO
                   よく取り上げたテーマ
                   <span className="block text-xs font-normal text-ink-sub">一般質問の項目数</span>
                 </th>
-                <th scope="col" className="whitespace-nowrap py-2.5 font-bold">2027年の選挙</th>
+                <th scope="col" className="whitespace-nowrap py-2.5 font-bold">
+                  2027年の選挙
+                  <span className="block text-xs font-normal text-ink-sub">{statusCheckedAt}時点</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -276,9 +280,9 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm, themeO
                       </span>
                       <span className="mt-2 flex flex-wrap gap-1.5 text-xs">
                         <span className="rounded-full bg-sea-tint px-2.5 leading-6">一般質問 {m.questionCount ?? '—'}回{m.questionSessions !== sessionsInTerm && `（在任${m.questionSessions}会期中）`}</span>
-                        {m.status2027 !== '不明' && (
-                          <span className="rounded-full bg-sun-tint px-2.5 leading-6">2027年：{status(m.status2027)}</span>
-                        )}
+                        <span className={`rounded-full px-2.5 leading-6 ${m.status2027 === '不明' ? 'bg-surface' : 'bg-sun-tint'}`}>
+                          2027年：{status(m.status2027)}
+                        </span>
                       </span>
                       <span className="mt-2 block">
                         <Themes m={m} sel={themeSel} />
