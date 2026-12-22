@@ -280,7 +280,7 @@ export default function MemberList({ members, kaihaOrder, sessionsInTerm, status
                       </span>
                       <span className="mt-2 flex flex-wrap gap-1.5 text-xs">
                         <span className="rounded-full bg-sea-tint px-2.5 leading-6">一般質問 {m.questionCount ?? '—'}回{m.questionSessions !== sessionsInTerm && `（在任${m.questionSessions}会期中）`}</span>
-                        <span className={`rounded-full px-2.5 leading-6 ${m.status2027 === '不明' ? 'bg-surface' : 'bg-sun-tint'}`}>
+                        <span className={`rounded-full px-2.5 leading-6 ${m.status2027 === '不明' || m.status2027 === '確認中' ? 'bg-surface' : 'bg-sun-tint'}`}>
                           2027年：{status(m.status2027)}
                         </span>
                       </span>

@@ -149,7 +149,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           </div>
         ) : (
           <div className="mt-6 max-w-[720px] rounded-2xl bg-sun-tint px-5 py-4">
-            <p className="font-bold">2027年の選挙：{m.status2027.status === '不明' ? `表明なし（${councilMeta.statusCheckedAt}時点）` : m.status2027.status}</p>
+            <p className="font-bold">2027年の選挙：{m.status2027.status === '不明' ? `表明なし（${councilMeta.statusCheckedAt}時点）` : m.status2027.status === '確認中' ? `確認中（${councilMeta.statusCheckedAt}時点）` : m.status2027.status}</p>
             <p className="mt-1 text-sm text-ink-sub">
               {m.status2027.basis}
               {m.status2027.source && (

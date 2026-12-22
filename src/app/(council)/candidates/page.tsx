@@ -39,7 +39,7 @@ export default function CandidatesPage() {
               '@type': 'Person',
               name: c.name,
               url: `${SITE_URL}${candidatePath(c)}`,
-              ...(c.party ? { affiliation: { '@type': 'Organization', name: c.party } } : {}),
+              ...(c.party && c.party !== '無所属' ? { affiliation: { '@type': 'Organization', name: c.party } } : {}),
               ...(c.links.length ? { sameAs: c.links } : {}),
             },
           })),

@@ -16,7 +16,7 @@
    "https://cdp-japan.jp/election/744"
   ],
   "links": [],
-  "checkedAt": "2026-12-18"
+  "checkedAt": "2026-12-22"
  },
  {
   "id": "m37",
@@ -65,7 +65,7 @@
   "links": [
    "http://urata-hideo.seesaa.net/"
   ],
-  "checkedAt": "2026-12-18"
+  "checkedAt": "2026-12-22"
  },
  {
   "id": "m03",
@@ -86,7 +86,7 @@
   "links": [
    "http://f-toru-okada.com/"
   ],
-  "checkedAt": "2026-12-18"
+  "checkedAt": "2026-12-22"
  },
  {
   "id": "m36",
@@ -184,7 +184,35 @@
   "links": [
    "http://seisaku-makoto.com/"
   ],
-  "checkedAt": "2026-12-18"
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "id": "n05",
+  "name": "そぶあすか",
+  "alias": "蘇武飛鳥",
+  "kana": "そぶ あすか",
+  "kind": "新人",
+  "memberId": null,
+  "party": "無所属",
+  "relation": "",
+  "age": "48歳・1978年生（本人が選挙ドットコムに掲載したプロフィール）",
+  "career": "理学療法士。病院、クリニック、高齢者施設、在宅医療などで勤務。市立夏見台小学校PTA会長、市立船橋中学校PTA役員。2023年市議選に立候補（落選）",
+  "policies": [
+   "学校の支援員・スクールカウンセラーなどの増員、保育士の配置を手厚くする",
+   "民泊の全面廃止を目指す（難しい場合は住宅街での営業制限など）",
+   "医療センターの建て替えに賛成、移転と東葉高速線の新駅に反対（選挙ドットコムの本人プロフィール）"
+  ],
+  "announced": "日付の記載なし（選挙ドットコムの本人プロフィールに「もう一度、市政への挑戦を決めました」と掲載。文中に48歳とあり、2026年6月以降の文とみられる）",
+  "sources": [
+   "https://go2senkyo.com/seijika/189660"
+  ],
+  "links": [
+   "https://twitter.com/sobuasuka",
+   "https://www.instagram.com/surfclav",
+   "https://www.facebook.com/asuka.sobu.5",
+   "https://www.youtube.com/channel/UCpdtHm6VFP_Qc-IDIsyLh1A"
+  ],
+  "checkedAt": "2026-12-22"
  },
  {
   "id": "m05",
@@ -209,7 +237,7 @@
   "links": [
    "http://高橋健太郎.com/"
   ],
-  "checkedAt": "2026-12-18"
+  "checkedAt": "2026-12-22"
  },
  {
   "id": "n01",
@@ -252,13 +280,13 @@
   "policies": [],
   "announced": "",
   "sources": [
-   "https://new-kokumin.jp/wp-content/uploads/2025/11/e21d7f2cdf18f568b6aa1c06c8362023.pdf"
+   "https://new-kokumin.jp/wp-content/uploads/2026/11/a2810875e99631218886541e5b77a931.pdf"
   ],
   "links": [
    "https://ameblo.jp/funabashi-hagihagi/",
    "https://twitter.com/KHagi_Funabashi"
   ],
-  "checkedAt": "2026-12-18"
+  "checkedAt": "2026-12-22"
  },
  {
   "id": "n03",
@@ -303,7 +331,7 @@
   "links": [
    "http://mituhashisaburo.jp/index.html"
   ],
-  "checkedAt": "2026-12-18"
+  "checkedAt": "2026-12-22"
  },
  {
   "id": "n04",

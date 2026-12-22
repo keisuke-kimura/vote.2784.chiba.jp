@@ -132,7 +132,7 @@ export interface CouncilMember {
 }
 
 export interface Status2027 {
-  status: '市議選に立候補予定' | '県議選に立候補予定' | '不明';
+  status: '市議選に立候補予定' | '県議選に立候補予定' | '確認中' | '不明';
   basis: string;
   source: string | null;
 }
