@@ -31,7 +31,7 @@ export default async function CandidatePage({ params }: PageProps) {
   const c = getCandidate(id);
   if (!c) notFound();
 
-  const sameParty = candidates2027.filter((o) => o.party === c.party && o.id !== c.id);
+  const sameParty = c.party === '無所属' ? [] : candidates2027.filter((o) => o.party === c.party && o.id !== c.id);
 
   return (
     <CouncilShell
@@ -48,7 +48,7 @@ export default async function CandidatePage({ params }: PageProps) {
             '@type': 'Person',
             name: c.name,
             alternateName: [c.kana, c.alias].filter(Boolean),
-            ...(c.party ? { affiliation: { '@type': 'Organization', name: c.party } } : {}),
+            ...(c.party && c.party !== '無所属' ? { affiliation: { '@type': 'Organization', name: c.party } } : {}),
             ...(c.links.length ? { sameAs: c.links } : {}),
             description: `2027年の船橋市議会議員選挙の立候補予定者（${c.kind}、${c.party}${c.relation ? `・${c.relation}` : ''}）`,
           },

@@ -351,8 +351,8 @@ def main():
         st = status.get(om["id"], {})
         s27 = st.get("2027年の状況", "不明")
         if s27.startswith("要確認"):
-            # 同一人物か・いつの表明かが確かめきれないものは、サイトでは「不明」として扱う
-            om["status2027"] = {"status": "不明", "basis": "本人・政党による出馬／引退の表明を確認できていない", "source": None}
+            # 手がかりはあるが、同一人物か・いつの表明かを確かめきれないもの。理由と出典を添えて「確認中」と出す
+            om["status2027"] = {"status": "確認中", "basis": st["根拠"], "source": st["出典URL"].split(" ; ")[0]}
         else:
             om["status2027"] = {"status": s27, "basis": st.get("根拠", ""), "source": (st.get("出典URL") or "").split(" ; ")[0] or None}
 
@@ -364,6 +364,7 @@ def main():
         "kaiha": [{"name": k, "count": v} for k, v in kaiha_counts.most_common()],
         "sessionsInTerm": 12,
         "unanimousCount": sum(1 for r in items if r["全会一致か"] == "全会一致"),
+        "statusCheckedAt": "2026-12-18",  # 現職の2027年の出馬・引退の表明を最後に調べた日（candidates/README.md）
         "votesThrough": max(r["議決日"] for r in items),  # 議決データの最新の議決日
     }
 
