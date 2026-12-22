@@ -283,19 +283,24 @@ def main():
     # 政務活動費
     ex = defaultdict(list)
     for r in rows("council/activity-expenses/activity-expenses.csv"):
-        mid = r["members_id"]
-        if not mid or mid not in by_id or "4月分" in r["年度"]:
+        if "4月分" in r["年度"]:  # 前任期の分
             continue
-        ex[mid].append({
-            "year": r["年度"],
-            "unit": r["交付単位"],
-            "granted": to_int(r["交付額(収入済額)"]),
-            "spent": to_int(r["支出額(支出済額合計)"]),
-            "remaining": to_int(r["残額(返還額)"]),
-            "breakdown": r["主な支出項目(金額順・円)"],
-            "note": r["備考"],
-            "source": r["出典URL"],
-        })
+        if r["交付単位"] == "会派":
+            # 会派がまとめて受け取った分（日本共産党）。金額は会派全体のもので、所属議員それぞれのページに出す
+            mids = [m["id"] for m in members if m["会派"] == r["名称"]]
+        else:
+            mids = [r["members_id"]] if r["members_id"] in by_id else []
+        for mid in mids:
+            ex[mid].append({
+                "year": r["年度"],
+                "unit": r["交付単位"],
+                "granted": to_int(r["交付額(収入済額)"]),
+                "spent": to_int(r["支出額(支出済額合計)"]),
+                "remaining": to_int(r["残額(返還額)"]),
+                "breakdown": r["主な支出項目(金額順・円)"],
+                "note": r["備考"],
+                "source": r["出典URL"],
+            })
 
     out_members = []
     for m in members:

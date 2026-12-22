@@ -56,6 +56,12 @@ export default async function CouncilMemberPage({ params }: PageProps) {
   const breakdown = voteBreakdown(m.id);
   const hasActivities = p.activities.length > 0 || p.news.length > 0;
   const candidacy = candidateForMember(m.id);
+  const byKaiha = m.expenses.some((e) => e.unit === '会派');
+  // 一部の年度だけ報告書がない議員（補欠選挙で途中から議員になった人の、就任前の年度は除く）
+  const missingYears =
+    m.expenses.length > 0 && !m.election?.label.includes('補欠')
+      ? [...new Set(councilMembers.flatMap((o) => o.expenses.map((e) => e.year)))].filter((y) => !m.expenses.some((e) => e.year === y))
+      : [];
 
   const toc: [string, string][] = [
     ['policies', '本人が掲げる政策'],
@@ -328,8 +334,18 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           title="政務活動費"
           note="手書きの収支報告書（スキャン画像）を読み取ったもので、読み違いがあるかもしれません。正確な金額は原本で確認してください。"
         >
+          {byKaiha && (
+            <p className="mb-4 rounded-xl bg-notice px-4 py-3 text-[15px]">
+              {m.kaiha}は、議員ごとではなく会派でまとめて交付を受けています。<strong>下の金額は会派全体（5人分）のもので、{m.name}議員1人の金額ではありません。</strong>
+            </p>
+          )}
+          {missingYears.length > 0 && (
+            <p className="mb-4 text-[15px]">
+              {missingYears.join('、')}は、市議会のサイトに収支報告書が載っていません。市議会の説明では、交付を申請していない議員の分は掲載されません。
+            </p>
+          )}
           {m.expenses.length === 0 ? (
-            <p className="text-ink-sub">収支報告書は掲載されていません（交付を申請していない場合は掲載されません）。</p>
+            <p className="text-ink-sub">令和5〜7年度のどの年度にも、市議会のサイトに収支報告書が載っていません。市議会の説明では、交付を申請していない議員の分は掲載されません。</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[600px] border-collapse text-[15px]">
@@ -338,8 +354,8 @@ export default async function CouncilMemberPage({ params }: PageProps) {
                     <th scope="col" className={TH}>年度</th>
                     <th scope="col" className={`${TH} text-right`}>交付額</th>
                     <th scope="col" className={`${TH} text-right`}>支出額</th>
-                    <th scope="col" className={`${TH} text-right`}>残額</th>
-                    <th scope="col" className={TH}>主な支出</th>
+                    <th scope="col" className={`${TH} whitespace-nowrap text-right`}>残額</th>
+                    <th scope="col" className={`${TH} min-w-[280px]`}>主な支出</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -349,7 +365,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
                         <a href={e.source} {...ext} className="link">
                           {e.year}
                         </a>
-                        {e.unit === '会派' && <span className="block text-sm text-ink-sub">会派として交付</span>}
+                        {e.unit === '会派' && <span className="block text-sm text-ink-sub">会派全体の額</span>}
                       </th>
                       <td className={`${TD} text-right tabular-nums whitespace-nowrap`}>{yen(e.granted)}</td>
                       <td className={`${TD} text-right tabular-nums whitespace-nowrap`}>{yen(e.spent)}</td>
