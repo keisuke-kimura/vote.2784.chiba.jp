@@ -135,6 +135,7 @@ export interface Status2027 {
   status: '市議選に立候補予定' | '県議選に立候補予定' | '確認中' | '不明';
   basis: string;
   source: string | null;
+  checkedAt?: string; // 「確認中」の人だけ。その手がかりを確かめた日
 }
 
 /** 一覧ページ（クライアント）に渡す軽量版 */
