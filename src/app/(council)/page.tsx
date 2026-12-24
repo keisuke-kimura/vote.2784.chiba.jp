@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE_NAME, SITE_URL, seo } from '@/lib/seo';
+import UpdateList from '@/components/council/UpdateList';
+import { formatDate, updatesByDate } from '@/data/council/updates';
 import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
@@ -64,6 +66,9 @@ function SeatChart() {
     </figure>
   );
 }
+
+// 最後に更新した日の分だけをトップに出す
+const [latestDate, latestUpdates] = updatesByDate()[0];
 
 export default function CouncilTopPage() {
   return (
@@ -250,6 +255,18 @@ export default function CouncilTopPage() {
               ))}
             </ul>
           </div>
+        </Section>
+
+        <Section title="最近の更新" accent="coral">
+          <p className="mb-3 font-bold">
+            <time dateTime={latestDate}>{formatDate(latestDate)}</time>
+          </p>
+          <UpdateList items={latestUpdates} />
+          <p className="mt-5">
+            <Link href="/updates" className="link font-bold">
+              これまでの更新履歴を見る
+            </Link>
+          </p>
         </Section>
 
         <Section title="このサイトの考え方" accent="sun">

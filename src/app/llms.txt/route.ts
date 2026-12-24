@@ -4,6 +4,7 @@ import { candidatePath, candidates2027 } from '@/data/council/candidates';
 import { themes } from '@/data/council/themes';
 import { areas } from '@/data/council/areas';
 import { bills } from '@/data/council/bills';
+import { siteUpdates } from '@/data/council/updates';
 
 export const dynamic = 'force-static';
 
@@ -33,6 +34,7 @@ export function GET() {
     `- [船橋と市議会のしくみ](${u('/guide')})：船橋市の人口・予算、市長と市議会の役割、議会の1年、会派、陳情・請願、市議選のしくみ、議員の報酬、よくある質問`,
     `- [議案で比べる](${u('/match')})：実際に採決された議案に賛成・反対で答え、各会派・現職議員の投票との一致数を見る（答えは端末内だけで計算）`,
     `- [このサイトについて](${u('/about')})：データの集め方、AIの使い方、注意点`,
+    `- [更新履歴](${u('/updates')})：情報の追加・訂正・機能の変更の記録（最新 ${siteUpdates[0].date}）`,
     `- [2025年 船橋市長選挙の結果](${u('/archive/mayor-2025')})`,
     '',
     '## 現職議員のページ',

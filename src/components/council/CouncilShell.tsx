@@ -128,6 +128,11 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
               </Link>
             </li>
             <li>
+              <Link href="/updates" className="font-bold text-white underline underline-offset-4 hover:text-sun">
+                更新履歴
+              </Link>
+            </li>
+            <li>
               <Link href="/archive/mayor-2025" className="font-bold text-white underline underline-offset-4 hover:text-sun">
                 2025年 船橋市長選挙の結果
               </Link>
