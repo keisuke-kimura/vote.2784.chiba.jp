@@ -4,6 +4,7 @@ import { councilMembers, councilMeta } from '@/data/council';
 import { bills } from '@/data/council/bills';
 import { themes } from '@/data/council/themes';
 import { areas } from '@/data/council/areas';
+import { siteUpdates } from '@/data/council/updates';
 import { candidateForMember, candidates2027, candidatesWithPage } from '@/data/council/candidates';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -28,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/guide', 0.8),
     page('/match', 0.7),
     page('/about', 0.5),
+    page('/updates', 0.4, new Date(siteUpdates[0].date)),
     ...candidatesWithPage.map((c) => page(`/candidates/${c.id}`, 0.8, new Date(c.checkedAt))),
     ...councilMembers.map((m) => {
       // 立候補予定者の欄がある議員ページは、その確認日のほうが新しければそちらを使う
