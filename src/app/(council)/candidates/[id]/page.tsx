@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SITE_URL, seo } from '@/lib/seo';
+import { personImage } from '@/lib/personImage';
 import JsonLd from '@/components/JsonLd';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { ButtonLink, Section, ext } from '@/components/council/ui';
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return seo(
     `${c.name}（${c.kind}・${c.party}）- 船橋市議選 2027 立候補予定者`,
     `2027年の船橋市議会議員選挙に立候補を予定している${c.name}さん（${c.kind}、${c.party}）の、立候補の状況、訴えている政策、経歴、本人の発信を出典つきでまとめています。`,
+    personImage(c.id, `${c.name}（${c.kind}・船橋市議選 立候補予定者、${c.party}）`),
   );
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_URL, seo } from '@/lib/seo';
+import { personImage } from '@/lib/personImage';
 import JsonLd from '@/components/JsonLd';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return seo(
     `${m.name}（${m.kaiha}）- 船橋市議会議員 | 船橋市議会議員選挙 2027`,
     `船橋市議会議員 ${m.name}（${m.kaiha}、${m.term}期）の経歴、一般質問、議決での投票、政務活動費をまとめています。`,
+    personImage(m.id, `${m.name}（現職・船橋市議会議員、会派：${m.kaiha}）`),
   );
 }
 
