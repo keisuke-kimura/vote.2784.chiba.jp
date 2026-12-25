@@ -5,6 +5,7 @@ import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { PageHeader, Section, ext } from '@/components/council/ui';
 import { candidatePath, candidates2027, host } from '@/data/council/candidates';
 import { ELECTION_2027 } from '@/data/council';
+import CandidateFilter from '@/components/council/CandidateFilter';
 import JsonLd from '@/components/JsonLd';
 import { SITE_URL } from '@/lib/seo';
 
@@ -78,9 +79,16 @@ export default function CandidatesPage() {
         {list.length === 0 ? (
           <p className="rounded-2xl bg-surface p-6">いま確認できている立候補予定者はいません。</p>
         ) : (
-          <ul className="grid gap-4 md:grid-cols-2">
-            {list.map((c) => (
-              <li key={c.name} className="flex flex-col rounded-2xl border border-line p-5 sm:p-6">
+          <CandidateFilter
+            items={list.map((c) => ({
+              id: c.id,
+              name: c.name,
+              alias: c.alias,
+              kana: c.kana,
+              kind: c.kind,
+              party: c.party,
+              card: (
+                <>
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <span className="block text-xs text-ink-sub">{c.kana}</span>
@@ -166,9 +174,10 @@ export default function CandidatesPage() {
                     ))}
                   </p>
                 </div>
-              </li>
-            ))}
-          </ul>
+                </>
+              ),
+            }))}
+          />
         )}
 
         <Section accent="leaf" title="このページについて" className="mt-8">

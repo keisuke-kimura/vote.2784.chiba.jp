@@ -107,22 +107,21 @@ export default async function CandidatePage({ params }: PageProps) {
           )}
         </Section>
 
-        <Section accent="leaf" id="council" title="議会での記録">
-          <p>
-            {c.kind === '新人'
-              ? '新人のため、船橋市議会での議案への賛否や一般質問の記録はありません。'
-              : '今の任期（2023年5月から）の船橋市議会の記録はありません。'}
-          </p>
-          <p className="mt-2">
-            いまの議員がどの議案に賛成・反対したかは、「議案で比べる」で自分の考えと並べて見られます。同じ党の議員が議会にいる場合は、その議員の投票も参考になります。
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <ButtonLink href="/match">議案で比べる</ButtonLink>
-            <ButtonLink href="/members" variant="secondary">
-              議員一覧
-            </ButtonLink>
-          </div>
-        </Section>
+        {/* 新人には議会での記録がないので出さない */}
+        {c.kind !== '新人' && (
+          <Section accent="leaf" id="council" title="議会での記録">
+            <p>今の任期（2023年5月から）の船橋市議会の記録はありません。</p>
+            <p className="mt-2">
+              いまの議員がどの議案に賛成・反対したかは、「議案で比べる」で自分の考えと並べて見られます。
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <ButtonLink href="/match">議案で比べる</ButtonLink>
+              <ButtonLink href="/members" variant="secondary">
+                議員一覧
+              </ButtonLink>
+            </div>
+          </Section>
+        )}
 
         <Section accent="sea" id="sources" title="出典" note={`確認した日：${c.checkedAt}`}>
           <ol className="space-y-1.5 text-sm">
