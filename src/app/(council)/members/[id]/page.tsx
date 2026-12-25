@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
+import QuestionList from '@/components/council/QuestionList';
 import { CitedList } from '@/components/council/CitedText';
 import { KaihaDot, Section, VoteTag, ext } from '@/components/council/ui';
 import { ThemeIcon } from '@/components/council/Illustrations';
@@ -239,7 +240,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           title={`一般質問（${asked.length}回）`}
           note={
             <>
-              一般質問主意通告書に書かれた大項目です。実際のやりとりは会議録で確認してください。
+              項目は、一般質問主意通告書に書かれた大項目です。「質問と市の答え」は、市議会の広報紙「ふなばし市議会だより」の記事をもとに、AIを使ってこのサイトで短くまとめました。載っているのは質問の一部です。令和8年第4回の分は、市議会だよりが出てから加えます。実際のやりとりは会議録で確認してください。
               {gq.themes && gq.themes !== '—' && <>主なテーマ：{gq.themes}（キーワードによる機械的な分類）</>}
             </>
           }
@@ -247,43 +248,7 @@ export default async function CouncilMemberPage({ params }: PageProps) {
           {gq.list.length === 0 ? (
             <p className="text-ink-sub">今任期の一般質問はありません。</p>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-[15px]">
-                <thead>
-                  <tr className="border-y border-ink">
-                    <th scope="col" className={`${TH} w-[9em]`}>会期</th>
-                    <th scope="col" className={`${TH} w-[7em]`}>質問日</th>
-                    <th scope="col" className={TH}>質問の項目</th>
-                    <th scope="col" className={`${TH} w-[5em]`}>出典</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {gq.list.map((q) => (
-                    <tr key={q.session + q.date} className="border-b border-line">
-                      <th scope="row" className={`${TD} text-left font-normal whitespace-nowrap`}>
-                        {sessionLabel(q.session)}
-                      </th>
-                      <td className={`${TD} whitespace-nowrap tabular-nums`}>
-                        {q.date ? q.date.replaceAll('-', '/') : '—'}
-                        {q.cancelled && <span className="block text-sm text-ink-sub">取りやめ</span>}
-                      </td>
-                      <td className={TD}>
-                        <ul className="list-disc pl-4 marker:text-ink-muted">
-                          {q.topics.map((t, i) => (
-                            <li key={i}>{t}</li>
-                          ))}
-                        </ul>
-                      </td>
-                      <td className={TD}>
-                        <a href={q.source} {...ext} className="link text-sm">
-                          通告書
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <QuestionList list={gq.list} sessionLabel={sessionLabel} />
           )}
         </Section>
 

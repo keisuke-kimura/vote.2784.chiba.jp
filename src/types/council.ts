@@ -31,6 +31,13 @@ export interface GeneralQuestion {
   topics: string[];
   cancelled: boolean;
   source: string;
+  digest?: QuestionDigest; // 市議会だよりをもとにした、質問と市の答えの要旨（まとめた会期だけ）
+}
+
+export interface QuestionDigest {
+  issue: number; // 市議会だよりの号
+  url: string;
+  items: { title: string; question: string; answer: string; page: number }[]; // 空なら市議会だよりに掲載なし
 }
 
 export interface MemberVote {

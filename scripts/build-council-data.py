@@ -184,6 +184,23 @@ def main():
     el2025 = {r["members_id"]: r for r in rows("elections/2025-by-election.csv") if r.get("members_id")}
 
     # 一般質問
+    # 市議会だよりをもとにした、質問と市の答えの要旨。号を足したら DAYORI にも足す
+    DAYORI = {
+        s: (n, f"https://www.city.funabashi.lg.jp/assembly/012/p079413_d/fil/{n}_{s.replace('-', '_')}.pdf")
+        for s, n in {
+            "R8-3": 269, "R8-2": 268, "R7-4": 266, "R7-3": 265, "R7-2": 264, "R6-4": 262,
+            "R6-3": 261, "R6-2": 260, "R5-4": 258, "R5-3": 257, "R5-2": 256,
+        }.items()
+    }
+    names = {m["id"]: m["氏名"] for m in members}
+    digests = defaultdict(list)
+    for r in rows("council/question-summaries/question-summaries.csv"):
+        if names.get(r["議員ID"]) != r["氏名"] or r["会期"] not in DAYORI:
+            raise SystemExit(f"question-summaries.csv: 議員か会期が合いません：{r['会期']} {r['議員ID']} {r['氏名']}")
+        digests[r["会期"], r["議員ID"]].append({
+            "title": r["項目"], "question": r["質問の要旨"], "answer": r["市の答えの要旨"], "page": int(r["市議会だよりのページ"]),
+        })
+
     gq = defaultdict(list)
     for r in rows("council/general-questions/general-questions.csv"):
         if r["議員id"] not in by_id:
@@ -197,6 +214,11 @@ def main():
             "cancelled": cancelled,
             "source": r["出典URL"],
         })
+        if r["会期"] in DAYORI and not cancelled:
+            issue, url = DAYORI[r["会期"]]
+            gq[r["議員id"]][-1]["digest"] = {"issue": issue, "url": url, "items": digests.pop((r["会期"], r["議員id"]), [])}
+    if digests:
+        raise SystemExit(f"question-summaries.csv: 一般質問の記録がない人の要旨があります：{list(digests)}")
     gq_summary = {r["議員id"]: r for r in rows("council/general-questions/summary-by-member.csv")}
 
     # 議決

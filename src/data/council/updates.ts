@@ -10,6 +10,7 @@ export interface SiteUpdate {
 }
 
 export const siteUpdates: SiteUpdate[] = [
+  { date: '2026-12-25', kind: '情報', text: '議員ページの一般質問に、何を聞き、市がどう答えたかの短いまとめを付けました（令和5年第2回〜令和8年第3回の11会期分）。', href: '/members' },
   { date: '2026-12-25', kind: '機能', text: '立候補予定者を、名前、新人・現職、政党で絞り込めるようにしました。', href: '/candidates' },
   { date: '2026-12-25', kind: '情報', text: '公明党の公認候補9人の根拠を、9人全員の名前が載った一覧に差し替えました。', href: '/candidates' },
   { date: '2026-12-25', kind: '情報', text: '鈴木いくおさんの2027年の選挙を「確認中」から「表明なし」に変え、分かっていることを書きました。', href: '/members/m19' },

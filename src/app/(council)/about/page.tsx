@@ -19,7 +19,7 @@ const SOURCES: { title: string; body: React.ReactNode; href: string; hrefLabel: 
   },
   {
     title: '一般質問',
-    body: `今任期の定例会${councilMeta.sessionsInTerm}会期の「一般質問主意通告書」から、質問日と大項目を整理しています。実際のやりとりは会議録で確認してください。`,
+    body: `今任期の定例会${councilMeta.sessionsInTerm}会期の「一般質問主意通告書」から、質問日と大項目を整理しています。「質問と市の答え」は、市議会の広報紙「ふなばし市議会だより」の記事をもとに、AIを使って短くまとめ、紙面と照合したものです。質問の一部だけで、発言そのものではありません。実際のやりとりは会議録で確認してください。`,
     href: 'https://www.city.funabashi.lg.jp/assembly/012/p013787.html',
     hrefLabel: '船橋市議会 定例会及び臨時会',
   },
