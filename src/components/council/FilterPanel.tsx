@@ -8,12 +8,14 @@ export default function FilterPanel({
   active,
   onClear,
   tint,
+  cols = 'sm:grid-cols-2 lg:grid-cols-4',
   children,
 }: {
   label: string;
   active: string[];
   onClear: () => void;
   tint: string;
+  cols?: string; // 項目の数に合わせた列の数
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -48,7 +50,7 @@ export default function FilterPanel({
           </button>
         )}
       </div>
-      <div id={id} hidden={!open} className="grid gap-3 border-t border-white/80 p-4 sm:grid-cols-2 sm:gap-4 sm:p-6 lg:grid-cols-4">
+      <div id={id} hidden={!open} className={`grid gap-3 border-t border-white/80 p-4 sm:gap-4 sm:p-6 ${cols}`}>
         {children}
       </div>
     </div>
