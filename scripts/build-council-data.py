@@ -185,7 +185,13 @@ def main():
 
     # 一般質問
     # 市議会だよりをもとにした、質問と市の答えの要旨。号を足したら DAYORI にも足す
-    DAYORI = {"R8-3": (269, "https://www.city.funabashi.lg.jp/assembly/012/p079413_d/fil/269_R8_3.pdf")}
+    DAYORI = {
+        s: (n, f"https://www.city.funabashi.lg.jp/assembly/012/p079413_d/fil/{n}_{s.replace('-', '_')}.pdf")
+        for s, n in {
+            "R8-3": 269, "R8-2": 268, "R7-4": 266, "R7-3": 265, "R7-2": 264, "R6-4": 262,
+            "R6-3": 261, "R6-2": 260, "R5-4": 258, "R5-3": 257, "R5-2": 256,
+        }.items()
+    }
     names = {m["id"]: m["氏名"] for m in members}
     digests = defaultdict(list)
     for r in rows("council/question-summaries/question-summaries.csv"):

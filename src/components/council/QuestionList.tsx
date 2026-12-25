@@ -4,12 +4,12 @@ import type { GeneralQuestion } from '@/types/council';
 
 const LABEL = 'text-sm font-bold leading-7';
 
-function Digest({ q }: { q: GeneralQuestion }) {
+function Digest({ q, open }: { q: GeneralQuestion; open: boolean }) {
   const d = q.digest;
   if (!d) return null;
   if (d.items.length === 0) return <p className="mt-3 text-sm text-ink-sub">市議会だより（{d.issue}号）に、この質問の掲載はありません。</p>;
   return (
-    <details open className="group mt-4 rounded-2xl bg-sea-tint">
+    <details open={open} className="group mt-4 rounded-2xl bg-sea-tint">
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 py-2 font-bold text-key [&::-webkit-details-marker]:hidden">
         <svg viewBox="0 0 20 20" className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true">
           <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -39,6 +39,7 @@ function Digest({ q }: { q: GeneralQuestion }) {
 }
 
 export default function QuestionList({ list, sessionLabel }: { list: GeneralQuestion[]; sessionLabel: (s: string) => string }) {
+  const latest = list.find((q) => q.digest?.items.length); // 長くなりすぎないよう、いちばん新しい会期だけ開いておく
   return (
     <ul className="border-t border-line">
       {list.map((q) => (
@@ -61,7 +62,7 @@ export default function QuestionList({ list, sessionLabel }: { list: GeneralQues
                 <li key={i}>{t}</li>
               ))}
             </ul>
-            <Digest q={q} />
+            <Digest q={q} open={q === latest} />
           </div>
         </li>
       ))}
