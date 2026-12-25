@@ -30,7 +30,7 @@ function SeatChart() {
       <div
         role="img"
         aria-label={`定数${councilMeta.seats}のうち、${summary}${vacancies ? `、欠員${vacancies}` : ''}`}
-        className="grid grid-cols-10 gap-1 sm:gap-1.5 max-w-[560px]"
+        className="grid grid-cols-10 gap-1 sm:gap-1.5 max-w-[560px] md:max-w-none md:grid-cols-25 lg:gap-2"
       >
         {seats.map((k, i) => (
           <span
@@ -41,7 +41,7 @@ function SeatChart() {
         ))}
       </div>
       <figcaption className="mt-5">
-        <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-2 max-w-[640px] text-[15px]">
+        <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-2 max-w-[640px] md:max-w-none lg:gap-x-12 text-[15px]">
           {councilMeta.kaiha.map((k) => (
             <li key={k.name} className="flex items-center gap-2.5 border-b border-line-weak pb-1.5">
               <span className="size-3.5 shrink-0 rounded-full" style={{ backgroundColor: KAIHA_SEAT_COLORS[k.name] }} aria-hidden="true" />
