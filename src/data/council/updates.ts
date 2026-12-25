@@ -10,6 +10,8 @@ export interface SiteUpdate {
 }
 
 export const siteUpdates: SiteUpdate[] = [
+  { date: '2026-12-25', kind: '情報', text: '公明党の公認候補9人の根拠を、9人全員の名前が載った一覧に差し替えました。', href: '/candidates' },
+  { date: '2026-12-25', kind: '情報', text: '鈴木いくおさんの2027年の選挙を「確認中」から「表明なし」に変え、分かっていることを書きました。', href: '/members/m19' },
   { date: '2026-12-24', kind: '情報', text: '立候補予定者に、公明党の公認候補9人（現職8人、新人の横田豊子さん）を追加しました。', href: '/candidates' },
   { date: '2026-12-24', kind: '情報', text: '林としのりさんの2027年の選挙を、報道をもとに「県議選に立候補予定」に変えました。', href: '/members/m23' },
   { date: '2026-12-24', kind: '情報', text: '鈴木いくおさんの2027年の選挙を「確認中」に変え、理由を載せました。', href: '/members/m19' },

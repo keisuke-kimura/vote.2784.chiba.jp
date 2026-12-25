@@ -351,6 +351,7 @@ def main():
             "profile": parse_profile(m["氏名"]),
         })
 
+    STATUS_CHECKED_AT = "2026-12-18"  # 現職全体の出馬・引退の表明を最後に調べた日
     status = {r["id"]: r for r in rows("members/status-2027.csv")}
     for om in out_members:
         st = status.get(om["id"], {})
@@ -360,6 +361,9 @@ def main():
             om["status2027"] = {"status": "確認中", "basis": st["根拠"], "source": st["出典URL"].split(" ; ")[0], "checkedAt": st["確認日"]}
         else:
             om["status2027"] = {"status": s27, "basis": st.get("根拠", ""), "source": (st.get("出典URL") or "").split(" ; ")[0] or None}
+            # 全体の調査日より後に個別に調べ直した人は、その日付を出す
+            if s27 == "不明" and st.get("確認日", "") > STATUS_CHECKED_AT:
+                om["status2027"]["checkedAt"] = st["確認日"]
 
     kaiha_counts = Counter(m["会派"] for m in members)
     meta = {
@@ -369,7 +373,7 @@ def main():
         "kaiha": [{"name": k, "count": v} for k, v in kaiha_counts.most_common()],
         "sessionsInTerm": 12,
         "unanimousCount": sum(1 for r in items if r["全会一致か"] == "全会一致"),
-        "statusCheckedAt": "2026-12-18",  # 現職の2027年の出馬・引退の表明を最後に調べた日（candidates/README.md）
+        "statusCheckedAt": STATUS_CHECKED_AT,  # 現職の2027年の出馬・引退の表明を最後に調べた日（candidates/README.md）
         "votesThrough": max(r["議決日"] for r in items),  # 議決データの最新の議決日
     }
 
