@@ -123,6 +123,11 @@ export default function CouncilShell({ current, breadcrumbs, children }: Props) 
               </Link>
             </li>
             <li>
+              <Link href="/elections" className="font-bold text-white underline underline-offset-4 hover:text-sun">
+                過去の選挙結果
+              </Link>
+            </li>
+            <li>
               <Link href="/about" className="font-bold text-white underline underline-offset-4 hover:text-sun">
                 このサイトについて
               </Link>

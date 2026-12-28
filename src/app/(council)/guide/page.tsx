@@ -367,6 +367,13 @@ export default function GuidePage() {
               を使えます。
             </li>
             <li>投票率は2007年の42%から下がり、2023年は有権者のおよそ3人に1人が投票しました。</li>
+            <li>
+              全候補者の得票や、もっと前の投票率は
+              <Link href="/elections" className="link">
+                過去の選挙結果
+              </Link>
+              で見られます。
+            </li>
           </ul>
           <p className="mt-3 text-sm text-ink-sub">
             出典：<Src href={SRC.result2023}>2023年 船橋市議会議員一般選挙 開票結果</Src>、<Src href={SRC.turnoutHistory}>議会の概要 Ⅺ 選挙</Src>、

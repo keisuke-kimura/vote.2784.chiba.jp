@@ -1,0 +1,3246 @@
+{
+ "history": [
+  {
+   "general": true,
+   "date": "1937-05-25",
+   "seats": 30,
+   "candidates": 49,
+   "voters": 8007,
+   "turnout": 83.82
+  },
+  {
+   "general": true,
+   "date": "1942-06-01",
+   "seats": 36,
+   "candidates": 66,
+   "voters": 9288,
+   "turnout": 84.44
+  },
+  {
+   "general": true,
+   "date": "1947-04-30",
+   "seats": 36,
+   "candidates": 66,
+   "voters": 38259,
+   "turnout": 75.4
+  },
+  {
+   "general": true,
+   "date": "1951-04-23",
+   "seats": 28,
+   "candidates": 66,
+   "voters": 44965,
+   "turnout": 83.92
+  },
+  {
+   "general": false,
+   "date": "1953-08-25",
+   "seats": 4,
+   "candidates": 11,
+   "voters": 7667,
+   "turnout": 72.68
+  },
+  {
+   "general": false,
+   "date": "1954-04-16",
+   "seats": 2,
+   "candidates": 4,
+   "voters": 2237,
+   "turnout": 88.82
+  },
+  {
+   "general": true,
+   "date": "1955-04-30",
+   "seats": 34,
+   "candidates": 61,
+   "voters": 63126,
+   "turnout": 76.96
+  },
+  {
+   "general": true,
+   "date": "1959-04-30",
+   "seats": 34,
+   "candidates": 57,
+   "voters": 73085,
+   "turnout": 80.2
+  },
+  {
+   "general": true,
+   "date": "1963-04-30",
+   "seats": 36,
+   "candidates": 49,
+   "voters": 109011,
+   "turnout": 66.0
+  },
+  {
+   "general": true,
+   "date": "1967-04-28",
+   "seats": 44,
+   "candidates": 51,
+   "voters": 149424,
+   "turnout": 62.11
+  },
+  {
+   "general": true,
+   "date": "1971-04-25",
+   "seats": 48,
+   "candidates": 61,
+   "voters": 217731,
+   "turnout": 61.08
+  },
+  {
+   "general": true,
+   "date": "1975-04-27",
+   "seats": 48,
+   "candidates": 64,
+   "voters": 258780,
+   "turnout": 64.82
+  },
+  {
+   "general": true,
+   "date": "1979-04-22",
+   "seats": 52,
+   "candidates": 63,
+   "voters": 290253,
+   "turnout": 63.1
+  },
+  {
+   "general": false,
+   "date": "1981-07-19",
+   "seats": 4,
+   "candidates": 5,
+   "voters": 310975,
+   "turnout": 30.18
+  },
+  {
+   "general": true,
+   "date": "1983-04-24",
+   "seats": 52,
+   "candidates": 76,
+   "voters": 319661,
+   "turnout": 59.9
+  },
+  {
+   "general": true,
+   "date": "1987-04-26",
+   "seats": 52,
+   "candidates": 62,
+   "voters": 345948,
+   "turnout": 52.73
+  },
+  {
+   "general": false,
+   "date": "1989-06-18",
+   "seats": 1,
+   "candidates": 4,
+   "voters": 366859,
+   "turnout": 47.37
+  },
+  {
+   "general": true,
+   "date": "1991-04-21",
+   "seats": 52,
+   "candidates": 68,
+   "voters": 381056,
+   "turnout": 51.11
+  },
+  {
+   "general": true,
+   "date": "1995-04-23",
+   "seats": 52,
+   "candidates": 57,
+   "voters": 407603,
+   "turnout": 39.28
+  },
+  {
+   "general": false,
+   "date": "1997-06-22",
+   "seats": 1,
+   "candidates": 4,
+   "voters": 420174,
+   "turnout": 41.06
+  },
+  {
+   "general": true,
+   "date": "1999-04-25",
+   "seats": 50,
+   "candidates": 78,
+   "voters": 428331,
+   "turnout": 45.03
+  },
+  {
+   "general": false,
+   "date": "2001-06-24",
+   "seats": 3,
+   "candidates": 4,
+   "voters": 436596,
+   "turnout": 36.3
+  },
+  {
+   "general": true,
+   "date": "2003-04-27",
+   "seats": 50,
+   "candidates": 64,
+   "voters": 444946,
+   "turnout": 38.18
+  },
+  {
+   "general": true,
+   "date": "2007-04-22",
+   "seats": 50,
+   "candidates": 66,
+   "voters": 461895,
+   "turnout": 42.32
+  },
+  {
+   "general": true,
+   "date": "2011-04-24",
+   "seats": 50,
+   "candidates": 64,
+   "voters": 484006,
+   "turnout": 38.07
+  },
+  {
+   "general": true,
+   "date": "2015-04-26",
+   "seats": 50,
+   "candidates": 73,
+   "voters": 491791,
+   "turnout": 37.16
+  },
+  {
+   "general": false,
+   "date": "2017-06-18",
+   "seats": 1,
+   "candidates": 6,
+   "voters": 508344,
+   "turnout": 28.08
+  },
+  {
+   "general": true,
+   "date": "2019-04-21",
+   "seats": 50,
+   "candidates": 60,
+   "voters": 514763,
+   "turnout": 34.34
+  },
+  {
+   "general": false,
+   "date": "2021-06-20",
+   "seats": 1,
+   "candidates": 11,
+   "voters": 521228,
+   "turnout": 28.86
+  },
+  {
+   "general": true,
+   "date": "2023-04-23",
+   "seats": 50,
+   "candidates": 73,
+   "voters": 524662,
+   "turnout": 34.73
+  },
+  {
+   "general": false,
+   "date": "2025-06-22",
+   "seats": 1,
+   "candidates": 9,
+   "voters": 527308,
+   "turnout": 34.26
+  }
+ ],
+ "elections": [
+  {
+   "year": 2025,
+   "general": false,
+   "date": "2025-06-22",
+   "seats": 1,
+   "candidates": 9,
+   "voters": 527308,
+   "turnout": 34.26,
+   "source": "https://www.city.funabashi.lg.jp/shisei/senkyo/007/p137784.html",
+   "results": [
+    {
+     "rank": 1,
+     "name": "大沢 たかのり",
+     "party": "",
+     "votes": 31124.0,
+     "won": true,
+     "person": "m01"
+    },
+    {
+     "rank": 2,
+     "name": "坂井 ようすけ",
+     "party": "",
+     "votes": 23976.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 3,
+     "name": "林 しょうた",
+     "party": "",
+     "votes": 23408.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 4,
+     "name": "左近 りょう",
+     "party": "",
+     "votes": 22904.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 5,
+     "name": "大谷 みつこ",
+     "party": "",
+     "votes": 22097.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 6,
+     "name": "小川 まなぶ",
+     "party": "",
+     "votes": 19828.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 7,
+     "name": "増田 こういち",
+     "party": "",
+     "votes": 9023.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 8,
+     "name": "藤澤 将和",
+     "party": "",
+     "votes": 4449.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 9,
+     "name": "宗 寿人",
+     "party": "",
+     "votes": 3848.0,
+     "won": false,
+     "person": ""
+    }
+   ]
+  },
+  {
+   "year": 2023,
+   "general": true,
+   "date": "2023-04-23",
+   "seats": 50,
+   "candidates": 73,
+   "voters": 524662,
+   "turnout": 34.73,
+   "source": "https://www.city.funabashi.lg.jp/shisei/senkyo/007/p114955.html",
+   "results": [
+    {
+     "rank": 1,
+     "name": "つまがり 俊明",
+     "party": "立憲民主党",
+     "votes": 5879.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 2,
+     "name": "高橋 けんたろう",
+     "party": "立憲民主党",
+     "votes": 5495.884,
+     "won": true,
+     "person": "m05"
+    },
+    {
+     "rank": 3,
+     "name": "滝口 一馬",
+     "party": "自由民主党",
+     "votes": 4755.354,
+     "won": true,
+     "person": "m43"
+    },
+    {
+     "rank": 4,
+     "name": "米原 まさと",
+     "party": "自由民主党",
+     "votes": 4681.0,
+     "won": true,
+     "person": "m20"
+    },
+    {
+     "rank": 5,
+     "name": "佐藤 つぐみ",
+     "party": "無所属",
+     "votes": 4308.0,
+     "won": true,
+     "person": "m40"
+    },
+    {
+     "rank": 6,
+     "name": "朝倉 みきはる",
+     "party": "無所属",
+     "votes": 4251.0,
+     "won": true,
+     "person": "m49"
+    },
+    {
+     "rank": 7,
+     "name": "岩井 友子",
+     "party": "日本共産党",
+     "votes": 4225.0,
+     "won": true,
+     "person": "m37"
+    },
+    {
+     "rank": 8,
+     "name": "ひいろ 健人",
+     "party": "自由民主党",
+     "votes": 4166.0,
+     "won": true,
+     "person": "m44"
+    },
+    {
+     "rank": 9,
+     "name": "三橋 さぶろう",
+     "party": "立憲民主党",
+     "votes": 4139.0,
+     "won": true,
+     "person": "m06"
+    },
+    {
+     "rank": 10,
+     "name": "青木 はるか",
+     "party": "日本維新の会",
+     "votes": 3778.0,
+     "won": true,
+     "person": "m21"
+    },
+    {
+     "rank": 11,
+     "name": "浦田 秀夫",
+     "party": "立憲民主党",
+     "votes": 3762.0,
+     "won": true,
+     "person": "m08"
+    },
+    {
+     "rank": 12,
+     "name": "さいとう 誠",
+     "party": "立憲民主党",
+     "votes": 3727.273,
+     "won": true,
+     "person": "m10"
+    },
+    {
+     "rank": 13,
+     "name": "池沢 みちよ",
+     "party": "立憲民主党",
+     "votes": 3489.0,
+     "won": true,
+     "person": "m04"
+    },
+    {
+     "rank": 14,
+     "name": "すずき 和美",
+     "party": "無所属",
+     "votes": 3300.232,
+     "won": true,
+     "person": "m32"
+    },
+    {
+     "rank": 15,
+     "name": "小平 奈緒",
+     "party": "自由民主党",
+     "votes": 3260.0,
+     "won": true,
+     "person": "m25"
+    },
+    {
+     "rank": 16,
+     "name": "はまの 太郎",
+     "party": "無所属",
+     "votes": 3259.0,
+     "won": true,
+     "person": "m46"
+    },
+    {
+     "rank": 17,
+     "name": "佐々木 かつとし",
+     "party": "自由民主党",
+     "votes": 3201.0,
+     "won": true,
+     "person": "m48"
+    },
+    {
+     "rank": 18,
+     "name": "市川 たけし",
+     "party": "日本維新の会",
+     "votes": 3114.0,
+     "won": true,
+     "person": "m22"
+    },
+    {
+     "rank": 19,
+     "name": "さいとう 和夫",
+     "party": "無所属",
+     "votes": 2934.726,
+     "won": true,
+     "person": "m41"
+    },
+    {
+     "rank": 20,
+     "name": "かなみつ 理恵",
+     "party": "日本共産党",
+     "votes": 2782.0,
+     "won": true,
+     "person": "m33"
+    },
+    {
+     "rank": 21,
+     "name": "はしもと 和子",
+     "party": "公明党",
+     "votes": 2767.576,
+     "won": true,
+     "person": "m17"
+    },
+    {
+     "rank": 22,
+     "name": "川井 ようき",
+     "party": "無所属",
+     "votes": 2734.0,
+     "won": true,
+     "person": "m07"
+    },
+    {
+     "rank": 23,
+     "name": "大沢 ひろゆき",
+     "party": "無所属",
+     "votes": 2717.619,
+     "won": true,
+     "person": "m42"
+    },
+    {
+     "rank": 24,
+     "name": "三宅 けいこ",
+     "party": "れいわ新選組",
+     "votes": 2717.0,
+     "won": true,
+     "person": "m47"
+    },
+    {
+     "rank": 25,
+     "name": "藤代 清七郎",
+     "party": "無所属",
+     "votes": 2681.0,
+     "won": true,
+     "person": "m24"
+    },
+    {
+     "rank": 26,
+     "name": "林 としのり",
+     "party": "無所属",
+     "votes": 2673.347,
+     "won": true,
+     "person": "m23"
+    },
+    {
+     "rank": 27,
+     "name": "神子 そよ子",
+     "party": "日本共産党",
+     "votes": 2666.0,
+     "won": true,
+     "person": "m34"
+    },
+    {
+     "rank": 28,
+     "name": "上田 みほ",
+     "party": "公明党",
+     "votes": 2663.0,
+     "won": true,
+     "person": "m13"
+    },
+    {
+     "rank": 29,
+     "name": "島田 たいぞう",
+     "party": "無所属",
+     "votes": 2644.0,
+     "won": true,
+     "person": "m28"
+    },
+    {
+     "rank": 30,
+     "name": "神田 ひろえい",
+     "party": "無所属",
+     "votes": 2642.0,
+     "won": true,
+     "person": "m09"
+    },
+    {
+     "rank": 31,
+     "name": "まつはし こうじ",
+     "party": "公明党",
+     "votes": 2552.0,
+     "won": true,
+     "person": "m16"
+    },
+    {
+     "rank": 32,
+     "name": "岡田 とおる",
+     "party": "立憲民主党",
+     "votes": 2523.0,
+     "won": true,
+     "person": "m03"
+    },
+    {
+     "rank": 33,
+     "name": "鈴木 いくお",
+     "party": "公明党",
+     "votes": 2518.756,
+     "won": true,
+     "person": "m19"
+    },
+    {
+     "rank": 34,
+     "name": "金沢 和子",
+     "party": "日本共産党",
+     "votes": 2500.423,
+     "won": true,
+     "person": "m36"
+    },
+    {
+     "rank": 35,
+     "name": "かい さち",
+     "party": "政治家女子48党",
+     "votes": 2428.0,
+     "won": true,
+     "person": "m38"
+    },
+    {
+     "rank": 36,
+     "name": "松崎 さち",
+     "party": "日本共産党",
+     "votes": 2382.123,
+     "won": true,
+     "person": "m35"
+    },
+    {
+     "rank": 37,
+     "name": "滝口 ひろし",
+     "party": "自由民主党",
+     "votes": 2364.118,
+     "won": true,
+     "person": "m31"
+    },
+    {
+     "rank": 38,
+     "name": "木村 おさむ",
+     "party": "公明党",
+     "votes": 2325.0,
+     "won": true,
+     "person": "m15"
+    },
+    {
+     "rank": 39,
+     "name": "まつざき ゆうじ",
+     "party": "公明党",
+     "votes": 2285.876,
+     "won": true,
+     "person": "m18"
+    },
+    {
+     "rank": 40,
+     "name": "さくらい 信明",
+     "party": "公明党",
+     "votes": 2282.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 41,
+     "name": "中谷 あやの",
+     "party": "国民民主党",
+     "votes": 2279.0,
+     "won": true,
+     "person": "m02"
+    },
+    {
+     "rank": 42,
+     "name": "今仲 きいこ",
+     "party": "無所属",
+     "votes": 2267.0,
+     "won": true,
+     "person": "m39"
+    },
+    {
+     "rank": 43,
+     "name": "くずう 正文",
+     "party": "公明党",
+     "votes": 2250.0,
+     "won": true,
+     "person": "m11"
+    },
+    {
+     "rank": 44,
+     "name": "いとう 紀子",
+     "party": "自由民主党",
+     "votes": 2242.0,
+     "won": true,
+     "person": "m26"
+    },
+    {
+     "rank": 45,
+     "name": "草場 ともみ",
+     "party": "公明党",
+     "votes": 2229.0,
+     "won": true,
+     "person": "m12"
+    },
+    {
+     "rank": 46,
+     "name": "すずき しんいち",
+     "party": "公明党",
+     "votes": 2124.011,
+     "won": true,
+     "person": "m14"
+    },
+    {
+     "rank": 47,
+     "name": "杉川 ひろし",
+     "party": "自由民主党",
+     "votes": 2072.172,
+     "won": true,
+     "person": "m29"
+    },
+    {
+     "rank": 48,
+     "name": "渡辺 けんじ",
+     "party": "無所属",
+     "votes": 1985.0,
+     "won": true,
+     "person": "m45"
+    },
+    {
+     "rank": 49,
+     "name": "浅野 けんや",
+     "party": "自由民主党",
+     "votes": 1854.0,
+     "won": true,
+     "person": "m27"
+    },
+    {
+     "rank": 49,
+     "name": "七戸 としはる",
+     "party": "自由民主党",
+     "votes": 1854.0,
+     "won": true,
+     "person": "m30"
+    },
+    {
+     "rank": 51,
+     "name": "中沢 きちひろ",
+     "party": "参政党",
+     "votes": 1839.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 52,
+     "name": "はぎわら 一樹",
+     "party": "国民民主党",
+     "votes": 1837.0,
+     "won": false,
+     "person": "n02"
+    },
+    {
+     "rank": 53,
+     "name": "佐川 たける",
+     "party": "日本共産党",
+     "votes": 1815.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 54,
+     "name": "中村 しずお",
+     "party": "自由民主党",
+     "votes": 1797.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 55,
+     "name": "坂井 ようすけ",
+     "party": "日本共産党",
+     "votes": 1750.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 56,
+     "name": "小川 がく",
+     "party": "無所属",
+     "votes": 1703.314,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 57,
+     "name": "はやし 奨太",
+     "party": "無所属",
+     "votes": 1616.652,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 58,
+     "name": "洞口 さとし",
+     "party": "無所属",
+     "votes": 1594.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 59,
+     "name": "大沢 たかのり",
+     "party": "無所属",
+     "votes": 1562.38,
+     "won": false,
+     "person": "m01"
+    },
+    {
+     "rank": 60,
+     "name": "天野 みつる",
+     "party": "参政党",
+     "votes": 1541.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 61,
+     "name": "長谷川 まさる",
+     "party": "無所属",
+     "votes": 1507.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 62,
+     "name": "宮崎 なおき",
+     "party": "無所属",
+     "votes": 1456.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 63,
+     "name": "小川 ゆうき",
+     "party": "NHK党",
+     "votes": 1379.685,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 64,
+     "name": "吉田 まさし",
+     "party": "無所属",
+     "votes": 1341.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 65,
+     "name": "あだち しおり",
+     "party": "無所属",
+     "votes": 1221.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 66,
+     "name": "おおた やすひこ",
+     "party": "無所属",
+     "votes": 1033.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 67,
+     "name": "そぶ あすか",
+     "party": "無所属",
+     "votes": 849.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 68,
+     "name": "吉岡 たかし",
+     "party": "無所属",
+     "votes": 737.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 69,
+     "name": "高村 まさひろ",
+     "party": "無所属",
+     "votes": 656.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 70,
+     "name": "そう ひさと",
+     "party": "無所属",
+     "votes": 449.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 71,
+     "name": "高橋 ひろし",
+     "party": "AIDAO党",
+     "votes": 338.469,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 72,
+     "name": "山本 深雪",
+     "party": "無所属",
+     "votes": 316.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 73,
+     "name": "やかま 健太",
+     "party": "無所属",
+     "votes": 170.0,
+     "won": false,
+     "person": ""
+    }
+   ]
+  },
+  {
+   "year": 2021,
+   "general": false,
+   "date": "2021-06-20",
+   "seats": 1,
+   "candidates": 11,
+   "voters": 521228,
+   "turnout": 28.86,
+   "source": "https://www.city.funabashi.lg.jp/shisei/senkyo/007/p090358.html",
+   "results": [
+    {
+     "rank": 1,
+     "name": "佐藤 つぐみ",
+     "party": "",
+     "votes": 27276.0,
+     "won": true,
+     "person": "m40"
+    },
+    {
+     "rank": 2,
+     "name": "小川 まなぶ",
+     "party": "",
+     "votes": 26430.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 3,
+     "name": "佐川 長",
+     "party": "",
+     "votes": 24279.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 4,
+     "name": "小田切 ともこ",
+     "party": "",
+     "votes": 20159.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 5,
+     "name": "はぎわら 一樹",
+     "party": "",
+     "votes": 18469.0,
+     "won": false,
+     "person": "n02"
+    },
+    {
+     "rank": 6,
+     "name": "阿井 健太郎",
+     "party": "",
+     "votes": 4399.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 7,
+     "name": "さいとう ひろき",
+     "party": "",
+     "votes": 3997.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 8,
+     "name": "神谷 幸太郎",
+     "party": "",
+     "votes": 3360.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 9,
+     "name": "そう ひさと",
+     "party": "",
+     "votes": 3042.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 10,
+     "name": "渡邊 聡一",
+     "party": "",
+     "votes": 1996.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 11,
+     "name": "小島 憲次",
+     "party": "",
+     "votes": 522.0,
+     "won": false,
+     "person": ""
+    }
+   ]
+  },
+  {
+   "year": 2019,
+   "general": true,
+   "date": "2019-04-21",
+   "seats": 50,
+   "candidates": 60,
+   "voters": 514763,
+   "turnout": 34.34,
+   "source": "https://www.city.funabashi.lg.jp/shisei/senkyo/007/p069542.html",
+   "results": [
+    {
+     "rank": 1,
+     "name": "石川 りょう",
+     "party": "無所属",
+     "votes": 8462.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 2,
+     "name": "つまがり 俊明",
+     "party": "立憲民主党",
+     "votes": 6976.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 3,
+     "name": "浦田 秀夫",
+     "party": "立憲民主党",
+     "votes": 5008.0,
+     "won": true,
+     "person": "m08"
+    },
+    {
+     "rank": 4,
+     "name": "岩井 友子",
+     "party": "日本共産党",
+     "votes": 4536.0,
+     "won": true,
+     "person": "m37"
+    },
+    {
+     "rank": 5,
+     "name": "ながの 春信",
+     "party": "自由民主党",
+     "votes": 4476.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 6,
+     "name": "ひいろ 健人",
+     "party": "自由民主党",
+     "votes": 4229.0,
+     "won": true,
+     "person": "m44"
+    },
+    {
+     "rank": 7,
+     "name": "高橋 けんたろう",
+     "party": "国民民主党",
+     "votes": 4228.0,
+     "won": true,
+     "person": "m05"
+    },
+    {
+     "rank": 8,
+     "name": "朝倉 みきはる",
+     "party": "無所属",
+     "votes": 3931.0,
+     "won": true,
+     "person": "m49"
+    },
+    {
+     "rank": 9,
+     "name": "林 としのり",
+     "party": "無所属",
+     "votes": 3770.0,
+     "won": true,
+     "person": "m23"
+    },
+    {
+     "rank": 10,
+     "name": "金沢 和子",
+     "party": "日本共産党",
+     "votes": 3688.0,
+     "won": true,
+     "person": "m36"
+    },
+    {
+     "rank": 11,
+     "name": "神子 そよ子",
+     "party": "日本共産党",
+     "votes": 3593.0,
+     "won": true,
+     "person": "m34"
+    },
+    {
+     "rank": 12,
+     "name": "さいとう 誠",
+     "party": "国民民主党",
+     "votes": 3504.134,
+     "won": true,
+     "person": "m10"
+    },
+    {
+     "rank": 13,
+     "name": "浅野 けんや",
+     "party": "自由民主党",
+     "votes": 3491.0,
+     "won": true,
+     "person": "m27"
+    },
+    {
+     "rank": 14,
+     "name": "小平 奈緒",
+     "party": "自由民主党",
+     "votes": 3479.0,
+     "won": true,
+     "person": "m25"
+    },
+    {
+     "rank": 15,
+     "name": "島田 たいぞう",
+     "party": "無所属",
+     "votes": 3472.0,
+     "won": true,
+     "person": "m28"
+    },
+    {
+     "rank": 16,
+     "name": "滝口 一馬",
+     "party": "自由民主党",
+     "votes": 3342.579,
+     "won": true,
+     "person": "m43"
+    },
+    {
+     "rank": 17,
+     "name": "藤代 清七郎",
+     "party": "無所属",
+     "votes": 3312.0,
+     "won": true,
+     "person": "m24"
+    },
+    {
+     "rank": 18,
+     "name": "滝口 ひろし",
+     "party": "自由民主党",
+     "votes": 3228.847,
+     "won": true,
+     "person": "m31"
+    },
+    {
+     "rank": 19,
+     "name": "小川 ゆうき",
+     "party": "NHKから国民を守る党",
+     "votes": 3221.398,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 20,
+     "name": "いとう 紀子",
+     "party": "自由民主党",
+     "votes": 3157.0,
+     "won": true,
+     "person": "m26"
+    },
+    {
+     "rank": 21,
+     "name": "上田 みほ",
+     "party": "公明党",
+     "votes": 3118.0,
+     "won": true,
+     "person": "m13"
+    },
+    {
+     "rank": 22,
+     "name": "三橋 さぶろう",
+     "party": "無所属",
+     "votes": 3111.0,
+     "won": true,
+     "person": "m06"
+    },
+    {
+     "rank": 23,
+     "name": "宮崎 なおき",
+     "party": "無所属",
+     "votes": 3087.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 24,
+     "name": "おおや としこ",
+     "party": "自由民主党",
+     "votes": 3048.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 25,
+     "name": "まつはし こうじ",
+     "party": "公明党",
+     "votes": 2918.0,
+     "won": true,
+     "person": "m16"
+    },
+    {
+     "rank": 26,
+     "name": "神田 ひろえい",
+     "party": "無所属",
+     "votes": 2847.0,
+     "won": true,
+     "person": "m09"
+    },
+    {
+     "rank": 27,
+     "name": "今仲 きい子",
+     "party": "市民ネットワーク・ふなばし",
+     "votes": 2842.0,
+     "won": true,
+     "person": "m39"
+    },
+    {
+     "rank": 28,
+     "name": "川井 ようき",
+     "party": "無所属",
+     "votes": 2833.0,
+     "won": true,
+     "person": "m07"
+    },
+    {
+     "rank": 29,
+     "name": "はしもと 和子",
+     "party": "公明党",
+     "votes": 2763.0,
+     "won": true,
+     "person": "m17"
+    },
+    {
+     "rank": 30,
+     "name": "中村 しずお",
+     "party": "自由民主党",
+     "votes": 2750.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 31,
+     "name": "藤川 ひろ子",
+     "party": "公明党",
+     "votes": 2702.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 32,
+     "name": "すずき しんいち",
+     "party": "公明党",
+     "votes": 2694.089,
+     "won": true,
+     "person": "m14"
+    },
+    {
+     "rank": 33,
+     "name": "はまの 太郎",
+     "party": "無所属",
+     "votes": 2691.0,
+     "won": true,
+     "person": "m46"
+    },
+    {
+     "rank": 34,
+     "name": "さくらい 信明",
+     "party": "公明党",
+     "votes": 2608.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 35,
+     "name": "いしざき ゆきお",
+     "party": "公明党",
+     "votes": 2571.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 36,
+     "name": "坂井 ようすけ",
+     "party": "日本共産党",
+     "votes": 2534.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 37,
+     "name": "大沢 ひろゆき",
+     "party": "無所属",
+     "votes": 2525.0,
+     "won": true,
+     "person": "m42"
+    },
+    {
+     "rank": 38,
+     "name": "鈴木 いくお",
+     "party": "公明党",
+     "votes": 2517.887,
+     "won": true,
+     "person": "m19"
+    },
+    {
+     "rank": 39,
+     "name": "まつざき ゆうじ",
+     "party": "公明党",
+     "votes": 2511.69,
+     "won": true,
+     "person": "m18"
+    },
+    {
+     "rank": 40,
+     "name": "佐々木 かつとし",
+     "party": "無所属",
+     "votes": 2502.0,
+     "won": true,
+     "person": "m48"
+    },
+    {
+     "rank": 41,
+     "name": "岡田 とおる",
+     "party": "無所属",
+     "votes": 2461.0,
+     "won": true,
+     "person": "m03"
+    },
+    {
+     "rank": 42,
+     "name": "木村 おさむ",
+     "party": "公明党",
+     "votes": 2456.0,
+     "won": true,
+     "person": "m15"
+    },
+    {
+     "rank": 43,
+     "name": "池沢 みちよ",
+     "party": "無所属",
+     "votes": 2437.0,
+     "won": true,
+     "person": "m04"
+    },
+    {
+     "rank": 44,
+     "name": "さいとう 和夫",
+     "party": "無所属",
+     "votes": 2389.865,
+     "won": true,
+     "person": "m41"
+    },
+    {
+     "rank": 45,
+     "name": "米原 まさと",
+     "party": "無所属",
+     "votes": 2272.0,
+     "won": true,
+     "person": "m20"
+    },
+    {
+     "rank": 46,
+     "name": "七戸 俊治",
+     "party": "自由民主党",
+     "votes": 2263.0,
+     "won": true,
+     "person": "m30"
+    },
+    {
+     "rank": 47,
+     "name": "鈴木 和美",
+     "party": "無所属",
+     "votes": 2124.436,
+     "won": true,
+     "person": "m32"
+    },
+    {
+     "rank": 48,
+     "name": "杉川 ひろし",
+     "party": "自由民主党",
+     "votes": 2089.572,
+     "won": true,
+     "person": "m29"
+    },
+    {
+     "rank": 49,
+     "name": "渡辺 けんじ",
+     "party": "無所属",
+     "votes": 2014.0,
+     "won": true,
+     "person": "m45"
+    },
+    {
+     "rank": 50,
+     "name": "松崎 さち",
+     "party": "日本共産党",
+     "votes": 2000.309,
+     "won": true,
+     "person": "m35"
+    },
+    {
+     "rank": 51,
+     "name": "金光 りえ",
+     "party": "日本共産党",
+     "votes": 1873.0,
+     "won": false,
+     "person": "m33"
+    },
+    {
+     "rank": 52,
+     "name": "佐川 長",
+     "party": "日本共産党",
+     "votes": 1695.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 53,
+     "name": "長谷川 大",
+     "party": "無所属",
+     "votes": 1659.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 54,
+     "name": "安田 ススム",
+     "party": "日本共産党",
+     "votes": 1537.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 55,
+     "name": "こむら きし",
+     "party": "日本維新の会",
+     "votes": 1441.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 56,
+     "name": "うめない 幹雄",
+     "party": "無所属",
+     "votes": 1425.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 57,
+     "name": "そう ひさと",
+     "party": "無所属",
+     "votes": 1375.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 58,
+     "name": "小川 まなぶ",
+     "party": "希望の党",
+     "votes": 955.601,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 59,
+     "name": "内記 ただとし",
+     "party": "無所属",
+     "votes": 642.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 60,
+     "name": "鈴木 公成",
+     "party": "無所属",
+     "votes": 510.585,
+     "won": false,
+     "person": ""
+    }
+   ]
+  },
+  {
+   "year": 2017,
+   "general": false,
+   "date": "2017-06-18",
+   "seats": 1,
+   "candidates": 6,
+   "voters": 508344,
+   "turnout": 28.08,
+   "source": "https://www.city.funabashi.lg.jp/shisei/senkyo/007/p053759.html",
+   "results": [
+    {
+     "rank": 1,
+     "name": "いとう 紀子",
+     "party": "",
+     "votes": 41459.069,
+     "won": true,
+     "person": "m26"
+    },
+    {
+     "rank": 2,
+     "name": "宮崎 なおき",
+     "party": "",
+     "votes": 29288.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 3,
+     "name": "小川 まなぶ",
+     "party": "",
+     "votes": 22413.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 4,
+     "name": "佐藤 浩",
+     "party": "",
+     "votes": 19851.436,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 5,
+     "name": "佐藤 まさひろ",
+     "party": "",
+     "votes": 11924.494,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 6,
+     "name": "安田 きんじ",
+     "party": "",
+     "votes": 8438.0,
+     "won": false,
+     "person": ""
+    }
+   ]
+  },
+  {
+   "year": 2015,
+   "general": true,
+   "date": "2015-04-26",
+   "seats": 50,
+   "candidates": 73,
+   "voters": 491791,
+   "turnout": 37.16,
+   "source": "https://www.city.funabashi.lg.jp/shisei/senkyo/007/p036088.html",
+   "results": [
+    {
+     "rank": 1,
+     "name": "さいとう 誠",
+     "party": "民主党",
+     "votes": 6399.347,
+     "won": true,
+     "person": "m10"
+    },
+    {
+     "rank": 2,
+     "name": "石川 りょう",
+     "party": "無所属",
+     "votes": 5923.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 3,
+     "name": "三橋 さぶろう",
+     "party": "民主党",
+     "votes": 5588.0,
+     "won": true,
+     "person": "m06"
+    },
+    {
+     "rank": 4,
+     "name": "岩井 友子",
+     "party": "日本共産党",
+     "votes": 5167.0,
+     "won": true,
+     "person": "m37"
+    },
+    {
+     "rank": 5,
+     "name": "ながの 春信",
+     "party": "自由民主党",
+     "votes": 4726.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 6,
+     "name": "関根 和子",
+     "party": "日本共産党",
+     "votes": 4556.441,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 7,
+     "name": "鈴木 ひろ子",
+     "party": "無所属",
+     "votes": 4220.288,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 8,
+     "name": "ひいろ 健人",
+     "party": "自由民主党",
+     "votes": 4210.0,
+     "won": true,
+     "person": "m44"
+    },
+    {
+     "rank": 9,
+     "name": "岡田 とおる",
+     "party": "民主党",
+     "votes": 3866.0,
+     "won": true,
+     "person": "m03"
+    },
+    {
+     "rank": 10,
+     "name": "滝口 ひろし",
+     "party": "自由民主党",
+     "votes": 3770.021,
+     "won": true,
+     "person": "m31"
+    },
+    {
+     "rank": 11,
+     "name": "藤代 清七郎",
+     "party": "無所属",
+     "votes": 3742.0,
+     "won": true,
+     "person": "m24"
+    },
+    {
+     "rank": 12,
+     "name": "つまがり 俊明",
+     "party": "無所属",
+     "votes": 3623.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 13,
+     "name": "神田 ひろえい",
+     "party": "無所属",
+     "votes": 3523.0,
+     "won": true,
+     "person": "m09"
+    },
+    {
+     "rank": 14,
+     "name": "島田 たいぞう",
+     "party": "無所属",
+     "votes": 3439.0,
+     "won": true,
+     "person": "m28"
+    },
+    {
+     "rank": 15,
+     "name": "佐々木 かつとし",
+     "party": "自由民主党",
+     "votes": 3385.0,
+     "won": true,
+     "person": "m48"
+    },
+    {
+     "rank": 16,
+     "name": "おおや としこ",
+     "party": "自由民主党",
+     "votes": 3360.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 17,
+     "name": "まつはし こうじ",
+     "party": "公明党",
+     "votes": 3173.949,
+     "won": true,
+     "person": "m16"
+    },
+    {
+     "rank": 18,
+     "name": "川井 ようき",
+     "party": "無所属",
+     "votes": 3125.0,
+     "won": true,
+     "person": "m07"
+    },
+    {
+     "rank": 19,
+     "name": "中村 しずお",
+     "party": "自由民主党",
+     "votes": 3081.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 20,
+     "name": "藤川 ひろ子",
+     "party": "公明党",
+     "votes": 3070.421,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 21,
+     "name": "小平 奈緒",
+     "party": "無所属",
+     "votes": 3043.0,
+     "won": true,
+     "person": "m25"
+    },
+    {
+     "rank": 22,
+     "name": "うめない みきお",
+     "party": "無所属",
+     "votes": 3021.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 23,
+     "name": "いしざき ゆきお",
+     "party": "公明党",
+     "votes": 2917.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 24,
+     "name": "金沢 和子",
+     "party": "日本共産党",
+     "votes": 2893.28,
+     "won": true,
+     "person": "m36"
+    },
+    {
+     "rank": 25,
+     "name": "朝倉 みきはる",
+     "party": "無所属",
+     "votes": 2883.0,
+     "won": true,
+     "person": "m49"
+    },
+    {
+     "rank": 26,
+     "name": "はしもと 和子",
+     "party": "公明党",
+     "votes": 2863.277,
+     "won": true,
+     "person": "m17"
+    },
+    {
+     "rank": 27,
+     "name": "杉川 ひろし",
+     "party": "自由民主党",
+     "votes": 2859.366,
+     "won": true,
+     "person": "m29"
+    },
+    {
+     "rank": 28,
+     "name": "七戸 俊治",
+     "party": "自由民主党",
+     "votes": 2847.0,
+     "won": true,
+     "person": "m30"
+    },
+    {
+     "rank": 29,
+     "name": "浦田 秀夫",
+     "party": "無所属",
+     "votes": 2701.0,
+     "won": true,
+     "person": "m08"
+    },
+    {
+     "rank": 30,
+     "name": "まつざき ゆうじ",
+     "party": "公明党",
+     "votes": 2694.671,
+     "won": true,
+     "person": "m18"
+    },
+    {
+     "rank": 31,
+     "name": "木村 おさむ",
+     "party": "公明党",
+     "votes": 2692.0,
+     "won": true,
+     "person": "m15"
+    },
+    {
+     "rank": 32,
+     "name": "さいとう ただし",
+     "party": "公明党",
+     "votes": 2662.304,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 33,
+     "name": "さくらい 信明",
+     "party": "公明党",
+     "votes": 2647.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 34,
+     "name": "鈴木 いくお",
+     "party": "公明党",
+     "votes": 2635.566,
+     "won": true,
+     "person": "m19"
+    },
+    {
+     "rank": 35,
+     "name": "立花 孝志",
+     "party": "NHKから国民を守る党",
+     "votes": 2622.939,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 36,
+     "name": "すずき しんいち",
+     "party": "公明党",
+     "votes": 2617.542,
+     "won": true,
+     "person": "m14"
+    },
+    {
+     "rank": 37,
+     "name": "滝口 一馬",
+     "party": "無所属",
+     "votes": 2552.459,
+     "won": true,
+     "person": "m43"
+    },
+    {
+     "rank": 38,
+     "name": "浅野 けんや",
+     "party": "自由民主党",
+     "votes": 2471.0,
+     "won": true,
+     "person": "m27"
+    },
+    {
+     "rank": 39,
+     "name": "渡辺 ゆう子",
+     "party": "日本共産党",
+     "votes": 2460.046,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 40,
+     "name": "中沢 学",
+     "party": "日本共産党",
+     "votes": 2434.937,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 41,
+     "name": "坂井 ようすけ",
+     "party": "日本共産党",
+     "votes": 2407.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 42,
+     "name": "渡辺 けんじ",
+     "party": "無所属",
+     "votes": 2403.953,
+     "won": true,
+     "person": "m45"
+    },
+    {
+     "rank": 43,
+     "name": "長谷川 大",
+     "party": "自由民主党",
+     "votes": 2396.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 44,
+     "name": "松崎 さち",
+     "party": "日本共産党",
+     "votes": 2355.328,
+     "won": true,
+     "person": "m35"
+    },
+    {
+     "rank": 45,
+     "name": "鈴木 和美",
+     "party": "自由民主党",
+     "votes": 2350.18,
+     "won": true,
+     "person": "m32"
+    },
+    {
+     "rank": 46,
+     "name": "高橋 けんたろう",
+     "party": "維新の党",
+     "votes": 2197.841,
+     "won": true,
+     "person": "m05"
+    },
+    {
+     "rank": 47,
+     "name": "池沢 みちよ",
+     "party": "無所属",
+     "votes": 2167.0,
+     "won": true,
+     "person": "m04"
+    },
+    {
+     "rank": 48,
+     "name": "三宅 桂子",
+     "party": "市民ネットワーク・ふなばし",
+     "votes": 2150.0,
+     "won": true,
+     "person": "m47"
+    },
+    {
+     "rank": 49,
+     "name": "佐藤 重雄",
+     "party": "日本共産党",
+     "votes": 2119.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 50,
+     "name": "さいとう 和夫",
+     "party": "無所属",
+     "votes": 2109.41,
+     "won": true,
+     "person": "m41"
+    },
+    {
+     "rank": 51,
+     "name": "大沢 ひろゆき",
+     "party": "無所属",
+     "votes": 1964.0,
+     "won": false,
+     "person": "m42"
+    },
+    {
+     "rank": 52,
+     "name": "米原 まさと",
+     "party": "無所属",
+     "votes": 1670.0,
+     "won": false,
+     "person": "m20"
+    },
+    {
+     "rank": 53,
+     "name": "いそべ 尚哉",
+     "party": "無所属",
+     "votes": 1561.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 54,
+     "name": "小川 まなぶ",
+     "party": "維新の党",
+     "votes": 1482.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 55,
+     "name": "川畑 賢一",
+     "party": "無所属",
+     "votes": 1356.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 56,
+     "name": "桑原 かつあき",
+     "party": "維新の党",
+     "votes": 1207.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 57,
+     "name": "はまの 太郎",
+     "party": "無所属",
+     "votes": 1199.0,
+     "won": false,
+     "person": "m46"
+    },
+    {
+     "rank": 58,
+     "name": "高橋 ひろし",
+     "party": "無所属",
+     "votes": 1188.309,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 59,
+     "name": "石渡 けんじ",
+     "party": "無所属",
+     "votes": 1086.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 60,
+     "name": "あんどう 千晃",
+     "party": "無所属",
+     "votes": 1044.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 61,
+     "name": "中原 しんすけ",
+     "party": "無所属",
+     "votes": 948.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 62,
+     "name": "かどた 正則",
+     "party": "無所属",
+     "votes": 916.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 63,
+     "name": "やぶうち 俊光",
+     "party": "無所属",
+     "votes": 889.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 64,
+     "name": "西田 たかひろ",
+     "party": "無所属",
+     "votes": 719.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 65,
+     "name": "岩浅 ひろき",
+     "party": "無所属",
+     "votes": 655.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 66,
+     "name": "そう ひさと",
+     "party": "無所属",
+     "votes": 540.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 67,
+     "name": "牧野 きょう子",
+     "party": "幸福実現党",
+     "votes": 438.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 68,
+     "name": "安田 けんいち",
+     "party": "無所属",
+     "votes": 433.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 69,
+     "name": "よしもと 涼介",
+     "party": "無所属",
+     "votes": 410.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 70,
+     "name": "竹村 あきひと",
+     "party": "無所属",
+     "votes": 384.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 71,
+     "name": "富田 りょうじ",
+     "party": "無所属",
+     "votes": 264.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 72,
+     "name": "たちばな 浩二",
+     "party": "闘う改革の会千葉",
+     "votes": 169.11,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 73,
+     "name": "印見 まさき",
+     "party": "無所属",
+     "votes": 45.0,
+     "won": false,
+     "person": ""
+    }
+   ]
+  },
+  {
+   "year": 2011,
+   "general": true,
+   "date": "2011-04-24",
+   "seats": 50,
+   "candidates": 64,
+   "voters": 484006,
+   "turnout": 38.07,
+   "source": "https://www.city.funabashi.lg.jp/shisei/senkyo/007/p013995.html",
+   "results": [
+    {
+     "rank": 1,
+     "name": "野田 たけひこ",
+     "party": "民主党",
+     "votes": 7823.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 2,
+     "name": "中村 みのる",
+     "party": "無所属",
+     "votes": 7699.916,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 3,
+     "name": "七戸 俊治",
+     "party": "自由民主党",
+     "votes": 5570.0,
+     "won": true,
+     "person": "m30"
+    },
+    {
+     "rank": 4,
+     "name": "田久保 よしはる",
+     "party": "自由民主党",
+     "votes": 5396.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 5,
+     "name": "ひいろ 健人",
+     "party": "無所属",
+     "votes": 5222.0,
+     "won": true,
+     "person": "m44"
+    },
+    {
+     "rank": 6,
+     "name": "おおや としこ",
+     "party": "自由民主党",
+     "votes": 5176.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 7,
+     "name": "高橋 ひろし",
+     "party": "みんなの党",
+     "votes": 4419.879,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 8,
+     "name": "さいとう 誠",
+     "party": "民主党",
+     "votes": 4285.357,
+     "won": true,
+     "person": "m10"
+    },
+    {
+     "rank": 9,
+     "name": "関根 和子",
+     "party": "日本共産党",
+     "votes": 4105.802,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 10,
+     "name": "岩井 友子",
+     "party": "日本共産党",
+     "votes": 3957.0,
+     "won": true,
+     "person": "m37"
+    },
+    {
+     "rank": 11,
+     "name": "島田 たいぞう",
+     "party": "民主党",
+     "votes": 3841.0,
+     "won": true,
+     "person": "m28"
+    },
+    {
+     "rank": 12,
+     "name": "つまがり 俊明",
+     "party": "無所属",
+     "votes": 3826.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 13,
+     "name": "神田 ひろえい",
+     "party": "無所属",
+     "votes": 3728.0,
+     "won": true,
+     "person": "m09"
+    },
+    {
+     "rank": 14,
+     "name": "中原 しんすけ",
+     "party": "みんなの党",
+     "votes": 3625.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 15,
+     "name": "川井 ようき",
+     "party": "無所属",
+     "votes": 3615.0,
+     "won": true,
+     "person": "m07"
+    },
+    {
+     "rank": 16,
+     "name": "朝倉 みきはる",
+     "party": "無所属",
+     "votes": 3477.0,
+     "won": true,
+     "person": "m49"
+    },
+    {
+     "rank": 17,
+     "name": "佐々木 かつとし",
+     "party": "無所属",
+     "votes": 3379.0,
+     "won": true,
+     "person": "m48"
+    },
+    {
+     "rank": 18,
+     "name": "藤川 ひろ子",
+     "party": "公明党",
+     "votes": 3281.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 19,
+     "name": "いしざき ゆきお",
+     "party": "公明党",
+     "votes": 3209.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 20,
+     "name": "金沢 和子",
+     "party": "日本共産党",
+     "votes": 3187.623,
+     "won": true,
+     "person": "m36"
+    },
+    {
+     "rank": 21,
+     "name": "いそべ 尚哉",
+     "party": "みんなの党",
+     "votes": 3110.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 22,
+     "name": "まつざき ゆうじ",
+     "party": "公明党",
+     "votes": 3020.837,
+     "won": true,
+     "person": "m18"
+    },
+    {
+     "rank": 23,
+     "name": "小石 ひろし",
+     "party": "無所属",
+     "votes": 3004.597,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 24,
+     "name": "中村 しずお",
+     "party": "無所属",
+     "votes": 2992.687,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 25,
+     "name": "まつはし こうじ",
+     "party": "公明党",
+     "votes": 2981.0,
+     "won": true,
+     "person": "m16"
+    },
+    {
+     "rank": 26,
+     "name": "仲村 ひであき",
+     "party": "公明党",
+     "votes": 2976.395,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 27,
+     "name": "大沢 久",
+     "party": "無所属",
+     "votes": 2941.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 28,
+     "name": "はしもと 和子",
+     "party": "公明党",
+     "votes": 2937.574,
+     "won": true,
+     "person": "m17"
+    },
+    {
+     "rank": 29,
+     "name": "鈴木 いくお",
+     "party": "公明党",
+     "votes": 2874.297,
+     "won": true,
+     "person": "m19"
+    },
+    {
+     "rank": 30,
+     "name": "佐藤 新三郎",
+     "party": "無所属",
+     "votes": 2734.552,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 31,
+     "name": "やぶうち 俊光",
+     "party": "みんなの党",
+     "votes": 2714.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 32,
+     "name": "さいとう ただし",
+     "party": "公明党",
+     "votes": 2688.871,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 33,
+     "name": "つのだ ひでお",
+     "party": "公明党",
+     "votes": 2681.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 34,
+     "name": "石川 敏宏",
+     "party": "日本共産党",
+     "votes": 2671.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 35,
+     "name": "谷口 あきお",
+     "party": "無所属",
+     "votes": 2590.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 36,
+     "name": "高木 あきら",
+     "party": "公明党",
+     "votes": 2589.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 37,
+     "name": "長谷川 大",
+     "party": "無所属",
+     "votes": 2552.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 38,
+     "name": "佐藤 重雄",
+     "party": "日本共産党",
+     "votes": 2549.447,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 39,
+     "name": "せやま 孝一",
+     "party": "無所属",
+     "votes": 2444.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 40,
+     "name": "渡辺 けんじ",
+     "party": "無所属",
+     "votes": 2382.853,
+     "won": true,
+     "person": "m45"
+    },
+    {
+     "rank": 41,
+     "name": "杉川 ひろし",
+     "party": "無所属",
+     "votes": 2215.44,
+     "won": true,
+     "person": "m29"
+    },
+    {
+     "rank": 42,
+     "name": "中沢 学",
+     "party": "日本共産党",
+     "votes": 2184.77,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 43,
+     "name": "浦田 秀夫",
+     "party": "無所属",
+     "votes": 2101.0,
+     "won": true,
+     "person": "m08"
+    },
+    {
+     "rank": 44,
+     "name": "三宅 桂子",
+     "party": "市民ネットワーク・ふなばし",
+     "votes": 2099.0,
+     "won": true,
+     "person": "m47"
+    },
+    {
+     "rank": 45,
+     "name": "浅野 正明",
+     "party": "無所属",
+     "votes": 2067.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 46,
+     "name": "川畑 賢一",
+     "party": "無所属",
+     "votes": 2031.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 47,
+     "name": "はまの 太郎",
+     "party": "無所属",
+     "votes": 2021.0,
+     "won": true,
+     "person": "m46"
+    },
+    {
+     "rank": 48,
+     "name": "すずき 和美",
+     "party": "無所属",
+     "votes": 2008.702,
+     "won": true,
+     "person": "m32"
+    },
+    {
+     "rank": 49,
+     "name": "渡辺 ゆう子",
+     "party": "日本共産党",
+     "votes": 1946.146,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 50,
+     "name": "池沢 敏夫",
+     "party": "無所属",
+     "votes": 1916.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 51,
+     "name": "かどた 正則",
+     "party": "無所属",
+     "votes": 1901.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 52,
+     "name": "そめい 正嗣",
+     "party": "無所属",
+     "votes": 1890.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 53,
+     "name": "松崎 さち",
+     "party": "日本共産党",
+     "votes": 1823.162,
+     "won": false,
+     "person": "m35"
+    },
+    {
+     "rank": 54,
+     "name": "小森 まさ子",
+     "party": "民主党",
+     "votes": 1816.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 55,
+     "name": "石渡 けんじ",
+     "party": "民主党",
+     "votes": 1816.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 56,
+     "name": "はぎわら 百合子",
+     "party": "無所属",
+     "votes": 1600.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 57,
+     "name": "なかた 俊一",
+     "party": "民主党",
+     "votes": 1517.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 58,
+     "name": "米原 まさと",
+     "party": "無所属",
+     "votes": 945.0,
+     "won": false,
+     "person": "m20"
+    },
+    {
+     "rank": 59,
+     "name": "岩浅 ひろき",
+     "party": "無所属",
+     "votes": 690.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 60,
+     "name": "さはら 貴幸",
+     "party": "無所属",
+     "votes": 655.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 61,
+     "name": "滝口 たけし",
+     "party": "無所属",
+     "votes": 623.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 62,
+     "name": "幸田 知也",
+     "party": "無所属",
+     "votes": 518.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 63,
+     "name": "刑部 公祥",
+     "party": "無所属",
+     "votes": 459.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 64,
+     "name": "江崎 ひろし",
+     "party": "無所属",
+     "votes": 409.081,
+     "won": false,
+     "person": ""
+    }
+   ]
+  },
+  {
+   "year": 2007,
+   "general": true,
+   "date": "2007-04-22",
+   "seats": 50,
+   "candidates": 66,
+   "voters": 461895,
+   "turnout": 42.32,
+   "source": "https://www.city.funabashi.lg.jp/shisei/senkyo/007/p001125.html",
+   "results": [
+    {
+     "rank": 1,
+     "name": "野田 たけひこ",
+     "party": "",
+     "votes": 8803.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 2,
+     "name": "さいとう 誠",
+     "party": "",
+     "votes": 6188.662,
+     "won": true,
+     "person": "m10"
+    },
+    {
+     "rank": 3,
+     "name": "中村 みのる",
+     "party": "",
+     "votes": 6051.741,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 4,
+     "name": "木村 てつや",
+     "party": "",
+     "votes": 5102.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 5,
+     "name": "滝口 ひろし",
+     "party": "",
+     "votes": 4905.769,
+     "won": true,
+     "person": "m31"
+    },
+    {
+     "rank": 6,
+     "name": "関根 和子",
+     "party": "",
+     "votes": 4521.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 7,
+     "name": "小森 まさ子",
+     "party": "",
+     "votes": 4392.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 8,
+     "name": "中村 しずお",
+     "party": "",
+     "votes": 4332.258,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 9,
+     "name": "田久保 よしはる",
+     "party": "",
+     "votes": 4245.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 10,
+     "name": "島田 たいぞう",
+     "party": "",
+     "votes": 4106.0,
+     "won": true,
+     "person": "m28"
+    },
+    {
+     "rank": 11,
+     "name": "岩井 友子",
+     "party": "",
+     "votes": 4078.0,
+     "won": true,
+     "person": "m37"
+    },
+    {
+     "rank": 12,
+     "name": "川井 ようき",
+     "party": "",
+     "votes": 3828.0,
+     "won": true,
+     "person": "m07"
+    },
+    {
+     "rank": 13,
+     "name": "斉藤 守",
+     "party": "",
+     "votes": 3613.473,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 14,
+     "name": "朝倉 みきはる",
+     "party": "",
+     "votes": 3604.0,
+     "won": true,
+     "person": "m49"
+    },
+    {
+     "rank": 15,
+     "name": "小石 ひろし",
+     "party": "",
+     "votes": 3496.974,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 16,
+     "name": "ひいろ 健人",
+     "party": "",
+     "votes": 3457.0,
+     "won": true,
+     "person": "m44"
+    },
+    {
+     "rank": 17,
+     "name": "神田 ひろえい",
+     "party": "",
+     "votes": 3394.0,
+     "won": true,
+     "person": "m09"
+    },
+    {
+     "rank": 18,
+     "name": "藤川 ひろ子",
+     "party": "",
+     "votes": 3299.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 19,
+     "name": "いしざき ゆきお",
+     "party": "",
+     "votes": 3286.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 20,
+     "name": "佐藤 新三郎",
+     "party": "",
+     "votes": 3239.442,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 21,
+     "name": "はしもと 和子",
+     "party": "",
+     "votes": 3229.0,
+     "won": true,
+     "person": "m17"
+    },
+    {
+     "rank": 22,
+     "name": "上林 けんじろう",
+     "party": "",
+     "votes": 3177.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 23,
+     "name": "高木 あきら",
+     "party": "",
+     "votes": 3151.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 24,
+     "name": "佐々木 かつとし",
+     "party": "",
+     "votes": 3134.0,
+     "won": true,
+     "person": "m48"
+    },
+    {
+     "rank": 25,
+     "name": "まつざき ゆうじ",
+     "party": "",
+     "votes": 3116.0,
+     "won": true,
+     "person": "m18"
+    },
+    {
+     "rank": 26,
+     "name": "七戸 俊治",
+     "party": "",
+     "votes": 3110.744,
+     "won": true,
+     "person": "m30"
+    },
+    {
+     "rank": 27,
+     "name": "大沢 久",
+     "party": "",
+     "votes": 3091.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 28,
+     "name": "金沢 和子",
+     "party": "",
+     "votes": 3082.0,
+     "won": true,
+     "person": "m36"
+    },
+    {
+     "rank": 29,
+     "name": "さいとう ただし",
+     "party": "",
+     "votes": 3007.723,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 30,
+     "name": "つのだ ひでお",
+     "party": "",
+     "votes": 2957.526,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 31,
+     "name": "伊藤 あきひろ",
+     "party": "",
+     "votes": 2943.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 32,
+     "name": "安藤 のぶひろ",
+     "party": "",
+     "votes": 2855.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 33,
+     "name": "石川 敏宏",
+     "party": "",
+     "votes": 2837.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 34,
+     "name": "渡辺 けんじ",
+     "party": "",
+     "votes": 2826.882,
+     "won": true,
+     "person": "m45"
+    },
+    {
+     "rank": 35,
+     "name": "早川 文雄",
+     "party": "",
+     "votes": 2822.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 36,
+     "name": "村田 一郎",
+     "party": "",
+     "votes": 2802.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 37,
+     "name": "おおや としこ",
+     "party": "",
+     "votes": 2695.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 38,
+     "name": "まき けいこ",
+     "party": "",
+     "votes": 2691.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 39,
+     "name": "浦田 秀夫",
+     "party": "",
+     "votes": 2664.473,
+     "won": true,
+     "person": "m08"
+    },
+    {
+     "rank": 40,
+     "name": "鈴木 いくお",
+     "party": "",
+     "votes": 2662.795,
+     "won": true,
+     "person": "m19"
+    },
+    {
+     "rank": 41,
+     "name": "中沢 学",
+     "party": "",
+     "votes": 2536.14,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 42,
+     "name": "浅野 正明",
+     "party": "",
+     "votes": 2456.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 43,
+     "name": "すずき 和美",
+     "party": "",
+     "votes": 2431.204,
+     "won": true,
+     "person": "m32"
+    },
+    {
+     "rank": 44,
+     "name": "石渡 けんじ",
+     "party": "",
+     "votes": 2394.458,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 45,
+     "name": "長谷川 大",
+     "party": "",
+     "votes": 2335.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 46,
+     "name": "せやま 孝一",
+     "party": "",
+     "votes": 2323.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 47,
+     "name": "池沢 敏夫",
+     "party": "",
+     "votes": 2289.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 48,
+     "name": "渡辺 ゆう子",
+     "party": "",
+     "votes": 2248.658,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 49,
+     "name": "おきまつ 勲",
+     "party": "",
+     "votes": 2228.0,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 50,
+     "name": "佐藤 重雄",
+     "party": "",
+     "votes": 2181.01,
+     "won": true,
+     "person": ""
+    },
+    {
+     "rank": 51,
+     "name": "さとう ももよ",
+     "party": "",
+     "votes": 2136.909,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 52,
+     "name": "谷口 あきお",
+     "party": "",
+     "votes": 2086.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 53,
+     "name": "さはら 正幸",
+     "party": "",
+     "votes": 1930.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 54,
+     "name": "やぶうち 俊光",
+     "party": "",
+     "votes": 1926.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 55,
+     "name": "ふじお まこ",
+     "party": "",
+     "votes": 1737.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 56,
+     "name": "染井 まさつぐ",
+     "party": "",
+     "votes": 1677.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 57,
+     "name": "かどた 正則",
+     "party": "",
+     "votes": 1539.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 58,
+     "name": "和田 善行",
+     "party": "",
+     "votes": 1497.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 59,
+     "name": "三須 ひろし",
+     "party": "",
+     "votes": 1181.667,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 60,
+     "name": "大原 としひろ",
+     "party": "",
+     "votes": 1151.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 61,
+     "name": "さとう つなお",
+     "party": "",
+     "votes": 1147.636,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 62,
+     "name": "浦上 敏春",
+     "party": "",
+     "votes": 1065.255,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 63,
+     "name": "江崎 ひろし",
+     "party": "",
+     "votes": 1043.589,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 64,
+     "name": "かねこ たかゆき",
+     "party": "",
+     "votes": 968.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 65,
+     "name": "えび原 よしのり",
+     "party": "",
+     "votes": 801.0,
+     "won": false,
+     "person": ""
+    },
+    {
+     "rank": 66,
+     "name": "ありすがわ 皇尊",
+     "party": "",
+     "votes": 304.0,
+     "won": false,
+     "person": ""
+    }
+   ]
+  }
+ ]
+}

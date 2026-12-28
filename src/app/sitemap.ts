@@ -5,6 +5,7 @@ import { bills } from '@/data/council/bills';
 import { themes } from '@/data/council/themes';
 import { areas } from '@/data/council/areas';
 import { siteUpdates } from '@/data/council/updates';
+import { generalElections } from '@/data/council/elections';
 import { candidateForMember, candidates2027, candidatesWithPage } from '@/data/council/candidates';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -28,6 +29,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/areas', 0.7),
     page('/guide', 0.8),
     page('/match', 0.7),
+    page('/elections', 0.7, new Date('2026-12-28')),
+    ...generalElections.map((e) => page(`/elections/${e.year}`, 0.6, new Date('2026-12-28'))),
+    page('/elections/by-elections', 0.5, new Date('2026-12-28')),
     page('/about', 0.5),
     page('/updates', 0.4, new Date(siteUpdates[0].date)),
     ...candidatesWithPage.map((c) => page(`/candidates/${c.id}`, 0.8, new Date(c.checkedAt))),
