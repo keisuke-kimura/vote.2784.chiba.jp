@@ -9,6 +9,7 @@ import { ButtonLink, Section, ext } from '@/components/council/ui';
 import Countdown from '@/components/council/Countdown';
 import { CandidatesArt, HeroCrowd, HeroTown, MembersArt, StepArt, ThemeIcon, VotesArt } from '@/components/council/Illustrations';
 import { themes } from '@/data/council/themes';
+import { border, generalElections } from '@/data/council/elections';
 import { AREA_TINT, areas } from '@/data/council/areas';
 import AreaMap from '@/components/council/AreaMap';
 import { councilMeta, ELECTION_2027, KAIHA_SEAT_COLORS } from '@/data/council';
@@ -255,6 +256,30 @@ export default function CouncilTopPage() {
               ))}
             </ul>
           </div>
+        </Section>
+
+        <Section title="過去の選挙結果" accent="sun" note="2007年からの5回分を載せています。どの回も50人が当選しました。">
+          <ul className="grid gap-2 sm:grid-cols-5 sm:gap-3">
+            {generalElections.map((e) => (
+              <li key={e.year}>
+                <Link
+                  href={`/elections/${e.year}`}
+                  className="flex h-full items-baseline justify-between gap-2 rounded-2xl border border-line bg-white px-4 py-3 hover:bg-sun-tint sm:block"
+                >
+                  <span className="font-bold text-key underline underline-offset-4">{e.year}年</span>
+                  <span className="text-sm text-ink-sub sm:mt-1 sm:block">
+                    {e.candidates}人が立候補<span className="sm:hidden">、</span>
+                    <span className="sm:block">最少{Math.round(border(e).last.votes).toLocaleString('ja-JP')}票で当選</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5">
+            <Link href="/elections" className="link font-bold">
+              5回分の比較と投票率の移り変わりを見る
+            </Link>
+          </p>
         </Section>
 
         <Section title="最近の更新" accent="coral">

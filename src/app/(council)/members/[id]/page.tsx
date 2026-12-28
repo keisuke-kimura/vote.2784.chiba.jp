@@ -10,6 +10,7 @@ import QuestionList from '@/components/council/QuestionList';
 import { CitedList } from '@/components/council/CitedText';
 import { KaihaDot, Section, VoteTag, ext } from '@/components/council/ui';
 import { ThemeIcon } from '@/components/council/Illustrations';
+import { PastResultsList } from '@/components/council/Elections';
 import { themeName } from '@/data/council/themes';
 import { ageAt2027, councilMembers, councilMeta, getMember, voteItems } from '@/data/council';
 import type { MemberVote } from '@/types/council';
@@ -218,21 +219,10 @@ export default async function CouncilMemberPage({ params }: PageProps) {
         </Section>
 
         <Section accent="sea" id="career" title="経歴・選挙">
-          {m.election && (
-            <div className="mb-5">
-              <p className="font-bold">{m.election.label}</p>
-              <p>
-                {[m.election.party, m.election.status].filter(Boolean).join('、')}
-                {(m.election.party || m.election.status) && '、'}
-                得票 {Number(m.election.votes).toLocaleString('ja-JP', { maximumFractionDigits: 3 })}票
-                {m.election.rank && <>（{m.election.rank}位）</>}
-              </p>
-              <p className="mt-1 text-sm text-ink-sub">
-                党派は選挙のときの届出・選挙公報の表記で、いまの所属とは違うことがあります。得票の小数は按分票によるものです。
-              </p>
-            </div>
-          )}
           <CitedList items={p.career} sources={p.sources} />
+          <div className="mt-6">
+            <PastResultsList id={m.id} byPartyNote={m.election?.party} />
+          </div>
         </Section>
 
         <Section accent="coral"

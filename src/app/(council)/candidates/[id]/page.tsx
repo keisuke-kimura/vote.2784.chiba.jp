@@ -6,6 +6,7 @@ import { personImage } from '@/lib/personImage';
 import JsonLd from '@/components/JsonLd';
 import CouncilShell, { CONTAINER } from '@/components/council/CouncilShell';
 import { ButtonLink, Section, ext } from '@/components/council/ui';
+import { PastResultsList } from '@/components/council/Elections';
 import { CandidacyPolicies, CandidacyStatus, KindTag } from '@/components/council/Candidacy';
 import { candidatePath, candidates2027, candidatesWithPage, getCandidate, host } from '@/data/council/candidates';
 
@@ -89,6 +90,9 @@ export default async function CandidatePage({ params }: PageProps) {
             <dd className="border-b border-line py-2">{c.career || <span className="text-ink-sub">公表された情報は確認できていません</span>}</dd>
           </dl>
           <p className="mt-3 text-sm text-ink-sub">本人や政党が公表している範囲だけを載せています。かっこ内は、その情報が載っていた場所です。</p>
+          <div className="mt-6 empty:hidden">
+            <PastResultsList id={c.id} />
+          </div>
         </Section>
 
         <Section accent="coral" id="links" title="本人の発信" note="本人のサイトやSNSです。リンク先は外部サイトです。">
