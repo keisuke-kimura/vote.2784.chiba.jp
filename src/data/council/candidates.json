@@ -295,6 +295,29 @@
   "checkedAt": "2026-12-22"
  },
  {
+  "id": "n08",
+  "name": "左近りょう",
+  "alias": "",
+  "kana": "さこん りょう",
+  "kind": "新人",
+  "memberId": null,
+  "party": "無所属",
+  "relation": "",
+  "age": "34歳・1992年生（本人の選挙ドットコムのプロフィール）",
+  "career": "ITエンジニア。元高等学校教諭（物理・7年）。2023年からスクールガードとして活動。2025年市議補選に立候補（落選）",
+  "policies": [],
+  "announced": "2026年12月26日（本人がXに「#船橋市議会議員選挙」を付けて「私も政策は完成していますが、チラシのデザイン等が固まってからの公表となります」と投稿。Xのプロフィールは「船橋市政に挑戦中！」。「立候補する」という言葉での発表は見つかっていない）",
+  "sources": [
+   "https://x.com/RyoSakon001/status/2136814431787266385",
+   "https://go2senkyo.com/seijika/195147"
+  ],
+  "links": [
+   "https://ryosakon001.github.io/funabashi-life/",
+   "https://twitter.com/RyoSakon001"
+  ],
+  "checkedAt": "2026-12-29"
+ },
+ {
   "id": "m14",
   "name": "鈴木心一",
   "alias": "",
@@ -442,6 +465,71 @@
    "https://www.facebook.com/kazuko.hashimoto.967"
   ],
   "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "n07",
+  "name": "橋本直久",
+  "alias": "",
+  "kana": "はしもと なおひさ",
+  "kind": "新人",
+  "memberId": null,
+  "party": "日本誠真会",
+  "relation": "",
+  "age": "62歳・1964年生（本人の選挙ドットコムのプロフィール）",
+  "career": "元千葉県立高等学校の英語教諭（船橋古和釜・船橋北・船橋豊富・船橋芝山・幕張総合）。扶桑社の教科書事業部で勤務。日本誠真会とゆうこく連合の船橋市政対策委員。2023年佐倉市議選と2025年参院選（千葉県選挙区）に立候補（いずれも落選）",
+  "policies": [
+   "学校の授業で子どもが夢をかなえられる公教育の充実、教師の業務の見直し",
+   "不登校の子どもへの支援（学びの多様化学校の整備など）と夜間中学校の設立",
+   "ホタルなどが生息する自然環境の保全と2050年ゼロカーボンシティの実現",
+   "市民農園や農業体験の機会を増やし、無農薬・有機農業を広げる",
+   "ワクチン接種など健康問題の情報を分かりやすく開示する（選挙ドットコムの本人プロフィール）"
+  ],
+  "announced": "2026年12月8日（本人がXに「私も船橋市議会議員選挙に挑戦いたします」と投稿）",
+  "sources": [
+   "https://x.com/nh19911991/status/2130091990595547166",
+   "https://go2senkyo.com/seijika/185913"
+  ],
+  "links": [
+   "https://nhashimoto1991.wixsite.com/website",
+   "https://twitter.com/nh19911991",
+   "https://www.facebook.com/naohisa.hashimoto.52",
+   "https://www.instagram.com/hashimotonnaohisakoenkai",
+   "https://www.youtube.com/channel/UCdHyTiPInPtRrmJufyM2vqQ"
+  ],
+  "checkedAt": "2026-12-29"
+ },
+ {
+  "id": "n09",
+  "name": "林しょうた",
+  "alias": "",
+  "kana": "はやし しょうた",
+  "kind": "新人",
+  "memberId": null,
+  "party": "所属未確認",
+  "relation": "",
+  "age": "39歳・1987年生（本人サイトの生年月日から計算）",
+  "career": "歯科医師・医学博士。東京医科歯科大学病院で勤務したあと、自民党・山田宏参議院議員の秘書。船橋市立二和小学校などの校医、歯科医師連盟役員、小学校PTA役員。2025年市議補選に無所属で立候補（落選）",
+  "policies": [
+   "予防医療の推進と市立医療センターの機能強化",
+   "保育料・給食費の完全無償化",
+   "免許を返納した高齢者などの移動支援",
+   "中小企業や農業・漁業のデジタル化の支援",
+   "狭い道路の安全対策と上下水道が未整備の地域の解消",
+   "外国人対策の強化と「社会保障タダ乗り」への対策（本人サイト。いつ書かれたかの記載なし）"
+  ],
+  "announced": "2026年12月23日（本人がXで、2027年4月の船橋市議選と県議選の予定を挙げ、「林しょうたは市政で、林としのりさんは県政で」と投稿。「立候補する」という言葉での発表は見つかっていない）",
+  "sources": [
+   "https://x.com/hayasisyouta/status/2135645974483923062",
+   "https://www.instagram.com/team.hayasisyouta/",
+   "https://hayasisyouta.com/"
+  ],
+  "links": [
+   "https://hayasisyouta.com/",
+   "https://twitter.com/hayasisyouta",
+   "https://www.instagram.com/team.hayasisyouta",
+   "https://www.facebook.com/884team.hayasisyouta"
+  ],
+  "checkedAt": "2026-12-29"
  },
  {
   "id": "n03",
